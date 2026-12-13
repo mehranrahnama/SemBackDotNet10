@@ -1,38 +1,5 @@
-// Mechanical conversion from Java (model/dto/MeasureCatalogDto.java). Complex bodies are marked with TODO.
-// وابستگی‌های اعلام‌شده: basicDomain/Common/base هنوز ارسال نشده‌اند.
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using SemBackDotNet10.measureDomain.model.entity;
-using SemBackDotNet10.measureDomain.model.dto;
-using SemBackDotNet10.measureDomain.controller.dto;
-using SemBackDotNet10.measureDomain.mapper;
-using SemBackDotNet10.measureDomain.repository;
-using SemBackDotNet10.measureDomain.service.interf;
-using SemBackDotNet10.measureDomain.domain;
-using SemBackDotNet10.measureDomain.strategy.confirmStatusHandler.context;
-using SemBackDotNet10.measureDomain.strategy.confirmStatusHandler.factory;
-using SemBackDotNet10.measureDomain.strategy.confirmStatusHandler.handler;
-using global::Common.model.entity;
-using SemBackDotNet10.basicDomain.Model.Entity;
-using SemBackDotNet10.baseDomain.repository;
-using SemBackDotNet10.basicDomain.service;
-using SemBackDotNet10.SecurityDomain.Model.Entity;
-using SemBackDotNet10.SecurityDomain.Repository;
-using global::Common.repository;
-using global::Common.service.interf;
-using global::Common.model.dto;
-using global::Common.controller.dto;
-using SemBackDotNet10.Common.enums;
-using SemBackDotNet10.Common.exception;
-using global::Common.messages;
-using global::Common.repository;
-using global::Common.service.interf;
-using global::Common.service.impl;
-
+using System.Text.Json.Serialization;
+using Common.utils.deserializer;
 
 namespace SemBackDotNet10.measureDomain.model.dto;
 
@@ -47,7 +14,7 @@ public class MeasureCatalogDto
     public Byte? DataType { get; set; }
     public int? MeasurePeriod { get; set; }
     public int? ParentId { get; set; }
-    [System.Text.Json.Serialization.JsonPropertyName("deleted")]
+    [JsonPropertyName("deleted")]
     public bool IsDeleted { get; set; }
     public long? MeasureConfirmStatus { get; set; }
     public decimal? MeasureMaxValue { get; set; }
@@ -56,7 +23,7 @@ public class MeasureCatalogDto
     public long? PlaningLevelId { get; set; }
     public long? MeasureRepositoryId { get; set; }
     public long? ModirId { get; set; }
-    [System.Text.Json.Serialization.JsonConverter(typeof(global::Common.utils.deserializer.OptionalLongDeserializer))]
+    [JsonConverter(typeof(OptionalLongDeserializer))]
     public long? TashilgarId { get; set; }
     public long? TashilgarHamkarId { get; set; }
     public bool AddToSupremeCom { get; set; }

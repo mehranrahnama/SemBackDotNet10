@@ -37,7 +37,15 @@ public class PestelGroupServiceImpl : IPestelGroupService
     {
         if (pestelGroup == null)
             throw new BusinessException("error.PestelGroup.isNull");
-        var entity = await MapToEntityAsync(pestelGroup, ct);
+        var entity = pestelGroup.Id is { } id && id != 0
+            ? await FindByIdOrElseThrowAsync(id, ct)
+            : new PestelGroup();
+        entity.Title = pestelGroup.Title ?? string.Empty;
+        var planPeriod = pestelGroup.PlanId is { } planId
+            ? await _planPeriodService.FindPlanPeriodByPlanIdAsync(planId, ct)
+            : null;
+        entity.PlanPeriod = planPeriod;
+        entity.PlanId = planPeriod?.PlanId;
         if (entity.Id != 0)
             await _pestelGroupRepository.UpdateAsync(entity, ct);
         else
@@ -85,19 +93,4 @@ public class PestelGroupServiceImpl : IPestelGroupService
         PlanId = res.PlanId
     };
 
-    private async Task<PestelGroup> MapToEntityAsync(PestelGroupDto dto, CancellationToken ct)
-    {
-        var entity = new PestelGroup
-        {
-            Id = dto.Id ?? 0,
-            Title = dto.Title ?? string.Empty
-        };
-        if (dto.PlanId != null)
-        {
-            var planPeriod = await _planPeriodService.FindPlanPeriodByPlanIdAsync(dto.PlanId.Value, ct);
-            entity.PlanPeriod = planPeriod;
-            entity.PlanId = planPeriod.PlanId;
-        }
-        return entity;
-    }
 }

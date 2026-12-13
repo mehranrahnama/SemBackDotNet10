@@ -25,6 +25,18 @@ public sealed class LdapAuthenticationProvider(
             string.IsNullOrWhiteSpace(provider.RegistrationId))
             return failed;
 
+        var accountName = request.Username + "_" + provider.RegistrationId;
+        var account = await accounts.FindLdapIdentityAsync(request.TenantId, provider.Id, accountName, cancellationToken);
+        if (account is null || account.LoginDisabled == true || account.Retired == true)
+            return failed;
+
+        var hasManager = !string.IsNullOrWhiteSpace(provider.LdapManagerDn);
+        if (hasManager != !string.IsNullOrEmpty(provider.LdapManagerPassword))
+        {
+            logger.LogWarning("Incomplete LDAP manager settings for provider {ProviderId}", provider.Id);
+            return failed;
+        }
+
         var attributes = new[] { "uid" }.Concat((provider.SearchFilter ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
             .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
         if (attributes.Any(attribute => !Regex.IsMatch(attribute, @"^[a-zA-Z][a-zA-Z0-9-]*$")))
@@ -39,7 +51,9 @@ public sealed class LdapAuthenticationProvider(
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) ||
-                (uri.Scheme != "ldap" && uri.Scheme != "ldaps"))
+                (uri.Scheme != "ldap" && uri.Scheme != "ldaps") || string.IsNullOrEmpty(uri.Host) ||
+                !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment) ||
+                uri.AbsolutePath is not ("" or "/"))
             {
                 logger.LogWarning("Invalid LDAP URL for provider {ProviderId}", provider.Id);
                 continue;
@@ -49,12 +63,17 @@ public sealed class LdapAuthenticationProvider(
             {
                 using var connection = new LdapConnection(new LdapDirectoryIdentifier(uri.Host, uri.IsDefaultPort ? (uri.Scheme == "ldaps" ? 636 : 389) : uri.Port))
                 {
+                    AutoBind = false,
                     AuthType = AuthType.Basic,
                     Timeout = TimeSpan.FromSeconds(5)
                 };
                 connection.SessionOptions.ProtocolVersion = 3;
+                connection.SessionOptions.ReferralChasing = ReferralChasingOptions.None;
                 connection.SessionOptions.SecureSocketLayer = uri.Scheme == "ldaps";
-                if (!string.IsNullOrWhiteSpace(provider.LdapManagerDn) && provider.LdapManagerPassword != null)
+                // Establish TLS before any bind. Do not retry in plaintext if StartTLS fails.
+                if (uri.Scheme == "ldap")
+                    connection.SessionOptions.StartTransportLayerSecurity(null);
+                if (hasManager)
                     connection.Bind(new NetworkCredential(provider.LdapManagerDn, provider.LdapManagerPassword));
                 else
                 {
@@ -70,16 +89,11 @@ public sealed class LdapAuthenticationProvider(
                 connection.AuthType = AuthType.Basic;
                 connection.Bind(new NetworkCredential(result.Entries[0].DistinguishedName, request.Password));
 
-                var accountName = request.Username + "_" + provider.RegistrationId;
-                var account = await accounts.FindByProviderAndUsernameAsync(request.TenantId, provider.Id, accountName, cancellationToken);
-                if (account?.ProviderId != provider.Id || account.User is null ||
-                    account.User.TenantId != request.TenantId || account.User.LoginDisabled == true || account.User.Retired == true)
-                    return failed;
-
-                var userRoles = await roles.GetForUserAsync(request.TenantId, account.User.UserId, cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+                var userRoles = await roles.GetForUserAsync(request.TenantId, account.UserId, cancellationToken);
                 return AuthenticationResult.Success(request.TenantId, account.AccountName,
-                    string.Join(' ', new[] { account.User.NameF, account.User.FamilyF }.Where(part => !string.IsNullOrWhiteSpace(part))),
-                    ProviderTypeResolver.Normalize(provider.Type), account.User.UserId, account.Id,
+                    string.Join(' ', new[] { account.FirstName, account.LastName }.Where(part => !string.IsNullOrWhiteSpace(part))),
+                    ProviderTypeResolver.Normalize(provider.Type), account.UserId, account.AccountId,
                     userRoles.Select(role => role.Name).ToArray(), userRoles.Select(role => role.Id).ToArray());
             }
             catch (Exception exception) when (exception is LdapException or DirectoryOperationException)

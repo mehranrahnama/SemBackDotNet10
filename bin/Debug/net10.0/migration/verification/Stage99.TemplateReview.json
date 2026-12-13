@@ -1,0 +1,61 @@
+{
+  "scope": "offline triage; no deployment, HTTP, SQL or authorization verification",
+  "local_stage": 98,
+  "results": [
+    {
+      "route": "measure-page",
+      "target_method": "POST",
+      "target_template": "/api/v1/measureActPlan/page",
+      "status": null,
+      "state": "awaiting-observation",
+      "local_descriptor_matches": 1,
+      "deployed_vs_local_sha256": "unknown",
+      "deployed_vs_expected_release_sha256": "unknown",
+      "observations": []
+    },
+    {
+      "route": "measure-progress",
+      "target_method": "POST",
+      "target_template": "/api/v1/measureActPlan/measure-progress/page",
+      "status": null,
+      "state": "awaiting-observation",
+      "local_descriptor_matches": 1,
+      "deployed_vs_local_sha256": "unknown",
+      "deployed_vs_expected_release_sha256": "unknown",
+      "observations": []
+    },
+    {
+      "route": "action-progress",
+      "target_method": "POST",
+      "target_template": "/api/v1/actionActPlan/page/progress",
+      "status": null,
+      "state": "awaiting-observation",
+      "local_descriptor_matches": 1,
+      "deployed_vs_local_sha256": "unknown",
+      "deployed_vs_expected_release_sha256": "unknown",
+      "observations": []
+    },
+    {
+      "route": "action-by-object",
+      "target_method": "POST",
+      "target_template": "/api/v1/actionPlan-by-object/page",
+      "status": null,
+      "state": "awaiting-observation",
+      "local_descriptor_matches": 1,
+      "deployed_vs_local_sha256": "unknown",
+      "deployed_vs_expected_release_sha256": "unknown",
+      "observations": []
+    },
+    {
+      "route": "cartable",
+      "target_method": "GET",
+      "target_template": "/api/v1/cartable/page",
+      "status": null,
+      "state": "awaiting-observation",
+      "local_descriptor_matches": 1,
+      "deployed_vs_local_sha256": "unknown",
+      "deployed_vs_expected_release_sha256": "unknown",
+      "observations": []
+    }
+  ]
+}

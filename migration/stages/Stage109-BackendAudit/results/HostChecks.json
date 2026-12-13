@@ -1,0 +1,30 @@
+{
+  "strictStartup": "passed",
+  "openApi": "not_requested_in_final_run: tenant middleware can access the database",
+  "cors": [
+    {
+      "path": "/sem/api/v1/auth/login",
+      "method": "OPTIONS",
+      "requestedMethod": "POST",
+      "status": 204,
+      "allowOrigin": "https://sem-front.invalid",
+      "allowMethods": "GET,POST,PUT,OPTIONS,DELETE"
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "method": "OPTIONS",
+      "requestedMethod": "POST",
+      "status": 204,
+      "allowOrigin": "https://sem-front.invalid",
+      "allowMethods": "GET,POST,PUT,OPTIONS,DELETE"
+    },
+    {
+      "path": "/sem/api/v1/__audit_non_route__",
+      "method": "OPTIONS",
+      "requestedMethod": "POST",
+      "status": 204,
+      "allowOrigin": "https://sem-front.invalid",
+      "allowMethods": "GET,POST,PUT,OPTIONS,DELETE"
+    }
+  ]
+}

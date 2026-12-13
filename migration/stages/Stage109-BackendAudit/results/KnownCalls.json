@@ -1,0 +1,480 @@
+[
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/auth/login",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/auth/login",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.Controllers.AuthController",
+        "action": "Login",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/sem/api/v1/measureActPlan/daily-value",
+    "status": "not_mapped",
+    "actions": []
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/evaluationMeasure/page",
+    "status": "not_mapped",
+    "actions": []
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/evaluationAction/page",
+    "status": "not_mapped",
+    "actions": []
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/evaluationTeamHeader/findAllMasterRater",
+    "status": "not_mapped",
+    "actions": []
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/switch_user",
+    "status": "not_mapped",
+    "actions": []
+  },
+  {
+    "method": "PUT",
+    "path": "/sem/api/v1/controlpanel",
+    "status": "not_mapped",
+    "actions": []
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/measureActPlan/page",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/measureActPlan/page",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanPageController",
+        "action": "Page",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/measureActPlan/measure-progress/page",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/measureActPlan/measure-progress/page",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.measureDomain.controller.MeasureProgressPageController",
+        "action": "Page",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/actionPlan-by-object/page",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/actionPlan-by-object/page",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanByObjectController",
+        "action": "Page",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/actionPlanCatalog/page/by_planId",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/actionPlanCatalog/page/by_planId",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.actionDomain.controller.ActionCatalogPageController",
+        "action": "ReadByPlan",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/actionActPlan/page/progress",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/actionActPlan/page/progress",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.actionDomain.controller.ActionProgressPageController",
+        "action": "Page",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/actionPlan/counts",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/actionPlan/counts",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCountsController",
+        "action": "GetCounts",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/role/page",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/role/page",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.SecurityDomain.Controllers.RoleListController",
+        "action": "GetPage",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/role/list",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/role/list",
+        "methods": [
+          "GET"
+        ],
+        "controller": "SemBackDotNet10.SecurityDomain.Controllers.RoleListController",
+        "action": "GetList",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/roles/by-user-check/{userId}",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/roles/by-user-check/{userId:long}",
+        "methods": [
+          "GET"
+        ],
+        "controller": "SemBackDotNet10.SecurityDomain.Controllers.UserRoleCheckController",
+        "action": "GetByUser",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/cartable/page",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/cartable/page",
+        "methods": [
+          "GET"
+        ],
+        "controller": "Common.controller.CartableController",
+        "action": "GetTaskList",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/Certificate/getAll",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/Certificate/getAll",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.OrganizationalExcellence.CertificateListController",
+        "action": "GetAll",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/Certificate/getAll/{levelId}",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/Certificate/getAll/{levelId:long}",
+        "methods": [
+          "GET"
+        ],
+        "controller": "SemBackDotNet10.OrganizationalExcellence.CertificateListController",
+        "action": "GetByLevel",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/criteria/getAll/{levelId}",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/criteria/getAll/{levelId:long}",
+        "methods": [
+          "GET"
+        ],
+        "controller": "SemBackDotNet10.OrganizationalExcellence.CriteriaListController",
+        "action": "GetByLevel",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/ActionCriteria/getAll/{levelId}",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/ActionCriteria/getAll/{levelId:long}",
+        "methods": [
+          "GET"
+        ],
+        "controller": "SemBackDotNet10.OrganizationalExcellence.ActionCriteriaListController",
+        "action": "GetByLevel",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/stakeholderneedsPriority",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/stakeholderneedsPriority",
+        "methods": [
+          "GET"
+        ],
+        "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderNeedsPriorityController",
+        "action": "GetStakeHolderNeedsById",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/dashboard",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/dashboard",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+        "action": "CreateOrDelete",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/dashboard/reportDashboardPayeshPCNAllMonthByLevelId/result",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/dashboard/reportDashboardPayeshPCNAllMonthByLevelId/result",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+        "action": "AllMonthByLevelIdResult",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/sem/api/v1/actionPlanCatalog",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/actionPlanCatalog",
+        "methods": [
+          "PUT"
+        ],
+        "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogEditController",
+        "action": "Edit",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/actionPlanCatalog",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/actionPlanCatalog",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogCreateController",
+        "action": "Create",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/planing-level-user",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/planing-level-user",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.Controllers.PlaningLevelUserController",
+        "action": "CreateOrDeleteLevel",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/des/action-type",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/des/action-type",
+        "methods": [
+          "GET"
+        ],
+        "controller": "Common.controller.DesController",
+        "action": "GetAllActionTypes",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/user/tashilgar",
+    "status": "mapped_only",
+    "actions": [
+      {
+        "route": "api/v1/user/tashilgar",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.Controllers.UserController",
+        "action": "GetTashilgar",
+        "constructorActivates": true,
+        "state": "mapped_only"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/user/create",
+    "status": "mapped_stub",
+    "actions": [
+      {
+        "route": "api/v1/user/create",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.Controllers.UserController",
+        "action": "Create",
+        "constructorActivates": true,
+        "state": "mapped_stub"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sem/api/v1/organization",
+    "status": "mapped_stub",
+    "actions": [
+      {
+        "route": "api/v1/organization",
+        "methods": [
+          "POST"
+        ],
+        "controller": "SemBackDotNet10.Controllers.OrganizationController",
+        "action": "CreateOrganization",
+        "constructorActivates": true,
+        "state": "mapped_stub"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sem/api/v1/measureCatalog/insertHamsooMeasure",
+    "status": "mapped_stub",
+    "actions": [
+      {
+        "route": "api/v1/measureCatalog/insertHamsooMeasure",
+        "methods": [
+          "GET"
+        ],
+        "controller": "SemBackDotNet10.measureDomain.controller.MeasureCatalogController",
+        "action": "InsertHamsooMeasure",
+        "constructorActivates": true,
+        "state": "mapped_stub"
+      }
+    ]
+  }
+]

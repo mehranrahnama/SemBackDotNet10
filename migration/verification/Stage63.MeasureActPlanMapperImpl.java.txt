@@ -1,0 +1,188 @@
+package com.irisaco.mss.sem.measureDomain.mapper;
+
+import com.irisaco.mss.sem.measureDomain.controller.dto.measureActPlanDtos.MeasurePeriodCalculationDto;
+import com.irisaco.mss.sem.measureDomain.model.dto.MeasureActPlanDto;
+import com.irisaco.mss.sem.measureDomain.model.entity.Measure;
+import com.irisaco.mss.sem.measureDomain.model.entity.MeasureActPlan;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor"
+)
+@Component
+public class MeasureActPlanMapperImpl implements MeasureActPlanMapper {
+
+    @Override
+    public MeasureActPlan clone(MeasureActPlan base, Measure targetMeasure) {
+        if ( base == null && targetMeasure == null ) {
+            return null;
+        }
+
+        MeasureActPlan measureActPlan = new MeasureActPlan();
+
+        if ( base != null ) {
+            measureActPlan.setTaskUrl( base.getTaskUrl() );
+            measureActPlan.setConfirmstatus( base.getConfirmstatus() );
+            measureActPlan.setDeleted( base.getDeleted() );
+            measureActPlan.setOutCome( base.getOutCome() );
+            measureActPlan.setCorrectionStartDateAction( base.getCorrectionStartDateAction() );
+            measureActPlan.setCorrectionExecuter( base.getCorrectionExecuter() );
+            measureActPlan.setMonth( base.getMonth() );
+            measureActPlan.setPlanValue( base.getPlanValue() );
+            measureActPlan.setMonthPlanValue( base.getMonthPlanValue() );
+            measureActPlan.setActualValue( base.getActualValue() );
+            measureActPlan.setActive( base.isActive() );
+            measureActPlan.setDailyValue( base.getDailyValue() );
+            measureActPlan.setDeviation( base.getDeviation() );
+            measureActPlan.setCorrection( base.getCorrection() );
+            measureActPlan.setCorrectionDeadlineDate( base.getCorrectionDeadlineDate() );
+            measureActPlan.setCorrectionActualValue( base.getCorrectionActualValue() );
+            measureActPlan.setOuCome( base.getOuCome() );
+            measureActPlan.setRoyalVisionActId( base.getRoyalVisionActId() );
+            measureActPlan.setMeasurePCN( base.getMeasurePCN() );
+        }
+        measureActPlan.setMeasure( targetMeasure );
+
+        clearAuditFields( measureActPlan );
+        rewriteTaskUrlEntityId( base, measureActPlan );
+
+        return measureActPlan;
+    }
+
+    @Override
+    public void copyPlanValueAndActualValueAndMonthPlanValue(MeasureActPlan base, MeasureActPlan target) {
+        if ( base == null ) {
+            return;
+        }
+
+        target.setPlanValue( base.getPlanValue() );
+        target.setActualValue( base.getActualValue() );
+        target.setMonthPlanValue( base.getMonthPlanValue() );
+        target.setCreatedby( base.getCreatedby() );
+        target.setModifiedby( base.getModifiedby() );
+        target.setCreateddate( base.getCreateddate() );
+        target.setModifieddate( base.getModifieddate() );
+        target.setVersion( base.getVersion() );
+        target.setDeleteFirstStatus( base.getDeleteFirstStatus() );
+        target.setReplannedForHistory( base.isReplannedForHistory() );
+        target.setReplanStatusForHistory( base.getReplanStatusForHistory() );
+        target.setCorrectionStartDateAction( base.getCorrectionStartDateAction() );
+        target.setCorrectionExecuter( base.getCorrectionExecuter() );
+        target.setTaskUrl( base.getTaskUrl() );
+        target.setActive( base.isActive() );
+        target.setDailyValue( base.getDailyValue() );
+        target.setDeviation( base.getDeviation() );
+        target.setCorrection( base.getCorrection() );
+        target.setConfirmstatus( base.getConfirmstatus() );
+        target.setDeleted( base.getDeleted() );
+        target.setCorrectionDeadlineDate( base.getCorrectionDeadlineDate() );
+        target.setCorrectionActualValue( base.getCorrectionActualValue() );
+        target.setOuCome( base.getOuCome() );
+        target.setRoyalVisionActId( base.getRoyalVisionActId() );
+        target.setMeasurePCN( base.getMeasurePCN() );
+        target.setOutCome( base.getOutCome() );
+
+        clearAuditFields( target );
+        rewriteTaskUrlEntityId( base, target );
+    }
+
+    @Override
+    public void copyDailyValueAndActualValue(MeasureActPlan base, MeasureActPlan target) {
+        if ( base == null ) {
+            return;
+        }
+
+        target.setDailyValue( base.getDailyValue() );
+        target.setActualValue( base.getActualValue() );
+        target.setCreatedby( base.getCreatedby() );
+        target.setModifiedby( base.getModifiedby() );
+        target.setCreateddate( base.getCreateddate() );
+        target.setModifieddate( base.getModifieddate() );
+        target.setVersion( base.getVersion() );
+        target.setDeleteFirstStatus( base.getDeleteFirstStatus() );
+        target.setReplannedForHistory( base.isReplannedForHistory() );
+        target.setReplanStatusForHistory( base.getReplanStatusForHistory() );
+        target.setCorrectionStartDateAction( base.getCorrectionStartDateAction() );
+        target.setCorrectionExecuter( base.getCorrectionExecuter() );
+        target.setTaskUrl( base.getTaskUrl() );
+        target.setPlanValue( base.getPlanValue() );
+        target.setMonthPlanValue( base.getMonthPlanValue() );
+        target.setActive( base.isActive() );
+        target.setDeviation( base.getDeviation() );
+        target.setCorrection( base.getCorrection() );
+        target.setConfirmstatus( base.getConfirmstatus() );
+        target.setDeleted( base.getDeleted() );
+        target.setCorrectionDeadlineDate( base.getCorrectionDeadlineDate() );
+        target.setCorrectionActualValue( base.getCorrectionActualValue() );
+        target.setOuCome( base.getOuCome() );
+        target.setRoyalVisionActId( base.getRoyalVisionActId() );
+        target.setMeasurePCN( base.getMeasurePCN() );
+        target.setOutCome( base.getOutCome() );
+
+        clearAuditFields( target );
+        rewriteTaskUrlEntityId( base, target );
+    }
+
+    @Override
+    public MeasurePeriodCalculationDto mapToMeasurePeriodCalculationDto(MeasureActPlanDto dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        MeasurePeriodCalculationDto measurePeriodCalculationDto = new MeasurePeriodCalculationDto();
+
+        measurePeriodCalculationDto.setMonth( dto.getMonth() );
+        measurePeriodCalculationDto.setMonthPlanValue( dto.getMonthPlanValue() );
+        measurePeriodCalculationDto.setMonthPlanValueNew( dto.getMonthPlanValueNew() );
+        measurePeriodCalculationDto.setDailyValueNew( dto.getDailyValueNew() );
+
+        return measurePeriodCalculationDto;
+    }
+
+    @Override
+    public List<MeasurePeriodCalculationDto> mapToMeasurePeriodCalculationDtos(List<MeasureActPlanDto> dtos) {
+        if ( dtos == null ) {
+            return null;
+        }
+
+        List<MeasurePeriodCalculationDto> list = new ArrayList<MeasurePeriodCalculationDto>( dtos.size() );
+        for ( MeasureActPlanDto measureActPlanDto : dtos ) {
+            list.add( mapToMeasurePeriodCalculationDto( measureActPlanDto ) );
+        }
+
+        return list;
+    }
+
+    @Override
+    public MeasurePeriodCalculationDto mapEntityToMeasurePeriodCalculationDto(MeasureActPlan plan) {
+        if ( plan == null ) {
+            return null;
+        }
+
+        MeasurePeriodCalculationDto measurePeriodCalculationDto = new MeasurePeriodCalculationDto();
+
+        measurePeriodCalculationDto.setMonth( plan.getMonth() );
+        measurePeriodCalculationDto.setMonthPlanValue( plan.getMonthPlanValue() );
+        measurePeriodCalculationDto.setMonthPlanValueNew( plan.getMonthPlanValue() );
+        measurePeriodCalculationDto.setDailyValueNew( plan.getDailyValue() );
+
+        return measurePeriodCalculationDto;
+    }
+
+    @Override
+    public List<MeasurePeriodCalculationDto> mapEntityToMeasurePeriodCalculationDtos(List<MeasureActPlan> plans) {
+        if ( plans == null ) {
+            return null;
+        }
+
+        List<MeasurePeriodCalculationDto> list = new ArrayList<MeasurePeriodCalculationDto>( plans.size() );
+        for ( MeasureActPlan measureActPlan : plans ) {
+            list.add( mapEntityToMeasurePeriodCalculationDto( measureActPlan ) );
+        }
+
+        return list;
+    }
+}

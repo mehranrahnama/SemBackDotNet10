@@ -130,7 +130,7 @@ public sealed class ActionPlanByObjectReader(SemDbContext db)
             });
 
     public IQueryable<ActionPlanDto> Query(long tenantId, long userId, long levelId,
-        long planId, long objectId, long? status, string? filter)
+        long planId, long objectId, long? status, string? filter, bool plannedOnly = false)
     {
         var plans = db.DomainActionPlans.IgnoreQueryFilters().AsNoTracking()
             .Where(plan => plan.PlaningLevel != null && plan.PlaningLevel.FactoryId == tenantId &&
@@ -142,6 +142,11 @@ public sealed class ActionPlanByObjectReader(SemDbContext db)
                 plan.PlanPeriod != null && plan.PlanPeriod.PlanId == planId &&
                 plan.DeleteStatus == false && plan.Confirmstatus != null && plan.Confirmstatus != 50 &&
                 (status == null || plan.Confirmstatus == status));
+
+        if (plannedOnly)
+            plans = plans.Where(plan => plan.ActionPlanCatalog != null && plan.ActionPlanCatalog.IsPlanned &&
+                db.ActionActPlans.IgnoreQueryFilters().Any(activity => activity.ActionPlanCatalog != null &&
+                    activity.ActionPlanCatalog.Id == plan.ActionPlanCatalog.Id));
 
         if (filter is not null)
         {

@@ -1,0 +1,23 @@
+{
+  "scope": "project_build_and_isolated_kestrel",
+  "sdk": "10.0.403",
+  "productionEntryPointStarted": false,
+  "stages": {
+    "sdk": {
+      "status": "passed",
+      "exitCode": 0,
+      "elapsedSeconds": 5.71
+    },
+    "restore": {
+      "status": "timed_out",
+      "exitCode": null,
+      "elapsedSeconds": 95.2
+    }
+  },
+  "probe": null,
+  "localFeedArchivesChecked": 89,
+  "runnerUnitTests": {
+    "passed": 3
+  },
+  "directFallback": "timed_out_without_compilation_result"
+}

@@ -37,7 +37,11 @@ public class StakeHolderGroupRepository : BaseRepository<StakeHolderGroup>, ISta
             });
 
         var total = await query.LongCountAsync(ct);
-        var items = await global::Common.utils.PageUtils.Apply(query, pageable).ToListAsync(ct);
+        // Java orders by the entity ID; the projected DTO exposes it under a different name.
+        var dtoPage = string.Equals(pageable.OrderBy, "id", StringComparison.OrdinalIgnoreCase)
+            ? pageable with { OrderBy = nameof(StakeHolderGroupDto.StakeHolderGroupId) }
+            : pageable;
+        var items = await global::Common.utils.PageUtils.Apply(query, dtoPage).ToListAsync(ct);
         return new PagedResult<StakeHolderGroupDto> { Items = items, TotalElements = total, Page = pageable.Page, Size = pageable.Size };
     }
 

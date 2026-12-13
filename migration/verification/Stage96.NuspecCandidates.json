@@ -1,0 +1,384 @@
+{
+  "archives_scanned": 41,
+  "packages": {
+    "Crc32.NET": [
+      {
+        "constraint": "1.2.0",
+        "parent": "MiNET.LevelDB",
+        "parent_version": "1.0.36",
+        "target_framework": ".NETCoreApp3.1"
+      }
+    ],
+    "Maybe.NET": [
+      {
+        "constraint": "1.0.123",
+        "parent": "MiNET.LevelDB",
+        "parent_version": "1.0.36",
+        "target_framework": ".NETCoreApp3.1"
+      }
+    ],
+    "Microsoft.Bcl.Cryptography": [
+      {
+        "constraint": "10.0.2",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": "net10.0"
+      },
+      {
+        "constraint": "10.0.2",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": ".NETFramework4.6.2"
+      },
+      {
+        "constraint": "10.0.2",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": ".NETFramework4.7.2"
+      },
+      {
+        "constraint": "10.0.2",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": "net6.0"
+      },
+      {
+        "constraint": "10.0.2",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "10.0.2",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "10.0.2",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": ".NETStandard2.0"
+      }
+    ],
+    "Microsoft.CodeAnalysis.Analyzers": [
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETStandard2.0"
+      },
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETStandard2.0"
+      },
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETFramework4.7.2"
+      },
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "3.11.0",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      }
+    ],
+    "Microsoft.CodeAnalysis.Common": [
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETStandard2.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETStandard2.0"
+      }
+    ],
+    "Microsoft.CodeAnalysis.Workspaces.Common": [
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETStandard2.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETFramework4.7.2"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "[5.0.0, 5.0.0]",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      }
+    ],
+    "Microsoft.IdentityModel.Logging": [
+      {
+        "constraint": "8.23.0",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": "net10.0"
+      },
+      {
+        "constraint": "8.23.0",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": ".NETFramework4.6.2"
+      },
+      {
+        "constraint": "8.23.0",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": ".NETFramework4.7.2"
+      },
+      {
+        "constraint": "8.23.0",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": "net6.0"
+      },
+      {
+        "constraint": "8.23.0",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "8.23.0",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "8.23.0",
+        "parent": "Microsoft.IdentityModel.Tokens",
+        "parent_version": "8.23.0",
+        "target_framework": ".NETStandard2.0"
+      }
+    ],
+    "Microsoft.IdentityModel.Protocols": [
+      {
+        "constraint": "8.19.2",
+        "parent": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+        "parent_version": "8.19.2",
+        "target_framework": "net10.0"
+      },
+      {
+        "constraint": "8.19.2",
+        "parent": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+        "parent_version": "8.19.2",
+        "target_framework": ".NETFramework4.6.2"
+      },
+      {
+        "constraint": "8.19.2",
+        "parent": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+        "parent_version": "8.19.2",
+        "target_framework": ".NETFramework4.7.2"
+      },
+      {
+        "constraint": "8.19.2",
+        "parent": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+        "parent_version": "8.19.2",
+        "target_framework": "net6.0"
+      },
+      {
+        "constraint": "8.19.2",
+        "parent": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+        "parent_version": "8.19.2",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "8.19.2",
+        "parent": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+        "parent_version": "8.19.2",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "8.19.2",
+        "parent": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+        "parent_version": "8.19.2",
+        "target_framework": ".NETStandard2.0"
+      }
+    ],
+    "Microsoft.VisualStudio.SolutionPersistence": [
+      {
+        "constraint": "1.0.52",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETFramework4.7.2"
+      },
+      {
+        "constraint": "1.0.52",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "1.0.52",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      }
+    ],
+    "System.CodeDom": [
+      {
+        "constraint": "6.0.0",
+        "parent": "Mono.TextTemplating",
+        "parent_version": "3.0.0",
+        "target_framework": "net6.0"
+      },
+      {
+        "constraint": "6.0.0",
+        "parent": "Mono.TextTemplating",
+        "parent_version": "3.0.0",
+        "target_framework": ".NETStandard2.0"
+      }
+    ],
+    "System.Composition": [
+      {
+        "constraint": "9.0.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "9.0.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "9.0.0",
+        "parent": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETStandard2.0"
+      },
+      {
+        "constraint": "9.0.0",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": ".NETFramework4.7.2"
+      },
+      {
+        "constraint": "9.0.0",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "9.0.0",
+        "parent": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+        "parent_version": "5.0.0",
+        "target_framework": "net9.0"
+      }
+    ],
+    "System.Configuration.ConfigurationManager": [
+      {
+        "constraint": "4.5.0",
+        "parent": "log4net",
+        "parent_version": "2.0.14",
+        "target_framework": ".NETStandard2.0"
+      },
+      {
+        "constraint": "8.0.1",
+        "parent": "Microsoft.Data.SqlClient",
+        "parent_version": "6.1.7",
+        "target_framework": "net8.0"
+      },
+      {
+        "constraint": "9.0.11",
+        "parent": "Microsoft.Data.SqlClient",
+        "parent_version": "6.1.7",
+        "target_framework": "net9.0"
+      },
+      {
+        "constraint": "8.0.1",
+        "parent": "Microsoft.Data.SqlClient",
+        "parent_version": "6.1.7",
+        "target_framework": ".NETStandard2.0"
+      }
+    ]
+  },
+  "scope": "Local .nuspec declarations from all groups; not NuGet framework selection or a resolved graph."
+}

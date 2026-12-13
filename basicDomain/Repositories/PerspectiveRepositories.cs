@@ -132,41 +132,7 @@ public class MainStrategyRepository : BaseRepository<MainStrategy>, IMainStrateg
     }
 }
 
-// ---------- گزارش‌ها (StrategyMap و ...) ----------
-
-public interface IStrategyMapRepository
-{
-    Task<List<StrategyMap>> StrategyMapReportAsync(long? planId, long? levelId, long? month, CancellationToken ct = default);
-}
-
-public class StrategyMapRepository : IStrategyMapRepository
-{
-    private readonly SemDbContext _context;
-
-    public StrategyMapRepository(SemDbContext context) => _context = context;
-
-    public Task<List<StrategyMap>> StrategyMapReportAsync(long? planId, long? levelId, long? month, CancellationToken ct = default)
-    {
-        return _context.Database.SqlQuery<StrategyMap>($"EXEC [dbo].[Report_StrategyMap] {planId}, {levelId}, {month}").ToListAsync(ct);
-    }
-}
-
-public interface IStrategyMapDashboardRepository
-{
-    Task<List<StrategyMapDashboard>> StrategyMapDashboardReportAsync(long? planId, long? levelId, long? month, CancellationToken ct = default);
-}
-
-public class StrategyMapDashboardRepository : IStrategyMapDashboardRepository
-{
-    private readonly SemDbContext _context;
-
-    public StrategyMapDashboardRepository(SemDbContext context) => _context = context;
-
-    public Task<List<StrategyMapDashboard>> StrategyMapDashboardReportAsync(long? planId, long? levelId, long? month, CancellationToken ct = default)
-    {
-        return _context.Database.SqlQuery<StrategyMapDashboard>($"EXEC [dbo].[Report_StrategyMapDashboard] {planId}, {levelId}, {month}").ToListAsync(ct);
-    }
-}
+// ---------- Strategy-object detail reports ----------
 
 public interface IReportMeasureDataByStrategyObjectIdRepository
 {

@@ -1,24 +1,23 @@
-#nullable enable
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using SemBackDotNet10.basicDomain.Model.Entity;
 
+namespace SemBackDotNet10.basicDomain.Repositories;
 
-namespace SemBackDotNet10.baseDomain.repository;
-
-public interface IStrategyMapRepository : ISemRepository<StrategyMap, long>
+public interface IStrategyMapRepository
 {
-    Task<List<StrategyMap>> StrategyMapReportAsync(long planId, long levelId, long month, CancellationToken ct = default);
+    Task<List<StrategyMap>> StrategyMapReportAsync(long? planId, long? levelId, long? month, CancellationToken ct = default);
 }
 
-public sealed class StrategyMapRepository(DbContext db)
-    : SemRepository<StrategyMap, long>(db), IStrategyMapRepository
+public sealed class StrategyMapRepository(DbContext db) : IStrategyMapRepository
 {
-    public Task<List<StrategyMap>> StrategyMapReportAsync(long planId, long levelId, long month, CancellationToken ct = default)
+    public Task<List<StrategyMap>> StrategyMapReportAsync(long? planId, long? levelId, long? month, CancellationToken ct = default)
     {
-        return Set.FromSqlInterpolated($"EXEC [dbo].[Report_StrategyMap] {planId}, {levelId}, {month}").ToListAsync(ct);
+        // The procedure accepts SQL int; preserve optional inputs without truncating oversized values.
+        var sqlPlanId = checked((int?)planId);
+        var sqlLevelId = checked((int?)levelId);
+        var sqlMonth = checked((int?)month);
+        return db.Database.SqlQuery<StrategyMap>(
+            $"EXEC [dbo].[Report_StrategyMap] @planId = {sqlPlanId}, @levelId = {sqlLevelId}, @month = {sqlMonth}")
+            .ToListAsync(ct);
     }
 }

@@ -1,7 +1,18 @@
+using global::Common.utils;
+
 namespace SemBackDotNet10.measureDomain.controller;
 
 internal static class MeasureDefaultPlanCalculator
 {
+    private static readonly HashSet<string> DefaultRootTenants = new(StringComparer.OrdinalIgnoreCase)
+    {
+        TenantNameConstants.TENANT_IRISA, TenantNameConstants.TENANT_HOSCO, TenantNameConstants.TENANT_SANGAN,
+        TenantNameConstants.TENANT_SEFIDDASH, TenantNameConstants.TENANT_BASA, TenantNameConstants.TENANT_ZOBAHAN
+    };
+
+    public static bool AllowsDefaultRootPlanning(string tenantName, bool hasRelations) =>
+        !hasRelations && DefaultRootTenants.Contains(tenantName);
+
     public static bool TryGetActiveMonths(int period, bool alreadyPlanned, string? customMonth, out HashSet<int> activeMonths)
     {
         activeMonths = new HashSet<int>();

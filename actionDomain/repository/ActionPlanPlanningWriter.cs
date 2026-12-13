@@ -4,19 +4,14 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using SemBackDotNet10.actionDomain.domain;
 using SemBackDotNet10.actionDomain.model.entity;
+using SemBackDotNet10.actionDomain.persistence;
 
 namespace SemBackDotNet10.actionDomain.repository;
 
-/// <summary>Planning queries and tracked mutations; the caller owns flush and transaction.</summary>
+/// <summary>Tracked planning mutations; the caller owns flush and transaction.</summary>
 public sealed class ActionPlanPlanningWriter(DbContext db)
 {
-    public bool findAddToSupremeLevelByActionPlanCatalogIdAndStrategyObjectId(long? actionPlanCatalogId)
-    {
-        // The Java query has no strategy-object parameter despite its method name.
-        return db.Set<ActionPlan>().Any(x => actionPlanCatalogId != null
-            && x.ActionPlanCatalog != null && x.ActionPlanCatalog.Id == actionPlanCatalogId.Value
-            && x.DeleteStatus == false && x.AddToSupremeLevel == true);
-    }
+    internal bool UsesUnitOfWork(ActionPlanningUnitOfWork unitOfWork) => unitOfWork.UsesContext(db);
 
     public List<ActionPlan> findByActionPlanCatalogIdAndStrategyObjId(
         long? actionPlanCatalogId, long? strategyObjectId)

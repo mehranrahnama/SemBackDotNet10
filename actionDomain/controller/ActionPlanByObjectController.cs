@@ -47,7 +47,7 @@ public sealed class ActionPlanByObjectController(
             return BadRequest(new { message = "شناسه‌ها یا اطلاعات صفحه‌بندی معتبر نیست." });
 
         await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct);
-        var query = reader.Query(tenant.TenantId, runtime.User.Id, levelId, planId, objectId, input.Status, input.Filter);
+        var query = reader.Query(tenant.TenantId, runtime.User.Id, levelId, planId, objectId, input.Status, input.Filter, plannedOnly);
         var total = await query.LongCountAsync(ct);
         var limit = Math.Min(size, 200);
         var sorted = string.Equals(direction, "DESC", StringComparison.OrdinalIgnoreCase)
@@ -110,11 +110,6 @@ public sealed class ActionPlanByObjectController(
             }
         }
 
-        if (plannedOnly)
-        {
-            items = items.Where(item => item.IsPlanned == 2).ToList();
-            total = items.Count;
-        }
         return Ok(new ServicePage<SemBackDotNet10.actionDomain.model.dto.ActionPlanDto>(items, total, page, limit));
     }
 }

@@ -7,12 +7,28 @@ public sealed class TcpLdapAuthenticator : ILdapAuthenticator
 {
     public async Task CheckConnectionAsync(AuthProviderEntity provider, CancellationToken cancellationToken = default)
     {
-        if (!Uri.TryCreate(provider.LdapUrl, UriKind.Absolute, out var uri) ||
-            string.IsNullOrWhiteSpace(uri.Host))
-            throw new InvalidOperationException("LDAP provider URL is invalid.");
+        Exception? lastFailure = null;
+        foreach (var address in (provider.LdapUrl ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || string.IsNullOrWhiteSpace(uri.Host) ||
+                !(uri.Scheme.Equals("ldap", StringComparison.OrdinalIgnoreCase) || uri.Scheme.Equals("ldaps", StringComparison.OrdinalIgnoreCase)))
+                continue;
 
-        var port = uri.Port > 0 ? uri.Port : uri.Scheme.Equals("ldaps", StringComparison.OrdinalIgnoreCase) ? 636 : 389;
-        using var client = new TcpClient();
-        await client.ConnectAsync(uri.Host, port, cancellationToken);
+            var port = uri.Port > 0 ? uri.Port : uri.Scheme.Equals("ldaps", StringComparison.OrdinalIgnoreCase) ? 636 : 389;
+            try
+            {
+                using var client = new TcpClient();
+                await client.ConnectAsync(uri.Host, port, cancellationToken);
+                return;
+            }
+            catch (SocketException exception)
+            {
+                lastFailure = exception;
+            }
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        throw new InvalidOperationException("No configured LDAP server is reachable.", lastFailure);
     }
 }

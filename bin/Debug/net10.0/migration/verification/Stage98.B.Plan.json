@@ -1,0 +1,196 @@
+{
+  "scope": "Download candidates for the observed parent constraints only; not a NuGet resolution or lock file.",
+  "selected": [
+    {
+      "id": "Microsoft.Bcl.AsyncInterfaces",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "Azure.Core/1.50.0",
+          "constraint_as_reported": "8.0.0"
+        }
+      ],
+      "candidate_version": "8.0.0"
+    },
+    {
+      "id": "Microsoft.Identity.Client.Extensions.Msal",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "Azure.Identity/1.17.1",
+          "constraint_as_reported": "4.78.0"
+        }
+      ],
+      "candidate_version": "4.78.0"
+    },
+    {
+      "id": "Microsoft.Identity.Client.NativeInterop",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "Microsoft.Identity.Client.Broker/4.84.2",
+          "constraint_as_reported": "0.20.6"
+        }
+      ],
+      "candidate_version": "0.20.6"
+    },
+    {
+      "id": "Microsoft.IdentityModel.Abstractions",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "Microsoft.Identity.Client/4.84.2",
+          "constraint_as_reported": "8.14.0"
+        },
+        {
+          "package": "Microsoft.IdentityModel.Logging/8.23.0",
+          "constraint_as_reported": "8.23.0"
+        }
+      ],
+      "candidate_version": "8.23.0"
+    },
+    {
+      "id": "NETStandard.Library",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "Crc32.NET/1.2.0",
+          "constraint_as_reported": "2.0.0"
+        }
+      ],
+      "candidate_version": "2.0.0"
+    },
+    {
+      "id": "System.ClientModel",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "Azure.Core/1.50.0",
+          "constraint_as_reported": "1.8.0"
+        }
+      ],
+      "candidate_version": "1.8.0"
+    },
+    {
+      "id": "System.Composition.AttributedModel",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "System.Composition/9.0.0",
+          "constraint_as_reported": "9.0.0"
+        }
+      ],
+      "candidate_version": "9.0.0"
+    },
+    {
+      "id": "System.Composition.Convention",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "System.Composition/9.0.0",
+          "constraint_as_reported": "9.0.0"
+        }
+      ],
+      "candidate_version": "9.0.0"
+    },
+    {
+      "id": "System.Composition.Hosting",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "System.Composition/9.0.0",
+          "constraint_as_reported": "9.0.0"
+        }
+      ],
+      "candidate_version": "9.0.0"
+    },
+    {
+      "id": "System.Composition.Runtime",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "System.Composition/9.0.0",
+          "constraint_as_reported": "9.0.0"
+        }
+      ],
+      "candidate_version": "9.0.0"
+    },
+    {
+      "id": "System.Composition.TypedParts",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "System.Composition/9.0.0",
+          "constraint_as_reported": "9.0.0"
+        }
+      ],
+      "candidate_version": "9.0.0"
+    },
+    {
+      "id": "System.IO.Packaging",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "DocumentFormat.OpenXml.Framework/3.1.1",
+          "constraint_as_reported": "8.0.1"
+        }
+      ],
+      "candidate_version": "8.0.1"
+    },
+    {
+      "id": "System.Memory.Data",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "Azure.Core/1.50.0",
+          "constraint_as_reported": "8.0.1"
+        }
+      ],
+      "candidate_version": "8.0.1"
+    },
+    {
+      "id": "System.Security.Cryptography.ProtectedData",
+      "diagnostic_codes": [
+        "NU1102"
+      ],
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "6.0.0"
+        },
+        {
+          "package": "System.Configuration.ConfigurationManager/9.0.11",
+          "constraint_as_reported": "9.0.11"
+        }
+      ],
+      "candidate_version": "9.0.11"
+    }
+  ],
+  "blocked": []
+}

@@ -1,0 +1,16 @@
+{
+  "standalone_vs_stage100": {
+    "baseline_package_count": 82,
+    "new_package_count": 82,
+    "only_in_baseline": [],
+    "only_in_new": []
+  },
+  "referenced_app_vs_stage100": {
+    "baseline_package_count": 82,
+    "new_package_count": 82,
+    "only_in_baseline": [],
+    "only_in_new": []
+  },
+  "app_stage98_runtime_identities_not_in_new_restore": [],
+  "probe_stage98_runtime_identities_not_in_new_restore": []
+}

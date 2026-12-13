@@ -1,0 +1,178 @@
+{
+  "restore_exit": 1,
+  "status": "restore-not-successful",
+  "errors": [
+    {
+      "code": "NU1101",
+      "library_id": "ClosedXML.Parser"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "DocumentFormat.OpenXml"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "ExcelNumberFormat"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "RBush.Signed"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "SixLabors.Fonts"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.IdentityModel.Protocols.OpenIdConnect"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.Data.SqlClient"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Humanizer.Core"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.CodeAnalysis.CSharp.Workspaces"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.CodeAnalysis.Workspaces.MSBuild"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Mono.TextTemplating"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.Build.Framework"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.CodeAnalysis.CSharp"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Elastic.Transport"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "LibNoise.NetStandart"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "MiNET.LevelDB"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "MiNET.astar"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "MiNET.fnbt"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.IO.RecyclableMemoryStream"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Portable.BouncyCastle"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "SharpAvi"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "SixLabors.ImageSharp"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "SixLabors.ImageSharp.Drawing"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "System.IO.Hashing"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "System.Security.Cryptography.ProtectedData"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "jose-jwt"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "log4net"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.IdentityModel.JsonWebTokens"
+    },
+    {
+      "code": "NU1101",
+      "library_id": "Microsoft.IdentityModel.Tokens"
+    }
+  ],
+  "missing_ids": [
+    "ClosedXML.Parser",
+    "DocumentFormat.OpenXml",
+    "Elastic.Transport",
+    "ExcelNumberFormat",
+    "Humanizer.Core",
+    "jose-jwt",
+    "LibNoise.NetStandart",
+    "log4net",
+    "Microsoft.Build.Framework",
+    "Microsoft.CodeAnalysis.CSharp",
+    "Microsoft.CodeAnalysis.CSharp.Workspaces",
+    "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+    "Microsoft.Data.SqlClient",
+    "Microsoft.IdentityModel.JsonWebTokens",
+    "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+    "Microsoft.IdentityModel.Tokens",
+    "Microsoft.IO.RecyclableMemoryStream",
+    "MiNET.astar",
+    "MiNET.fnbt",
+    "MiNET.LevelDB",
+    "Mono.TextTemplating",
+    "Portable.BouncyCastle",
+    "RBush.Signed",
+    "SharpAvi",
+    "SixLabors.Fonts",
+    "SixLabors.ImageSharp",
+    "SixLabors.ImageSharp.Drawing",
+    "System.IO.Hashing",
+    "System.Security.Cryptography.ProtectedData"
+  ],
+  "version_issue_ids": [],
+  "approximation_warning_ids": [
+    "Microsoft.TestPlatform.ObjectModel"
+  ],
+  "resolved_packages": [
+    "BCrypt.Net-Next/4.0.3",
+    "ClosedXML/0.105.1",
+    "Elastic.Clients.Elasticsearch/8.18.0",
+    "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.14",
+    "Microsoft.AspNetCore.OpenApi/10.0.14",
+    "Microsoft.EntityFrameworkCore.Abstractions/10.0.14",
+    "Microsoft.EntityFrameworkCore.Analyzers/10.0.14",
+    "Microsoft.EntityFrameworkCore.Design/10.0.14",
+    "Microsoft.EntityFrameworkCore.Relational/10.0.14",
+    "Microsoft.EntityFrameworkCore.SqlServer/10.0.14",
+    "Microsoft.EntityFrameworkCore/10.0.14",
+    "Microsoft.Extensions.DependencyModel/10.0.14",
+    "Microsoft.OpenApi/2.12.2",
+    "Microsoft.TestPlatform.ObjectModel/17.14.1",
+    "MiNET/1.26.34.2309",
+    "Newtonsoft.Json/13.0.4",
+    "System.DirectoryServices.Protocols/10.0.0",
+    "System.IdentityModel.Tokens.Jwt/8.23.0",
+    "System.Linq.Dynamic.Core/1.7.4"
+  ]
+}

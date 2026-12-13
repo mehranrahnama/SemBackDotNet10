@@ -84,11 +84,20 @@ public class ActionPlanDomainService
                 "خطایی در به‌روزرسانی مقادیر PCN سال جاری رخ داد!");
         }
     }
-    // TODO(signature): ) { Map<Long, YearPcn> yearPcnMap = new LinkedHashMap<>(); if (endYear < startYear) { return yearPcnMap; } if (currentYear < startYear || currentYear > endYear 
-    long? yearToPlanId(long? year)
+    /// <summary>Calculates ordered annual PCN values without writing to the repository.</summary>
+    public OrderedDictionary<long, YearPcn> calculateYearPcnByPlanId(
+        int startYear, int endYear, int currentYear,
+        decimal? currentYearStartPcn, decimal? currentYearCompletePcn)
     {
-        // TODO: بدنه‌ی متد از جاوا منتقل شود — year)
-        throw new NotImplementedException();
+        var values = ActionPlanYearPcnDistributionCalculator.Calculate(
+            startYear, endYear, currentYear, currentYearStartPcn, currentYearCompletePcn,
+            static () => new SemBackDotNet10.Common.exception.BusinessException(
+                global::Common.messages.BusinessMessages.INCONSISTENT_YEAR_PLAN_DATA));
+
+        var result = new OrderedDictionary<long, YearPcn>(values.Count);
+        foreach (var (planId, value) in values)
+            result.Add(planId, new YearPcn(value.YearStartPcn, value.YearCompletePcn));
+        return result;
     }
     void updateAddToSupremeLevelByCatalog(long? actionPlanCatalogId, bool addToSupremeLevel)
     {

@@ -1,0 +1,17 @@
+{
+  "scope": "NU1101/NU1102 errors and package-parent constraints in targets.net10.0 from fresh assets; excludes direct project constraints and is not a resolved graph.",
+  "packages": [
+    {
+      "id": "Microsoft.NETCore.Platforms",
+      "diagnostic_codes": [
+        "NU1101"
+      ],
+      "requested_by": [
+        {
+          "package": "NETStandard.Library/2.0.0",
+          "constraint_as_reported": "1.1.0"
+        }
+      ]
+    }
+  ]
+}

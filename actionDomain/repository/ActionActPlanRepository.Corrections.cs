@@ -8,7 +8,7 @@ namespace SemBackDotNet10.actionDomain.repository;
 public sealed partial class ActionActPlanRepository
 {
     public ActionActPlan? FindForCorrection(long? id)
-        => id is null ? null : Set.Include(x => x.ActionPlanCatalog)
+        => id is null ? null : Set.Include(x => x.ActionPlanCatalog).ThenInclude(x => x!.PlaningLevel)
             .Include(x => x.PlanPeriod).Include(x => x.CorrectionExecuter)
             .SingleOrDefault(x => x.Id == id.Value);
 

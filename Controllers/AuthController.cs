@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using SemBackDotNet10.SecurityDomain.Authentication;
 using SemBackDotNet10.SecurityDomain.Infrastructure.Authentication;
 using SemBackDotNet10.SecurityDomain.Interfaces;
@@ -13,18 +14,24 @@ namespace SemBackDotNet10.Controllers;
 
 [ApiController]
 [Route("api/v1/auth")]
-public sealed class AuthController(IAuthenticationService authentication, LocalTokenService tokens, TenantContext tenant, IConfiguration configuration) : ControllerBase
+public sealed class AuthController(IAuthenticationService authentication, LocalTokenService tokens, TenantContext tenant, SemAuthenticationSettings settings) : ControllerBase
 {
     [AllowAnonymous]
+    [EnableRateLimiting("SemPasswordLogin")]
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] JwtRequest request, CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(configuration["sem:jwt:secret"]) || string.IsNullOrWhiteSpace(configuration["Authentication:Audience"]) || string.IsNullOrWhiteSpace(configuration["Authentication:Authority"]))
+        if (!settings.LocalEnabled)
             return StatusCode(StatusCodes.Status503ServiceUnavailable, new { error = "AUTHENTICATION_NOT_CONFIGURED" });
+        var method = request.Method?.Trim().ToLowerInvariant();
+        if (method is not (null or "local" or "ldap") ||
+            (request.RegistrationId is not null && (method != "ldap" || string.IsNullOrWhiteSpace(request.RegistrationId))))
+            return BadRequest(new { error = "INVALID_LOGIN_METHOD" });
         if (!tenant.HasTenant || (request.CurrentTenant.HasValue && request.CurrentTenant != tenant.TenantId))
             return StatusCode(StatusCodes.Status403Forbidden, new { error = "TENANT_NOT_FOUND", message = "Tenant could not be resolved." });
-        var result = await authentication.AuthenticateAsync(new AuthenticationRequest(request.Username, request.Password, tenant.TenantId), cancellationToken);
-        if (!result.IsAuthenticated || result.UserId is null || result.AccountId is null)
+        var result = await authentication.AuthenticateAsync(new AuthenticationRequest(request.Username, request.Password, tenant.TenantId,
+            method, request.RegistrationId?.Trim()), cancellationToken);
+        if (!result.IsAuthenticated || result.TenantId != tenant.TenantId || result.UserId is null || result.AccountId is null)
             return Unauthorized(new { error = "INVALID_CREDENTIALS", message = "Invalid username or password." });
         var issued = await tokens.CreateAsync(result, cancellationToken);
         SetSessionCookie(issued);
@@ -35,6 +42,8 @@ public sealed class AuthController(IAuthenticationService authentication, LocalT
     [HttpPost("refreshtoken")]
     public async Task<IActionResult> Refresh([FromBody] JwtRefreshRequest request, CancellationToken cancellationToken)
     {
+        if (!settings.LocalEnabled)
+            return StatusCode(StatusCodes.Status503ServiceUnavailable, new { error = "AUTHENTICATION_NOT_CONFIGURED" });
         if (!tenant.HasTenant || (request.CurOrgan.HasValue && request.CurOrgan != tenant.TenantId))
             return Unauthorized();
         var issued = await tokens.RotateAsync(request.RefreshToken, tenant.TenantId, cancellationToken);
@@ -49,7 +58,8 @@ public sealed class AuthController(IAuthenticationService authentication, LocalT
     public async Task<IActionResult> Logoff(CancellationToken cancellationToken)
     {
         var header = Request.Headers.Authorization.ToString();
-        if (long.TryParse(User.FindFirstValue("account_id"), out var accountId) && header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+        if (User.FindFirstValue("iss") == LocalTokenService.Issuer &&
+            long.TryParse(User.FindFirstValue("account_id"), out var accountId) && header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
             await tokens.RevokeAsync(header[7..].Trim(), accountId, cancellationToken);
         Response.Cookies.Delete("sessionKey", new CookieOptions { Path = Request.PathBase.HasValue ? Request.PathBase.Value : "/" });
         return Ok();

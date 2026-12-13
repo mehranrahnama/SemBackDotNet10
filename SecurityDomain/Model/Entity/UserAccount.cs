@@ -30,9 +30,8 @@ namespace SemBackDotNet10.SecurityDomain.Model.Entity
         // ----------------------------
         // Password
         // ----------------------------
-        [Required]
-        [Column("password", TypeName = "nvarchar(50)")]
-        public string Password { get; set; } = null!;
+        [Column("password", TypeName = "nvarchar(100)")]
+        public string? Password { get; set; }
 
         // ----------------------------
         // User Relation

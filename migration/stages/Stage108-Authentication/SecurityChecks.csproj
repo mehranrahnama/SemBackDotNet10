@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Root>../../..</Root>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.Extensions.Configuration" />
+    <Using Include="Microsoft.Extensions.Logging" />
+    <Compile Include="$(Root)/SecurityDomain/Authentication/*.cs" />
+    <Compile Include="$(Root)/SecurityDomain/Model/Entity/KeycloakOptions.cs;$(Root)/SecurityDomain/Model/Entity/AuthProviderEntity.cs" />
+    <Compile Include="$(Root)/SecurityDomain/Tenancy/TenantContext.cs" />
+    <Compile Include="$(Root)/SecurityDomain/Interfaces/IAuthenticationService.cs;$(Root)/SecurityDomain/Interfaces/IUserAccountRepository.cs;$(Root)/SecurityDomain/Interfaces/IUserRepository.cs;$(Root)/SecurityDomain/Interfaces/IPasswordVerifier.cs;$(Root)/SecurityDomain/Interfaces/IRoleRepository.cs" />
+    <Compile Include="$(Root)/SecurityDomain/Providers/IAuthProviderRepository.cs;$(Root)/SecurityDomain/Providers/IAuthenticationProvider.cs;$(Root)/SecurityDomain/Providers/ProviderTypeResolver.cs" />
+    <Compile Include="$(Root)/SecurityDomain/Infrastructure/Authentication/SemAuthenticationSettings.cs;$(Root)/SecurityDomain/Infrastructure/Authentication/JdbcAuthenticationService.cs;$(Root)/SecurityDomain/Infrastructure/Authentication/ProviderAuthenticationService.cs" />
+    <Compile Include="$(Root)/SecurityDomain/Infrastructure/Security/LocalUserClaimsMiddleware.cs;$(Root)/SecurityDomain/Infrastructure/Security/TenantJwtValidationMiddleware.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LdapAssembly)' != ''">
+    <Reference Include="System.DirectoryServices.Protocols" HintPath="$(LdapAssembly)" />
+    <Compile Include="$(Root)/SecurityDomain/Infrastructure/Authentication/LdapAuthenticationProvider.cs" />
+  </ItemGroup>
+</Project>

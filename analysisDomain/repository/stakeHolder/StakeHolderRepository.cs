@@ -3,9 +3,7 @@ using Common.utils;
 using Microsoft.EntityFrameworkCore;
 using SemBackDotNet10.analysisDomain.model.dto.stakeHolder;
 using SemBackDotNet10.analysisDomain.model.entity.stakeHolder;
-
 using SemBackDotNet10.Data;
-using System.Linq.Dynamic.Core;
 
 namespace SemBackDotNet10.analysisDomain.repository.stakeHolder;
 
@@ -37,7 +35,11 @@ public class StakeHolderRepository : BaseRepository<StakeHolder>, IStakeHolderRe
             });
 
         var total = await query.LongCountAsync(ct);
-        var items = await query.Apply(pageable).ToListAsync(ct);
+        // Java sorts by the entity key, but the API projection exposes it as StakeHolderId.
+        var dtoPage = string.Equals(pageable.OrderBy, "id", StringComparison.OrdinalIgnoreCase)
+            ? pageable with { OrderBy = nameof(StakeHolderDto.StakeHolderId) }
+            : pageable;
+        var items = await query.Apply(dtoPage).ToListAsync(ct);
         return new global::SemBackDotNet10.Common.Pagination.PagedResult<StakeHolderDto> { Items = items, TotalElements = total, Page = pageable.Page, Size = pageable.Size };
     }
 

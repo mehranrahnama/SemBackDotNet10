@@ -1,0 +1,85 @@
+{
+  "scope": "archived evidence only; no restore, build, HTTP or SQL executed",
+  "builds": {
+    "application": {
+      "unique_nu1603": 1,
+      "graph_selections": {
+        "SemBackDotNet10": {
+          "MiNET": "1.26.34.2309",
+          "Microsoft.TestPlatform.ObjectModel": "17.14.1",
+          "Newtonsoft.Json": "13.0.4"
+        }
+      },
+      "diagnostics": [
+        {
+          "project": "SemBackDotNet10",
+          "parent": "MiNET",
+          "parent_version": "1.26.34.2309",
+          "dependency": "Microsoft.TestPlatform.ObjectModel",
+          "minimum": "17.0.0",
+          "resolved": "17.14.1",
+          "feed_versions": [
+            "17.14.1"
+          ]
+        }
+      ],
+      "build_log": "Stage102.Build.log",
+      "restore_log": "Stage101.app.Restore.log",
+      "graph_summary": "Stage101.app.Assets.json"
+    },
+    "mvc_probe": {
+      "unique_nu1603": 3,
+      "graph_selections": {
+        "Probe": {
+          "MiNET": "1.26.34.2309",
+          "Microsoft.TestPlatform.ObjectModel": "17.14.1",
+          "Newtonsoft.Json": "13.0.3"
+        },
+        "SemBackDotNet10": {
+          "MiNET": "1.26.34.2309",
+          "Microsoft.TestPlatform.ObjectModel": "17.14.1",
+          "Newtonsoft.Json": "13.0.4"
+        }
+      },
+      "diagnostics": [
+        {
+          "project": "SemBackDotNet10",
+          "parent": "MiNET",
+          "parent_version": "1.26.34.2309",
+          "dependency": "Microsoft.TestPlatform.ObjectModel",
+          "minimum": "17.0.0",
+          "resolved": "17.14.1",
+          "feed_versions": [
+            "17.14.1"
+          ]
+        },
+        {
+          "project": "Stage98MvcProbe",
+          "parent": "MiNET",
+          "parent_version": "1.26.34.2309",
+          "dependency": "Microsoft.TestPlatform.ObjectModel",
+          "minimum": "17.0.0",
+          "resolved": "17.14.1",
+          "feed_versions": [
+            "17.14.1"
+          ]
+        },
+        {
+          "project": "Stage98MvcProbe",
+          "parent": "MiNET",
+          "parent_version": "1.26.34.2309",
+          "dependency": "Newtonsoft.Json",
+          "minimum": "13.0.1",
+          "resolved": "13.0.3",
+          "feed_versions": [
+            "13.0.3",
+            "13.0.4"
+          ]
+        }
+      ],
+      "build_log": "Stage102.probe.Build.log",
+      "restore_log": "Stage102.probe.Restore.log",
+      "graph_summary": "Stage102.probe.Assets.json"
+    }
+  }
+}

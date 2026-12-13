@@ -30,14 +30,10 @@ public class OrganizationController : ControllerBase
         => Ok(await _service.FindAllPositionlistWithModirInfoAsync(filter ?? "{}", new ServicePageRequest(page, size, orderBy ?? "Id", direction == SortDirection.Desc ? SemBackDotNet10.service.impl.SortDirection.Descending : SemBackDotNet10.service.impl.SortDirection.Ascending)));
 
     [HttpPost("organization")]
-    [CheckAccess]
-    public async Task<IActionResult> CreateOrganization([FromBody] OrganizationDto dto)
-        => Ok(await _service.CreateOrganizationAsync(dto));
-
     [HttpPost("organization/create")]
     [CheckAccess]
-    public async Task<IActionResult> CreateOrganizationExplicit([FromBody] OrganizationDto dto)
-        => Ok(await _service.CreateOrganizationAsync(dto));
+    public IActionResult CreateOrganization([FromBody] OrganizationDto dto)
+        => StatusCode(StatusCodes.Status501NotImplemented, new { error = "ORGANIZATION_CREATE_DISABLED" });
 
     [HttpPut("organization/edit")]
     [CheckAccess]

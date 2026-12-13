@@ -1,4 +1,6 @@
 using Common.model.entity;
+using Microsoft.EntityFrameworkCore;
+using SemBackDotNet10.Data;
 namespace Common.service.interf;
 
 // Partial extraction of CartableService.getTaskList only. Not a replacement for CartableService.
@@ -11,20 +13,22 @@ public enum CartableBranch
 }
 public interface ICartableTaskQueries
 {
-    IReadOnlyList<string> GetAllEntityNames();
     // Implementations must preserve Java filtering, authorization, mapping and ordering.
     // No default empty implementation is supplied: missing integration must fail explicitly.
-    IReadOnlyList<Cartable> Query(CartableBranch branch, long? planId, string entityName,
-        long? userId, string? filter, bool? completed);
+    Task<IReadOnlyList<Cartable>> QueryAsync(CartableBranch branch, long? planId, string entityName,
+        long? userId, string? filter, bool? completed, CancellationToken cancellationToken);
 }
-public sealed class CartableTaskCollector(ICartableTaskQueries queries)
+public sealed class CartableTaskCollector(SemDbContext db, ICartableTaskQueries queries)
 {
-    public List<Cartable> GetTaskList(long? planId, long? userId, string? filter,
-        bool? completed, string? orderBy, string? sortDirection)
+    public async Task<List<Cartable>> GetTaskListAsync(long? planId, long? userId, string? filter,
+        bool? completed, string? orderBy, string? sortDirection, CancellationToken cancellationToken)
     {
         // Java accepts but does not use orderBy/sortDirection in this method.
         var result = new List<Cartable>();
-        foreach (var entity in queries.GetAllEntityNames())
+        var entities = await db.Set<CartableStatus>().AsNoTracking()
+            .Where(status => status.EntityName != null)
+            .Select(status => status.EntityName!).Distinct().ToListAsync(cancellationToken);
+        foreach (var entity in entities)
         {
             CartableBranch[] branches = entity switch
             {
@@ -40,7 +44,7 @@ public sealed class CartableTaskCollector(ICartableTaskQueries queries)
                 _ => []
             };
             foreach (var branch in branches)
-                result.AddRange(queries.Query(branch, planId, entity, userId, filter, completed));
+                result.AddRange(await queries.QueryAsync(branch, planId, entity, userId, filter, completed, cancellationToken));
         }
         return result;
     }

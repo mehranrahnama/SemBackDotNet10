@@ -18,7 +18,6 @@ using SemBackDotNet10.actionDomain.strategy.confirmStatusHandler.factory;
 using SemBackDotNet10.actionDomain.strategy.confirmStatusHandler.handler;
 using SemBackDotNet10.basicDomain.Repositories;
 using SemBackDotNet10.basicDomain.service;
-using SemBackDotNet10.SecurityDomain.Service.Interf;
 using SemBackDotNet10.SecurityDomain.Tenancy;
 using SemBackDotNet10.Common.exception;
 using SemBackDotNet10.Base.model.dto;
@@ -40,9 +39,9 @@ public partial class ActionActPlanServiceImpl : IActionActPlanService
     private readonly IActionPlanCatalogService _actionPlanCatalogService;
     private readonly IPlanPeriodService _planPeriodService;
     private readonly IActionActPlanLogService _actionActPlanLogService;
-    private readonly IUserService _userService;
+    private readonly IUserDirectory _userDirectory;
     private readonly IActionPlanService _actionPlanService;
-    private readonly IUserRoleService _userRoleService;
+    private readonly IUserRoleReader _userRoleReader;
     private readonly CommentRepository _commentRepository;
     private readonly HistoryRepository _historyRepository;
     private readonly IActionDateLogService _actionDateLogService;
@@ -62,6 +61,7 @@ public partial class ActionActPlanServiceImpl : IActionActPlanService
     private readonly string? _expireDate;
     private readonly ActionPlanningUnitOfWork _planningUnitOfWork;
     private readonly ActionPlanningStrategyObjectReader _planningStrategyObjects;
+    private readonly ActionPlanPlanningStatusStager _planningStatus;
     private readonly PlaningLevelUserServiceImpl _planningLevelUsers;
     private readonly Microsoft.Extensions.Configuration.IConfiguration _configuration;
     private readonly CartableStatusService _cartableStatusService;
@@ -69,16 +69,16 @@ public partial class ActionActPlanServiceImpl : IActionActPlanService
 
     private readonly TenantContext _tenant;
 
-    public ActionActPlanServiceImpl(TenantContext tenant, ActionActPlanRepository actionActPlanRepository, IActionPlanCatalogService actionPlanCatalogService, IPlanPeriodService planPeriodService, IActionActPlanLogService actionActPlanLogService, IUserService userService, IActionPlanService actionPlanService, IUserRoleService userRoleService, IActionDateLogService actionDateLogService, ActionPlanCatalogRepository actionPlanCatalogRepository, ActionDateLogRepository actionDateLogRepository, IActionActPlanMapper actionActPlanMapper, IActionPlanCatalogRelationService actionPlanCatalogRelationService, ICorrectionActionsByEMSService correctionActionsByEMSService, ActionActPlanDomainService actionActPlanDomainService, ActionPlanDomainService actionPlanDomainService, ActionConfirmStatusHandlerFactory actionConfirmStatusHandlerFactory, ActionPlanCatalogRelationDomainService actionPlanCatalogRelationDomainService, ActionPlanCatalogDomainService actionPlanCatalogDomainService, ActionPlanActivityRepository actionPlanActivityRepository, StoredAttachmentRepository storedAttachmentRepository, StoredAttachmentService storedAttachmentService, string? expireDate, CommentRepository commentRepository, HistoryRepository historyRepository, ActionPlanningUnitOfWork planningUnitOfWork, ActionPlanningStrategyObjectReader planningStrategyObjects, PlaningLevelUserServiceImpl planningLevelUsers, Microsoft.Extensions.Configuration.IConfiguration configuration, CartableStatusService cartableStatusService, ICallActionRestApiService callActionRestApiService)
+    public ActionActPlanServiceImpl(TenantContext tenant, ActionActPlanRepository actionActPlanRepository, IActionPlanCatalogService actionPlanCatalogService, IPlanPeriodService planPeriodService, IActionActPlanLogService actionActPlanLogService, IUserDirectory userDirectory, IActionPlanService actionPlanService, IUserRoleReader userRoleReader, IActionDateLogService actionDateLogService, ActionPlanCatalogRepository actionPlanCatalogRepository, ActionDateLogRepository actionDateLogRepository, IActionActPlanMapper actionActPlanMapper, IActionPlanCatalogRelationService actionPlanCatalogRelationService, ICorrectionActionsByEMSService correctionActionsByEMSService, ActionActPlanDomainService actionActPlanDomainService, ActionPlanDomainService actionPlanDomainService, ActionConfirmStatusHandlerFactory actionConfirmStatusHandlerFactory, ActionPlanCatalogRelationDomainService actionPlanCatalogRelationDomainService, ActionPlanCatalogDomainService actionPlanCatalogDomainService, ActionPlanActivityRepository actionPlanActivityRepository, StoredAttachmentRepository storedAttachmentRepository, StoredAttachmentService storedAttachmentService, string? expireDate, CommentRepository commentRepository, HistoryRepository historyRepository, ActionPlanningUnitOfWork planningUnitOfWork, ActionPlanningStrategyObjectReader planningStrategyObjects, ActionPlanPlanningStatusStager planningStatus, PlaningLevelUserServiceImpl planningLevelUsers, Microsoft.Extensions.Configuration.IConfiguration configuration, CartableStatusService cartableStatusService, ICallActionRestApiService callActionRestApiService)
     {
         _tenant = tenant;
         _actionActPlanRepository = actionActPlanRepository;
         _actionPlanCatalogService = actionPlanCatalogService;
         _planPeriodService = planPeriodService;
         _actionActPlanLogService = actionActPlanLogService;
-        _userService = userService;
+        _userDirectory = userDirectory;
         _actionPlanService = actionPlanService;
-        _userRoleService = userRoleService;
+        _userRoleReader = userRoleReader;
         _actionDateLogService = actionDateLogService;
         _actionPlanCatalogRepository = actionPlanCatalogRepository;
         _actionDateLogRepository = actionDateLogRepository;
@@ -98,6 +98,7 @@ public partial class ActionActPlanServiceImpl : IActionActPlanService
         _historyRepository = historyRepository;
         _planningUnitOfWork = planningUnitOfWork;
         _planningStrategyObjects = planningStrategyObjects;
+        _planningStatus = planningStatus;
         _planningLevelUsers = planningLevelUsers;
         _configuration = configuration;
         _cartableStatusService = cartableStatusService;
@@ -131,6 +132,7 @@ public partial class ActionActPlanServiceImpl : IActionActPlanService
     // @Transactional
     public void updatePlanValues(List<UpdateActionActPlanDto> dtos, long? actionPlanCatalogId, long? strategyObjectId)
     {
+        _planningStatus.EnsurePlanningContext(_planningUnitOfWork);
         _planningUnitOfWork.Execute(() =>
         {
             validateActionActPlanValues(dtos);
@@ -149,12 +151,11 @@ public partial class ActionActPlanServiceImpl : IActionActPlanService
                 var strategyIds = _planningStrategyObjects
                     .findStrategyObjectByTitleAndLevelId(strategyObjectId, planningLevelId);
                 foreach (var id in strategyIds)
-                    _actionPlanService.updateConfirmStatusAndTaskUrlAfterPlanning(actionPlanCatalogId, id);
+                    _planningStatus.Stage(actionPlanCatalogId, id);
 
                 // Deliberately retain this additional call even when the source ID
                 // already occurs in strategyIds, matching Java's call order.
-                _actionPlanService.updateConfirmStatusAndTaskUrlAfterPlanning(
-                    actionPlanCatalogId, strategyObjectId);
+                _planningStatus.Stage(actionPlanCatalogId, strategyObjectId);
 
                 if (_actionPlanService.isAddToSupremeLevel(actionPlanCatalogId))
                 {
@@ -168,7 +169,7 @@ public partial class ActionActPlanServiceImpl : IActionActPlanService
                         var upperStrategyIds = _planningStrategyObjects.findStrategyObjectByTitleAndLevelId(
                             strategyObjectId, catalog.PlaningLevel!.Id);
                         foreach (var id in upperStrategyIds)
-                            _actionPlanService.updateConfirmStatusAndTaskUrlAfterPlanning(catalog.Id, id);
+                            _planningStatus.Stage(catalog.Id, id);
                     }
                 }
             }

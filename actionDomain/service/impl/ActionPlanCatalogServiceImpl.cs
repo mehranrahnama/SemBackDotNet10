@@ -3,8 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Globalization;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -35,11 +33,9 @@ namespace SemBackDotNet10.actionDomain.service.impl;
 public class ActionPlanCatalogServiceImpl : IActionPlanCatalogService
 {
     private readonly ActionPlanCatalogPlanningReader _planningReader;
-    private readonly string? _expireDate;
-    private readonly int _MIN_ALLOWED_ACTION_YEAR;
-    private readonly int _MAX_ALLOWED_YEARS_AFTER_CURRENT;
+    private readonly ActionPlanCatalogInputMapper _inputMapper;
     private readonly ActionPlanCatalogRepository _actionPlanCatalogRepository;
-    private readonly IPlaningLevelService _planingLevelService;
+    private readonly PlaningLevelServiceImpl _planingLevelService;
     private readonly IUserRoleService _userRoleService;
     private readonly IActionActPlanService _actionActPlanService;
     private readonly IActionPlanService _actionPlanService;
@@ -51,12 +47,10 @@ public class ActionPlanCatalogServiceImpl : IActionPlanCatalogService
     private readonly IActionPlanCatalogMapper _actionPlanCatalogMapper;
     private readonly IActionPlanCatalogRelationService _actionPlanCatalogRelationService;
 
-    public ActionPlanCatalogServiceImpl(string? expireDate, int MIN_ALLOWED_ACTION_YEAR, int MAX_ALLOWED_YEARS_AFTER_CURRENT, ActionPlanCatalogRepository actionPlanCatalogRepository, IPlaningLevelService planingLevelService, global::SemBackDotNet10.SecurityDomain.Service.Interf.IUserRoleService userRoleService, IActionActPlanService actionActPlanService, IActionPlanService actionPlanService, IEvaluationActionService evaluationActionService, ActionDateLogRepository actionDateLogRepository, UserRolesHelpers userRolesHelpers, global::Common.service.interf.CommentService commentService, global::Common.service.interf.HistoryService historyService, IActionPlanCatalogMapper actionPlanCatalogMapper, IActionPlanCatalogRelationService actionPlanCatalogRelationService, ActionPlanCatalogPlanningReader planningReader)
+    public ActionPlanCatalogServiceImpl(ActionPlanCatalogRepository actionPlanCatalogRepository, PlaningLevelServiceImpl planingLevelService, global::SemBackDotNet10.SecurityDomain.Service.Interf.IUserRoleService userRoleService, IActionActPlanService actionActPlanService, IActionPlanService actionPlanService, IEvaluationActionService evaluationActionService, ActionDateLogRepository actionDateLogRepository, UserRolesHelpers userRolesHelpers, global::Common.service.interf.CommentService commentService, global::Common.service.interf.HistoryService historyService, IActionPlanCatalogMapper actionPlanCatalogMapper, IActionPlanCatalogRelationService actionPlanCatalogRelationService, ActionPlanCatalogPlanningReader planningReader, ActionPlanCatalogInputMapper inputMapper)
     {
-        _expireDate = expireDate;
         _planningReader = planningReader;
-        _MIN_ALLOWED_ACTION_YEAR = MIN_ALLOWED_ACTION_YEAR;
-        _MAX_ALLOWED_YEARS_AFTER_CURRENT = MAX_ALLOWED_YEARS_AFTER_CURRENT;
+        _inputMapper = inputMapper;
         _actionPlanCatalogRepository = actionPlanCatalogRepository;
         _planingLevelService = planingLevelService;
         _userRoleService = userRoleService;
@@ -136,25 +130,7 @@ public class ActionPlanCatalogServiceImpl : IActionPlanCatalogService
     }
     // TODO(signature): CartableStatusPair cartableStatusPair ) { semLogger.info("Enter the method"); actionPlanCatalog.setTaskUrl(generateReplanTaskUrl( actionPlanCatalog.getId(), car
     public void validateActionDateRange(string? startDate, string? endDate)
-    {
-        var currentYear = new PersianCalendar().GetYear(DateTime.Now);
-        var maxYear = currentYear + _MAX_ALLOWED_YEARS_AFTER_CURRENT;
-        if (!isActionDateInRange(startDate, maxYear) || !isActionDateInRange(endDate, maxYear))
-            throw new SemBackDotNet10.Common.exception.BusinessException("بازه زمانی اقدام مجاز نیست.");
-
-        var start = startDate!.Split('/').Select(part => int.Parse(part, CultureInfo.InvariantCulture)).ToArray();
-        var end = endDate!.Split('/').Select(part => int.Parse(part, CultureInfo.InvariantCulture)).ToArray();
-        if ((start[0], start[1], start[2]).CompareTo((end[0], end[1], end[2])) > 0)
-            throw new SemBackDotNet10.Common.exception.BusinessException("تاریخ شروع اقدام باید قبل از تاریخ پایان باشد.");
-    }
-    bool isActionDateInRange(string? date, int maxYear)
-    {
-        if (date is null || !Regex.IsMatch(date, @"\A[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}\z"))
-            return false;
-
-        var year = int.Parse(date.AsSpan(0, 4), CultureInfo.InvariantCulture);
-        return year >= _MIN_ALLOWED_ACTION_YEAR && year <= maxYear;
-    }
+        => ActionCatalogDateValidator.Validate(startDate, endDate);
     string? generateReplanTaskUrl(long? id, long? newStatus, long? oldStatus)
     {
         // TODO: بدنه‌ی متد از جاوا منتقل شود — oldStatus)
@@ -215,14 +191,10 @@ public class ActionPlanCatalogServiceImpl : IActionPlanCatalogService
         => _actionPlanCatalogRepository.findActionPlanCatalogByActionPlanId(ActionPlanId);
     public ActionPlanCatalog mapToEntity(ActionPlanCatalogDto actionPlanCatalogDto)
     {
-        // TODO: بدنه‌ی متد از جاوا منتقل شود — actionPlanCatalogDto)
-        throw new NotImplementedException();
+        return _inputMapper.MapAsync(actionPlanCatalogDto).GetAwaiter().GetResult();
     }
     public ActionPlanCatalogDto mapToDto(ActionPlanCatalog actionPlanCatalog)
-    {
-        // TODO: بدنه‌ی متد از جاوا منتقل شود — actionPlanCatalog)
-        throw new NotImplementedException();
-    }
+        => ActionPlanCatalogOutputMapper.Map(actionPlanCatalog);
     public ActionPlanCatalog findByIdOrElseThrow(long? id)
     {
         if (id is null) throw new SemBackDotNet10.Common.exception.BusinessException("error.actionPlanCatalog.idIsNotValid");

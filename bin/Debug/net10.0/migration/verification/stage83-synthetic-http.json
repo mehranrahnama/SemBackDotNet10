@@ -1,0 +1,31 @@
+{
+  "method": "GET",
+  "route": "/api/v1/stakeholderneedsPriority",
+  "context": {
+    "catalog_handoff_approved": true,
+    "same_test_database_and_fixture_window_confirmed": true,
+    "full_test_host_and_authorized_tenant_confirmed": true,
+    "startup_migrations_disabled_confirmed": true
+  },
+  "cases": [
+    {
+      "scenario": "regular", "fixture_id": 11, "http_status": 200, "media_type": "application/json; charset=utf-8",
+      "body": {"stakeHolderNeedsPriorityId": 11, "stakeHolderId": 41, "needTitle": "fixture-A", "importance": 3, "impact": 2, "stakeHolderName": "fixture-holder"},
+      "reference_match": true, "missing_outcome": null
+    },
+    {
+      "scenario": "null-created-only", "fixture_id": 12, "http_status": 200, "media_type": "application/json",
+      "body": {"stakeHolderNeedsPriorityId": 12, "stakeHolderId": 41, "needTitle": "fixture-B", "importance": 5, "impact": -2, "stakeHolderName": "fixture-holder"},
+      "reference_match": true, "missing_outcome": null
+    },
+    {
+      "scenario": "null-version-only", "fixture_id": 13, "http_status": 200, "media_type": "application/json",
+      "body": {"stakeHolderNeedsPriorityId": 13, "stakeHolderId": 42, "needTitle": "fixture-C", "importance": 2, "impact": 1, "stakeHolderName": "fixture-holder-B"},
+      "reference_match": true, "missing_outcome": null
+    },
+    {
+      "scenario": "missing", "fixture_id": 404, "http_status": 417, "media_type": "application/json",
+      "body": null, "reference_match": null, "missing_outcome": "expected_business_error_confirmed"
+    }
+  ]
+}

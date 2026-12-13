@@ -65,9 +65,11 @@ public class StakeHolderNeedsPriorityServiceImpl : IStakeHolderNeedsPriorityServ
 
     public async Task<StakeHolderNeedsPriorityDto> GetStakeHolderNeedsPriorityByIdAsync(long id, CancellationToken ct = default)
     {
-        var entity = await FindByIdOrElseThrowAsync(id, ct);
-        entity.StakeHolder ??= await _stakeHolderService.FindByIdOrElseThrowAsync(entity.StakeHolderId, ct);
-        return MapEntityToDto(entity);
+        var detail = await _stakeHolderNeedsPriorityRepository.FindDetailByIdAsync(id, ct)
+            ?? throw new BusinessException("error.StakeHolderNeedsPriority.idIsNotValid");
+        if (detail.StakeHolderId is null)
+            throw new BusinessException("error.StakeHolder.idIsNotValid");
+        return detail;
     }
 
     public async Task DeleteStakeHolderNeedsPriorityByIdAsync(List<long> ids, CancellationToken ct = default)

@@ -1,9 +1,11 @@
+using System.Text.Json.Serialization;
 using SemBackDotNet10.basicDomain.Model.Dto;
 
 namespace SemBackDotNet10.analysisDomain.model.dto.resource;
 
 public class ResourceDto
 {
+    [JsonConverter(typeof(EmptyStringNullableLongConverter))]
     public long? Id { get; set; }
     public string? Title { get; set; }
     public bool? Resource { get; set; }

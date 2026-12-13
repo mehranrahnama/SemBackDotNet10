@@ -15,14 +15,6 @@ public sealed class OrganizationServiceImpl(ServiceRuntime runtime) : ServiceBas
     { Id = entity.Id, DesOrganF = entity.DesOrganF, ModirFullName = entity.Modir is null ? "" : entity.Modir.NameF + " " + entity.Modir.FamilyF };
     public Task<ServicePage<OrganizationDto>> FindOrganizationsAsync(string filter, ServicePageRequest page, CancellationToken ct = default)
         => R.Queries.OrganizationsAsync(ServiceJson.Filter(filter), page, ct);
-    // Java uses MAX(Id)+1. Configure a database sequence for Id instead; MAX+1 is unsafe under concurrency.
-    public Task<OrganizationDto> CreateOrganizationAsync(OrganizationDto dto, CancellationToken ct = default)
-        => R.TransactionAsync(async () =>
-        {
-            ArgumentNullException.ThrowIfNull(dto);
-            var entity = new Organization { DesOrganF = dto.DesOrganF, Modir = await RequireAsync<User>(dto.ModirId, "error.user.idIsNotValid", ct) };
-            await SaveAsync(entity, ct); return MapToDto(entity);
-        }, ct);
     public Task<Organization> FindByIdOrElseThrowAsync(long? id, CancellationToken ct = default)
         => RequireAsync<Organization>(id, "error.Organization.idIsNotValid", ct);
     public Task EditOrganizationAsync(OrganizationDto dto, CancellationToken ct = default)

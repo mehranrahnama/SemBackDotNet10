@@ -24,7 +24,7 @@ public sealed class CartableControllerService(
     {
         var pageRequest = PageUtils.GetInstance(page, size);
         var queries = services.GetService<ICartableTaskQueries>() ?? throw new CartableQueriesUnavailableException();
-        var collector = new CartableTaskCollector(queries);
+        var collector = new CartableTaskCollector(db, queries);
         var currentUserId = current.UserId;
         var now = clock.GetLocalNow().DateTime;
         var tenantId = current.TenantId;
@@ -35,11 +35,11 @@ public sealed class CartableControllerService(
             .Select(item => item.FromUserId!.Value).Distinct().ToListAsync(cancellationToken);
 
         var procedureDirection = string.Equals(direction, "ASC", StringComparison.OrdinalIgnoreCase) ? "1" : "2";
-        var tasks = collector.GetTaskList(planId, currentUserId, filter, completed, orderBy, procedureDirection);
+        var tasks = await collector.GetTaskListAsync(planId, currentUserId, filter, completed, orderBy, procedureDirection, cancellationToken);
         foreach (var userId in delegates)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            foreach (var task in collector.GetTaskList(planId, userId, filter, completed, orderBy, procedureDirection))
+            foreach (var task in await collector.GetTaskListAsync(planId, userId, filter, completed, orderBy, procedureDirection, cancellationToken))
                 if (!tasks.Contains(task)) tasks.Add(task);
         }
 

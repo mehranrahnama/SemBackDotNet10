@@ -24,8 +24,8 @@ public class ProductGroupRepository : BaseRepository<ProductGroup>, IProductGrou
     public async Task<PagedResult<ProductGroupDto>> FindAllPageAsync(string? filter, long? planId, PageRequest pageRequest, CancellationToken ct = default)
     {
         var query = Query
-            .Where(pg => planId != null && pg.PlanId == planId && (filter == null || pg.Title.Contains(filter)))
-            .Select(pg => new ProductGroupDto(pg.Id, pg.Title, pg.PlanId));
+            .Where(pg => planId != null && pg.PlanId == planId && (filter == null || (pg.Title != null && pg.Title.Contains(filter))))
+            .Select(pg => new ProductGroupDto { Id = pg.Id, Title = pg.Title, PlanId = pg.PlanId });
 
         var total = await query.LongCountAsync(ct);
         var items = await global::Common.utils.PageUtils.Apply(query, pageRequest).ToListAsync(ct);

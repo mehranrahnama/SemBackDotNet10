@@ -1,0 +1,9 @@
+{
+  "sdk": "10.0.403",
+  "nugetManifest": { "expected": 84, "sha256Verified": 84 },
+  "applicationRestore": "passed (Stage102 manifest feed; NuGet audit disabled)",
+  "applicationReleaseBuild": { "status": "passed", "warnings": 565, "errors": 0, "analyzersEnabled": false },
+  "isolatedAuthenticationChecks": { "passed": 21, "failed": 0, "ldapProviderCompiled": true, "externalConnections": false },
+  "notVerified": ["deployed host or its HTTP status codes", "SQL Server", "real LDAP TLS and bind", "live Keycloak issuer and JWT", "deployed tenant isolation"],
+  "dbSql": { "executed": false, "included": false, "sha256": "f98f9175c24246ea0723df96c47793129a903975749e6f3410acd07e10c37a2d" }
+}

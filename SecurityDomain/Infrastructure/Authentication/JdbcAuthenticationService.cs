@@ -18,7 +18,10 @@ public sealed class JdbcAuthenticationService(
             request.Username,
             cancellationToken);
 
-        if (account?.User is null || account.Provider is null || account.User.LoginDisabled == true || account.User.Retired == true)
+        if (account is null)
+            return AuthenticationResult.Failed(request.TenantId, request.Username, "LOCAL_ACCOUNT_NOT_FOUND");
+
+        if (account.User is null || account.Provider is null || account.User.LoginDisabled == true || account.User.Retired == true)
             return AuthenticationResult.Failed(request.TenantId, request.Username, "INVALID_CREDENTIALS");
 
         if (!passwordVerifier.Verify(account.Password, request.Password))

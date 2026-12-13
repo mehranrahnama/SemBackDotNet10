@@ -1,12 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using SemBackDotNet10.Base.Model.Entity;
 using SemBackDotNet10.basicDomain.Model.Entity;
 
 namespace SemBackDotNet10.analysisDomain.model.entity.stakeHolder;
 
-[Table("tblstakeholdergroup", Schema = "analysis")]
-public class StakeHolderGroup : AuditEntity<long>
+[Table("tblStakeHolderGroup", Schema = "analysis")]
+public class StakeHolderGroup : AnalysisAuditEntity
 {
     public StakeHolderGroup()
     {
@@ -25,14 +24,14 @@ public class StakeHolderGroup : AuditEntity<long>
 
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    [Column("stakeholdergroupid")]
+    [Column("StakeHolderGroupId")]
     public override long Id { get; set; }
 
     [Required]
-    [Column("stakeholdergrouptitle")]
+    [Column("StakeHolderGroupTitle")]
     public string StakeHolderGroupTitle { get; set; } = string.Empty;
 
-    [Column("planid")]
+    [Column("PlanId")]
     public long? PlanId { get; set; }
 
     [ForeignKey(nameof(PlanId))]

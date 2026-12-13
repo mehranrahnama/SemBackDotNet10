@@ -1,0 +1,731 @@
+{
+  "filesWithDirectNotImplementedByDomain": {
+    "actionDomain": 20,
+    "evaluationDomain": 8,
+    "measureDomain": 38
+  },
+  "markers": [
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 51,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "getActionActPlan",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/details",
+          "methods": [
+            "POST"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 73,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "editDeviation",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/deviation",
+          "methods": [
+            "PUT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 80,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "editCorrection",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/correction",
+          "methods": [
+            "PUT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 88,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "editAllActualValueAndBudget",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/value-budget",
+          "methods": [
+            "PUT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 94,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "setTaskUrl",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/taskUrl",
+          "methods": [
+            "PUT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 101,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "extendEndDateOfExpiredProject",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/extend-date",
+          "methods": [
+            "GET"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 108,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "extendEndDateOfExpiredProjectByFilter",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/extend-date",
+          "methods": [
+            "POST"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 114,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "changeActionActPlanSchedule",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/changeActionActPlanSchedule",
+          "methods": [
+            "PUT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 129,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "saveReplanValues",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/replan",
+          "methods": [
+            "PUT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 135,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "correctionByActPlanId",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/correctionByActPlanId/{id}",
+          "methods": [
+            "GET"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 141,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "findAllActionActPlansOfMeasure",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "findAllActionActPlansOfActionPlan/{actionActPlanId}",
+          "methods": [
+            "GET"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionActPlanController.cs",
+      "line": 148,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+      "action": "getCorrectionActualValueForHOSCO",
+      "public": true,
+      "marker": "throw new NotImplementedException(",
+      "routes": [
+        {
+          "route": "actionActPlan/getCorrectionActualValueForHOSCO/{actionActPlanId}",
+          "methods": [
+            "GET"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "actionDomain/controller/ActionPlanCatalogRelationController.cs",
+      "line": 42,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogRelationController",
+      "action": "getAllRelatedActionPlanCatalog",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/ActionPlanCatalogRelationController.cs",
+      "line": 48,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogRelationController",
+      "action": "deleteActionPlanCatalogRelation",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/ActionPlanController.cs",
+      "line": 49,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanController",
+      "action": "editDeleteStatus",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/ActionPlanController.cs",
+      "line": 56,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanController",
+      "action": "delete",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/ActionPlanController.cs",
+      "line": 64,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanController",
+      "action": "editAllWeights",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/ActionPlanController.cs",
+      "line": 77,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanController",
+      "action": "findActionPlanById",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/ActionPlanController.cs",
+      "line": 84,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanController",
+      "action": "expireActionPlanTasks",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/ActionPlanController.cs",
+      "line": 90,
+      "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanController",
+      "action": "deleteActionPlanByActionPlanCatalogId",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/CallActionRestApiController.cs",
+      "line": 38,
+      "controller": "SemBackDotNet10.actionDomain.controller.CallActionRestApiController",
+      "action": "signIn",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "actionDomain/controller/CallActionRestApiController.cs",
+      "line": 44,
+      "controller": "SemBackDotNet10.actionDomain.controller.CallActionRestApiController",
+      "action": "startActionProcess",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "basicDomain/controller/OrganizationController.cs",
+      "line": 36,
+      "controller": "SemBackDotNet10.Controllers.OrganizationController",
+      "action": "CreateOrganization",
+      "public": true,
+      "marker": "Status501NotImplemented",
+      "routes": [
+        {
+          "route": "api/v1/organization",
+          "methods": [
+            "POST"
+          ]
+        },
+        {
+          "route": "api/v1/organization/create",
+          "methods": [
+            "POST"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "basicDomain/controller/UserController.cs",
+      "line": 45,
+      "controller": "SemBackDotNet10.Controllers.UserController",
+      "action": "Update",
+      "public": true,
+      "marker": "WorkflowDisabled()",
+      "routes": [
+        {
+          "route": "api/v1/user",
+          "methods": [
+            "PUT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "basicDomain/controller/UserController.cs",
+      "line": 49,
+      "controller": "SemBackDotNet10.Controllers.UserController",
+      "action": "CountActiveUsers",
+      "public": true,
+      "marker": "WorkflowDisabled()",
+      "routes": [
+        {
+          "route": "api/v1/user/CountActiveUsers/{planId:long}",
+          "methods": [
+            "GET"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "basicDomain/controller/UserController.cs",
+      "line": 61,
+      "controller": "SemBackDotNet10.Controllers.UserController",
+      "action": "Create",
+      "public": true,
+      "marker": "WorkflowDisabled()",
+      "routes": [
+        {
+          "route": "api/v1/user/create",
+          "methods": [
+            "POST"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "basicDomain/controller/UserController.cs",
+      "line": 65,
+      "controller": "SemBackDotNet10.Controllers.UserController",
+      "action": "Delete",
+      "public": true,
+      "marker": "WorkflowDisabled()",
+      "routes": [
+        {
+          "route": "api/v1/user/{id:long}",
+          "methods": [
+            "DELETE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "basicDomain/controller/UserController.cs",
+      "line": 102,
+      "controller": "SemBackDotNet10.Controllers.UserController",
+      "action": "Unlock",
+      "public": true,
+      "marker": "WorkflowDisabled()",
+      "routes": [
+        {
+          "route": "api/v1/user/unlock",
+          "methods": [
+            "POST"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "basicDomain/controller/UserController.cs",
+      "line": 106,
+      "controller": "SemBackDotNet10.Controllers.UserController",
+      "action": "SynchronizeActiveUsers",
+      "public": true,
+      "marker": "WorkflowDisabled()",
+      "routes": [
+        {
+          "route": "api/v1/synchronize/active",
+          "methods": [
+            "POST"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "evaluationDomain/controller/EvaluationFeedBackController.cs",
+      "line": 31,
+      "controller": "SemBackDotNet10.evaluationDomain.controller.EvaluationFeedBackController",
+      "action": "findById",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "evaluationDomain/controller/EvaluationFeedBackController.cs",
+      "line": 38,
+      "controller": "SemBackDotNet10.evaluationDomain.controller.EvaluationFeedBackController",
+      "action": "editConfirmStatus",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "evaluationDomain/controller/EvaluationFeedBackQuestionController.cs",
+      "line": 28,
+      "controller": "SemBackDotNet10.evaluationDomain.controller.EvaluationFeedBackQuestionController",
+      "action": "saveQuestionWeights",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 69,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "findAllmeasureActPlansByMeasureId",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 75,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "findAllmeasureActPlansOfMeasure",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 81,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "findMeasureRepositoryInfoByMeasureActPlanId",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 88,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "getControlPanelByEntity",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 95,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "createPCNCalculationFormula",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 103,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "calculatePCNForAllMeasureActPlans",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 111,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "calculateActualAndDailyValues",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 118,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "editDailyValues",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 124,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "setTaskUrl",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 131,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "editDeviation",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 138,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "editCorrection",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 144,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "correctionByMeasureId",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureActPlanController.cs",
+      "line": 157,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanController",
+      "action": "expireMeasureActPlanTasks",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureCatalogController.cs",
+      "line": 15,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureCatalogController",
+      "action": "InsertHamsooMeasure",
+      "public": true,
+      "marker": "Status501NotImplemented",
+      "routes": [
+        {
+          "route": "api/v1/measureCatalog/insertHamsooMeasure",
+          "methods": [
+            "GET"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "measureDomain/controller/MeasureCatalogRelationController.cs",
+      "line": 47,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureCatalogRelationController",
+      "action": "editMeasureCatalogRelation",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureCatalogRelationController.cs",
+      "line": 54,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureCatalogRelationController",
+      "action": "deleteMeasureCatalogRelation",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureCatalogRelationController.cs",
+      "line": 61,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureCatalogRelationController",
+      "action": "createMeasureCatalogRelation",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureController.cs",
+      "line": 58,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureController",
+      "action": "findMeasureById",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureController.cs",
+      "line": 64,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureController",
+      "action": "findMeasureByMeasureCatalogId",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureController.cs",
+      "line": 71,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureController",
+      "action": "create",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureController.cs",
+      "line": 79,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureController",
+      "action": "editAllWeights",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureController.cs",
+      "line": 85,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureController",
+      "action": "editIsReplannedMeasure",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureController.cs",
+      "line": 92,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureController",
+      "action": "delete",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureController.cs",
+      "line": 100,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureController",
+      "action": "editDeleteStatus",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureController.cs",
+      "line": 109,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureController",
+      "action": "expireMeasureTasks",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureRepositoryController.cs",
+      "line": 58,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureRepositoryController",
+      "action": "getMeasureUnit",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureRepositoryController.cs",
+      "line": 64,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureRepositoryController",
+      "action": "findMeasureRepositoryById",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureRepositoryController.cs",
+      "line": 70,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureRepositoryController",
+      "action": "findMeasureRepositoryByMeasureCatalogId",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureRepositoryController.cs",
+      "line": 76,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureRepositoryController",
+      "action": "findMeasureRepositoryInfoByMeasureCatalogId",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureRepositoryController.cs",
+      "line": 87,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureRepositoryController",
+      "action": "deleteMeasureRepository",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureRepositoryController.cs",
+      "line": 93,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureRepositoryController",
+      "action": "createMeasureRepository",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    },
+    {
+      "file": "measureDomain/controller/MeasureRepositoryController.cs",
+      "line": 99,
+      "controller": "SemBackDotNet10.measureDomain.controller.MeasureRepositoryController",
+      "action": "editMeasureRepository",
+      "public": false,
+      "marker": "throw new NotImplementedException(",
+      "routes": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "status": "succeeded",
+  "final_summary_found": true,
+  "warning_count": 568,
+  "error_count": 0,
+  "diagnostic_counts_cross_checked": true,
+  "warnings_by_code": {
+    "CS0105": 219,
+    "CS0108": 9,
+    "CS0114": 9,
+    "CS0649": 1,
+    "CS8600": 1,
+    "CS8601": 24,
+    "CS8602": 104,
+    "CS8603": 2,
+    "CS8604": 20,
+    "CS8618": 77,
+    "CS8619": 6,
+    "CS8620": 3,
+    "CS8629": 1,
+    "CS8714": 89,
+    "NU1603": 3
+  },
+  "errors_by_code": {},
+  "warning_class_counts": {
+    "compiler": 565,
+    "nuget": 3,
+    "other": 0
+  }
+}

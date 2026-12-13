@@ -58,6 +58,9 @@ public class MeasureProgressDto
     public long? TashilgarHamkar { get; set; }
     public string? PayeshgarName { get; set; }
     public long? Modir { get; set; }
+    public long? MeasureCatalogId { get; set; }
+    public bool AddToSupremeLevel { get; set; }
+    public bool AddToSubLevel { get; set; }
     public string? ModirName { get; set; }
     public bool HasAccess { get; set; }
     public bool HasCorrectionEMS { get; set; }

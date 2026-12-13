@@ -1,0 +1,72 @@
+using System;
+using System.Linq;
+using System.Reflection;
+using System.Text.Json;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ActionConstraints;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
+
+var fixture = args is ["fixture"];
+if (!fixture && args is not ["project"]) return 2;
+var target = fixture ? Assembly.GetExecutingAssembly() : Assembly.Load("SemBackDotNet10");
+var builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions { Args = [] });
+builder.Configuration.Sources.Clear();
+builder.Services.AddControllers()
+    .ConfigureApplicationPartManager(parts => parts.ApplicationParts.Clear())
+    .AddApplicationPart(target);
+await using var app = builder.Build();
+var rows = app.Services.GetRequiredService<IActionDescriptorCollectionProvider>()
+    .ActionDescriptors.Items.OfType<ControllerActionDescriptor>()
+    .Where(action => action.ControllerTypeInfo.Assembly == target)
+    .Select(action => new RouteRow(
+        action.AttributeRouteInfo?.Template,
+        action.ActionConstraints?.OfType<HttpMethodActionConstraint>()
+            .SelectMany(constraint => constraint.HttpMethods)
+            .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray() ?? [],
+        action.ControllerTypeInfo.FullName!, action.MethodInfo.Name))
+    .OrderBy(row => row.Template, StringComparer.Ordinal)
+    .ThenBy(row => row.Controller, StringComparer.Ordinal)
+    .ThenBy(row => row.Action, StringComparer.Ordinal)
+    .ThenBy(row => string.Join(',', row.Methods), StringComparer.Ordinal).ToArray();
+if (rows.Length == 0) throw new InvalidOperationException("No MVC actions discovered in target assembly.");
+var json = JsonSerializer.Serialize(rows, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true });
+if (fixture)
+{
+    var expected = new (string? Template, string Action, string Methods)[] {
+        ("api/v1/Sample/page", "Page", "POST"),
+        ("api/v1/Sample/{id:int}", "ById", "GET"),
+        ("absolute", "Absolute", "GET,HEAD"),
+        ("api/v1/Sample/no-verb", "NoVerb", ""),
+        (null, "Conventional", "")
+    };
+    if (rows.Length != expected.Length || expected.Any(e => !rows.Any(r =>
+            r.Template == e.Template && r.Action == e.Action && string.Join(',', r.Methods) == e.Methods)))
+        throw new InvalidOperationException("Fixture descriptor snapshot did not match:\n" + json);
+}
+Console.WriteLine(json);
+return 0;
+
+record RouteRow(string? Template, string[] Methods, string Controller, string Action);
+
+[Route("api/v1/[controller]")]
+public class SampleController : ControllerBase
+{
+    [HttpPost("page")]
+    public IActionResult Page() => throw new InvalidOperationException("Do not invoke actions");
+    [HttpGet("{id:int}")]
+    public IActionResult ById(int id) => throw new InvalidOperationException("Do not invoke actions");
+    [AcceptVerbs("HEAD", "GET", Route = "/absolute")]
+    public IActionResult Absolute() => throw new InvalidOperationException("Do not invoke actions");
+    [Route("no-verb")]
+    public IActionResult NoVerb() => throw new InvalidOperationException("Do not invoke actions");
+    [NonAction]
+    public void Hidden() => throw new InvalidOperationException("Do not invoke actions");
+}
+
+public class ConventionalController : ControllerBase
+{
+    public IActionResult Conventional() => throw new InvalidOperationException("Do not invoke actions");
+}

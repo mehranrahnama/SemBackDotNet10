@@ -1,0 +1,172 @@
+using System.Data;
+using System.Data.Common;
+using System.Reflection;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using SemBackDotNet10.Data;
+using SemBackDotNet10.SecurityDomain.Persistence;
+using SemBackDotNet10.analysisDomain.controller.stakeHolder;
+using SemBackDotNet10.analysisDomain.repository.stakeHolder;
+using SemBackDotNet10.analysisDomain.service.impl.stakeHolder;
+using SemBackDotNet10.analysisDomain.service.interf.stakeHolder;
+using SemBackDotNet10.migration;
+
+internal static class Stage84HostProbe
+{
+    private const string SyntheticConnection = "Server=tcp:127.0.0.1,1;Database=Stage84_NoConnection;Integrated Security=true;Encrypt=true";
+    private const string TenantKey = "Security:DefaultTenantName";
+    private const string MigrationsKey = "Database:ApplyEfMigrationsOnStartup";
+    private const string MissingTenant = "Security:DefaultTenantName is not configured.";
+    private static readonly RejectConnectionOpen Gate = new();
+
+    internal static string ParseMode(string[] args) => args switch
+    {
+        ["strict" or "missing-default-tenant" or "strict-no-db"] => args[0],
+        _ => throw new ArgumentException("Expected a Stage 84 scenario.")
+    };
+
+    internal static void Configure(WebApplicationBuilder builder, string mode)
+    {
+        builder.Configuration.Sources.Clear();
+        var settings = new Dictionary<string, string?>
+        {
+            [MigrationsKey] = "false",
+            ["DependencyInjection:DeferValidationInDevelopment"] = "false",
+            ["Application:UseHttpsRedirection"] = "false",
+            ["Logging:LogLevel:Default"] = "None",
+        };
+        if (mode != "strict-no-db") settings["ConnectionStrings:DefaultConnection"] = SyntheticConnection;
+        if (mode != "missing-default-tenant") settings[TenantKey] = "stage84-fixture";
+        builder.Configuration.AddInMemoryCollection(settings);
+        builder.Host.UseDefaultServiceProvider(options =>
+        {
+            options.ValidateOnBuild = true;
+            options.ValidateScopes = true;
+        });
+        builder.Logging.ClearProviders();
+    }
+
+    internal static void Guard(WebApplicationBuilder builder, string mode)
+    {
+        Require(builder.Configuration[MigrationsKey] == "false", "Migration setting must explicitly be false.");
+        Require(!builder.Services.Any(d => d.ServiceType == typeof(IHostedService) &&
+            d.ImplementationType == typeof(FlywayRunner)), "FlywayRunner must not be registered.");
+        var expected = mode == "strict-no-db" ? null : SyntheticConnection;
+        Require(builder.Configuration.GetConnectionString("DefaultConnection") == expected,
+            "Unexpected connection configuration.");
+        if (expected is not null)
+        {
+            builder.Services.ConfigureDbContext<SemDbContext>(o => o.AddInterceptors(Gate));
+            builder.Services.ConfigureDbContext<AppDbContext>(o => o.AddInterceptors(Gate));
+        }
+    }
+
+    internal static int VerifyMissingDb(WebApplicationBuilder builder)
+    {
+        try
+        {
+            var unexpected = builder.Build();
+            unexpected.DisposeAsync().AsTask().GetAwaiter().GetResult();
+        }
+        catch (AggregateException ex)
+        {
+            var failures = ex.Flatten().InnerExceptions;
+            bool MissingContext(Type context) => failures.Any(e => e.InnerException?.Message.StartsWith(
+                $"Unable to resolve service for type '{context.FullName}'", StringComparison.Ordinal) == true);
+            Require(MissingContext(typeof(SemDbContext)), "Strict build did not report missing SemDbContext.");
+            Require(MissingContext(typeof(AppDbContext)), "Strict build did not report missing AppDbContext.");
+            Require(Gate.Attempts == 0, "A connection open was attempted.");
+            Console.WriteLine($"PASS: strict build rejected missing connection configuration ({failures.Count} validation errors; missing SemDbContext and AppDbContext).");
+            return 0;
+        }
+        throw new InvalidOperationException("Unexpectedly built a strict host without a connection setting.");
+    }
+
+    internal static int Verify(WebApplication app, string mode)
+    {
+        var lifetime = app.Services.GetRequiredService<IHostApplicationLifetime>();
+        Require(!lifetime.ApplicationStarted.IsCancellationRequested, "Host started unexpectedly.");
+        var routes = ((IEndpointRouteBuilder)app).DataSources.SelectMany(source => source.Endpoints)
+            .OfType<RouteEndpoint>().Where(endpoint => endpoint.Metadata.GetMetadata<ControllerActionDescriptor>() is
+                { ControllerTypeInfo: var type, MethodInfo.Name: nameof(StakeHolderNeedsPriorityController.GetStakeHolderNeedsById) }
+                && type.AsType() == typeof(StakeHolderNeedsPriorityController)).ToArray();
+        Require(routes is [var route] && route.RoutePattern.RawText == "api/v1/stakeholderneedsPriority" &&
+                route.Metadata.GetMetadata<IHttpMethodMetadata>()?.HttpMethods is ["GET"] &&
+                route.Metadata.GetMetadata<IAuthorizeData>() is not null &&
+                route.Metadata.GetMetadata<IAllowAnonymous>() is null,
+            "Expected exactly one mapped GET action with authorization metadata.");
+        Console.WriteLine("PASS: strict host built; MVC publishes exactly one matching GET action with authorization metadata.");
+        using var scope = app.Services.CreateScope();
+        var services = scope.ServiceProvider;
+        var sem = services.GetRequiredService<SemDbContext>();
+        var security = services.GetRequiredService<AppDbContext>();
+        Require(sem.Database.IsSqlServer() && security.Database.IsSqlServer(), "Expected both SQL Server providers.");
+        Require(sem.Database.GetDbConnection().State == ConnectionState.Closed &&
+                security.Database.GetDbConnection().State == ConnectionState.Closed, "A database connection is not closed.");
+        Require(services.GetRequiredService<IStakeHolderNeedsPriorityRepository>() is StakeHolderNeedsPriorityRepository,
+            "Expected the real priority repository.");
+        Require(services.GetRequiredService<IStakeHolderService>() is StakeHolderServiceImpl,
+            "Expected the real stakeholder service.");
+        var action = routes[0].Metadata.GetMetadata<ControllerActionDescriptor>()!;
+        var controllerContext = new ControllerContext { ActionDescriptor = action,
+            HttpContext = new DefaultHttpContext { RequestServices = services } };
+        var factory = services.GetRequiredService<IControllerFactory>();
+        if (mode == "missing-default-tenant")
+        {
+            try
+            {
+                var unexpected = factory.CreateController(controllerContext);
+                factory.ReleaseController(controllerContext, unexpected);
+            }
+            catch (InvalidOperationException ex) when (ex.Message == MissingTenant)
+            {
+                CheckStopped(lifetime);
+                Console.WriteLine("PASS: MVC activation fails on missing Security:DefaultTenantName even after strict Build succeeds.");
+                return 0;
+            }
+            throw new InvalidOperationException("Expected MVC controller activation to reject the missing default tenant setting.");
+        }
+        var service = services.GetRequiredService<IStakeHolderNeedsPriorityService>();
+        Require(service is StakeHolderNeedsPriorityServiceImpl &&
+                ReferenceEquals(service, services.GetRequiredService<IStakeHolderNeedsPriorityService>()),
+            "Expected the real, scoped priority service.");
+        using (var otherScope = app.Services.CreateScope())
+            Require(!ReferenceEquals(service, otherScope.ServiceProvider.GetRequiredService<IStakeHolderNeedsPriorityService>()),
+                "Priority service was shared across scopes.");
+        var controller = factory.CreateController(controllerContext);
+        try { Require(controller is StakeHolderNeedsPriorityController, "Unexpected controller implementation."); }
+        finally { factory.ReleaseController(controllerContext, controller); }
+        Console.WriteLine("PASS: real scoped service/repository graph resolved; MVC activated the real controller; no action invoked.");
+        CheckStopped(lifetime);
+        return 0;
+    }
+
+    private static void CheckStopped(IHostApplicationLifetime lifetime)
+    {
+        Require(!lifetime.ApplicationStarted.IsCancellationRequested, "Host started unexpectedly.");
+        Require(Gate.Attempts == 0, "A connection open was attempted.");
+        Console.WriteLine("PASS: application-started signal unset, migrations disabled, zero EF connection-open attempts.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+
+    private sealed class RejectConnectionOpen : DbConnectionInterceptor
+    {
+        public int Attempts { get; private set; }
+        private InterceptionResult Reject()
+        {
+            Attempts++;
+            throw new InvalidOperationException("Stage 84 forbids database connection opens.");
+        }
+        public override InterceptionResult ConnectionOpening(DbConnection connection, ConnectionEventData eventData,
+            InterceptionResult result) => Reject();
+        public override ValueTask<InterceptionResult> ConnectionOpeningAsync(DbConnection connection,
+            ConnectionEventData eventData, InterceptionResult result, CancellationToken cancellationToken = default) => new(Reject());
+    }
+}

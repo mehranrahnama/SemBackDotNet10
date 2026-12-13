@@ -40,5 +40,11 @@ namespace SemBackDotNet10.measureDomain.model.dto;
 public class DetailedMeasureCatalogDto
 {
     public long? MeasureId { get; set; }
+    public long? LevelId { get; set; }
+    public string? LevelDes { get; set; }
+    public string? MeasureName { get; set; }
+    public int? DesiredMethod { get; set; }
+    public int? MeasurePeriod { get; set; }
+    public int? MeasurePayeshType { get; set; }
     public long? ReplannedStatus { get; set; }
 }

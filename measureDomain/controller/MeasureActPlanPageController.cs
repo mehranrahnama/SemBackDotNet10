@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
 using System.Data;
 using SemBackDotNet10.Controllers;
+using SemBackDotNet10.Common.exception;
 using SemBackDotNet10.SecurityDomain.Tenancy;
 using SemBackDotNet10.measureDomain.controller.dto.measureActPlanDtos;
 using SemBackDotNet10.measureDomain.model.dto;
@@ -14,6 +15,41 @@ namespace SemBackDotNet10.measureDomain.controller;
 [Route("api/v1/measureActPlan/page")]
 public sealed class MeasureActPlanPageController(ServiceRuntime runtime, PlaningLevelUserServiceImpl levels, TenantContext tenant) : ControllerBase
 {
+    [HttpGet("~/api/v1/measureActPlan/{measureId:long}/")]
+    [CheckAccess]
+    public async Task<IActionResult> ReplanDetails(long measureId, [FromQuery] int page, [FromQuery] int size,
+        [FromQuery] string? orderBy, [FromQuery] string? direction, CancellationToken ct)
+    {
+        if (!tenant.HasTenant) return Forbid();
+        if (measureId <= 0 || page < 0 || size <= 0 || (long)page * Math.Min(size, 200) > int.MaxValue ||
+            (!string.IsNullOrWhiteSpace(orderBy) && !orderBy.Equals("id", StringComparison.OrdinalIgnoreCase)) ||
+            (!string.IsNullOrWhiteSpace(direction) && !direction.Equals("ASC", StringComparison.OrdinalIgnoreCase) && !direction.Equals("DESC", StringComparison.OrdinalIgnoreCase)))
+            return BadRequest(new { message = "شناسه یا اطلاعات صفحه‌بندی معتبر نیست." });
+
+        var details = await runtime.Db.Database.SqlQuery<DetailedMeasureCatalogDto>($"""
+            SELECT CAST(r.dimmeasurerepositoryid AS bigint) AS MeasureId, r.measurename AS MeasureName,
+                   CAST(r.desiredmethod AS int) AS DesiredMethod, CAST(r.measurepayeshtype AS int) AS MeasurePayeshType,
+                   CAST(l.levelid AS bigint) AS LevelId, CAST(c.measureperiod AS int) AS MeasurePeriod,
+                   l.deslevel AS LevelDes, CAST(m.replannedstatus AS bigint) AS ReplannedStatus
+            FROM dbo.tbldimmeasure m
+            JOIN dbo.tbldimmeasurecatalog c ON c.dimmeasurecatalogid = m.dimmeasurecatalogid
+            JOIN dbo.tblplaninglevel l ON l.levelid = c.levelid
+            LEFT JOIN dbo.tblDimMeasureReporsitory r ON r.dimmeasurerepositoryid = c.dimmeasurecatalogrepositoryid
+            WHERE m.measureid = {measureId} AND l.tenantid = {tenant.TenantId}
+            """).SingleOrDefaultAsync(ct);
+        if (details?.LevelId is not long levelId) return NotFound();
+        try { await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct); }
+        catch (UnAuthorizedException) { return Forbid(); }
+
+        var limit = Math.Min(size, 200);
+        var active = await ReadPage(measureId, false, page, limit, page * limit, direction, ct);
+        var expired = await ReadPage(measureId, true, page, limit, page * limit, direction, ct);
+        MeasureReplanComparison.Merge(active.Content, expired.Content);
+        if (active.Content.Count == 0)
+            active = await ReadPage(measureId, false, page, limit, page * limit, direction, ct, false);
+        return Ok(new { detailedMeasureCatalogDto = details, measureActPlanDtos = active });
+    }
+
     [HttpPost("~/api/v1/customMeasureActPlan/page")]
     [CheckAccess]
     public async Task<IActionResult> CustomPage([FromBody] MeasureActPlanRequestDto input, [FromQuery] int page,
@@ -34,7 +70,8 @@ public sealed class MeasureActPlanPageController(ServiceRuntime runtime, Planing
             WHERE m.measureid = {measureId} AND m.isdeleted = 0 AND l.tenantid = {tenant.TenantId}
             """).SingleOrDefaultAsync(ct);
         if (levelId == 0) return NotFound();
-        await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct);
+        try { await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct); }
+        catch (UnAuthorizedException) { return Forbid(); }
 
         var limit = Math.Min(size, 200);
         return Ok(await ReadPage(measureId, false, page, limit, page * limit, direction, ct));
@@ -53,7 +90,8 @@ public sealed class MeasureActPlanPageController(ServiceRuntime runtime, Planing
             (!string.IsNullOrWhiteSpace(direction) && !direction.Equals("ASC", StringComparison.OrdinalIgnoreCase) && !direction.Equals("DESC", StringComparison.OrdinalIgnoreCase)))
             return BadRequest(new { message = "شناسه‌ها یا اطلاعات صفحه‌بندی معتبر نیست." });
 
-        await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct);
+        try { await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct); }
+        catch (UnAuthorizedException) { return Forbid(); }
         string result;
         try { result = await InitializePlan(measureId, planId, levelId, input.CustomMonth, ct); }
         catch (MeasureAncestorConflictException exception) { return Conflict(new { message = exception.Message }); }
@@ -161,7 +199,8 @@ public sealed class MeasureActPlanPageController(ServiceRuntime runtime, Planing
               AND l.levelid = {levelId} AND l.tenantid = {tenant.TenantId}
             """).SingleOrDefaultAsync(ct);
         if (state is null) return NotFound();
-        await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct);
+        try { await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct); }
+        catch (UnAuthorizedException) { return Forbid(); }
 
         var limit = Math.Min(size, 200);
         var offset = page * limit;
@@ -175,8 +214,7 @@ public sealed class MeasureActPlanPageController(ServiceRuntime runtime, Planing
             return BadRequest(new { message = "هدف سال جاری برای شاخص مشخص نشده" });
 
         var active = await ReadPage(measureId, false, page, limit, offset, direction, ct);
-        var defaultRoot = !state.HasRelations && new[] { "IRISA", "HOSCO", "SANGAN", "SEFIDDASH", "BASA" }
-            .Contains(runtime.TenantName, StringComparer.OrdinalIgnoreCase);
+        var defaultRoot = MeasureDefaultPlanCalculator.AllowsDefaultRootPlanning(runtime.TenantName, state.HasRelations);
         if (state.IsPlanned && active.TotalElements > 0 && (state.ParentId.HasValue || defaultRoot)) return Ok(active);
 
         if (state.ParentId.HasValue || defaultRoot)
@@ -309,8 +347,7 @@ public sealed class MeasureActPlanPageController(ServiceRuntime runtime, Planing
                   AND l.levelid = {levelId} AND l.tenantid = {tenant.TenantId}
                 """).SingleOrDefaultAsync(ct);
             if (state is null) return "unsupported";
-            var defaultRoot = !state.HasRelations && new[] { "IRISA", "HOSCO", "SANGAN", "SEFIDDASH", "BASA" }
-                .Contains(runtime.TenantName, StringComparer.OrdinalIgnoreCase);
+            var defaultRoot = MeasureDefaultPlanCalculator.AllowsDefaultRootPlanning(runtime.TenantName, state.HasRelations);
             if (!state.ParentId.HasValue && !defaultRoot) return "unsupported";
 
             var rows = await runtime.Db.Database.SqlQuery<MeasureDefaultPlanRow>($"""
@@ -363,7 +400,7 @@ public sealed class MeasureActPlanPageController(ServiceRuntime runtime, Planing
     };
 
     private async Task<ServicePage<MeasureActPlanDto>> ReadPage(long measureId, bool deleted, int page,
-        int size, int offset, string? direction, CancellationToken ct)
+        int size, int offset, string? direction, CancellationToken ct, bool activeOnly = true)
     {
         var query = runtime.Db.Database.SqlQuery<MeasurePlanPageRow>($"""
             SELECT CAST(ap.dimmeasureactplanid AS bigint) AS Id, CAST(ap.month AS bigint) AS Month,
@@ -377,7 +414,7 @@ public sealed class MeasureActPlanPageController(ServiceRuntime runtime, Planing
             JOIN dbo.tblplaninglevel l ON l.levelid = c.levelid
             LEFT JOIN dbo.tblplanperiod period ON period.planid = m.planid
             WHERE m.measureid = {measureId} AND l.tenantid = {tenant.TenantId}
-              AND ap.active = 1 AND ap.isdeleted = {deleted}
+              AND ({activeOnly} = 0 OR ap.active = 1) AND ap.isdeleted = {deleted}
             """);
         var total = await query.LongCountAsync(ct);
         var sorted = string.Equals(direction, "DESC", StringComparison.OrdinalIgnoreCase)

@@ -1,0 +1,246 @@
+{
+  "base": "SemBackDotNet10-Stage102.zip",
+  "inputs": {
+    "SemBackDotNet10-Stage76.zip": "7a919d8227752a2bf13c455e8c817ec88f521a0f37c143a925cfbdc6779044de",
+    "SemBackDotNet10-Stage102.zip": "c16d11b4b51d670d04380bf4f641d66f4b4f3c5041c9715e665181d62000f15c",
+    "SemBackDotNet10-Stage103-Operator.zip": "d0eb78b6f66b91ecb3f67349338b03f059038517bf9eb289b5af21dbeb155fc8",
+    "SemBackDotNet10-Stage104-NU1603.zip": "0b039bf53b0946e7440185410c0734666a1cdb0ec21912e84769d90f76ef5401",
+    "SemBackDotNet10-Stage105-Probe.zip": "2c719cdea03a4ead8b6c2fd4fd66cbc8d3d9fb9fe6d197045ba02e4e2defd0e6",
+    "SemBackDotNet10-Stage106-JsonRuntime.zip": "879015c6468d536e3640660d7110f989b674ad64937e09f46b7622b5937fd3a2",
+    "SemBackDotNet10-Stage107-MvcRuntime.zip": "bf1b829a7bfd785786cc7c0bcf61984e93b75541f1967be4ae5ddf22007d0b8d"
+  },
+  "merged_files": {
+    "76": [
+      {
+        "archive_path": "SemBackDotNet10/migration/ReportedEndpoints.fa.md",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage76-Archive/SemBackDotNet10/migration/ReportedEndpoints.fa.md",
+        "sha256": "5f888a5eb299f33bbdbc753f73ef0dc8ec0c3642795280a6b3a88a8e566dbc67"
+      }
+    ],
+    "103-Operator": [
+      {
+        "archive_path": "Stage103.Operator.fa.md",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/Stage103.Operator.fa.md",
+        "sha256": "0abe29de739cc22c5ed0f61fa323b76cc8847d1531e6b3ee8f84e4c283eb2ffe"
+      },
+      {
+        "archive_path": "Stage103.Offline.Tests.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/Stage103.Offline.Tests.log",
+        "sha256": "94523fcb2fbc618a7a1a1b5a535058875d9506befbc3570a7f05c95955f9a9d3"
+      },
+      {
+        "archive_path": "Stage103.Empty.Review.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/Stage103.Empty.Review.json",
+        "sha256": "5c15d1662de5e921cd5b69ec033db1533f90b651d9d8662c233ef993ad9e673c"
+      },
+      {
+        "archive_path": "SemBackDotNet10/migration/Stage99.fa.md",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/SemBackDotNet10/migration/Stage99.fa.md",
+        "sha256": "f375f3977a33c0efefeea8359d89758fe5a12ac5eeeec62e43cd8c6796e47745"
+      },
+      {
+        "archive_path": "SemBackDotNet10/migration/verification/review-stage99-deployment.py",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/SemBackDotNet10/migration/verification/review-stage99-deployment.py",
+        "sha256": "a0a3bdac855d3566b534803b61d2f771f3cb16e30b8a6940ae9813342550786a"
+      },
+      {
+        "archive_path": "SemBackDotNet10/migration/verification/test-review-stage99-deployment.py",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/SemBackDotNet10/migration/verification/test-review-stage99-deployment.py",
+        "sha256": "4ec0dce84728366d08968a641352c81a33970846f145a34eaa52317542b7dfba"
+      },
+      {
+        "archive_path": "SemBackDotNet10/migration/verification/stage99-deployment-template.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/SemBackDotNet10/migration/verification/stage99-deployment-template.json",
+        "sha256": "59f3d358ca51d5c3ba7ae8dc4af95fec79c5005378810aa583a351ba473c9eac"
+      },
+      {
+        "archive_path": "SemBackDotNet10/migration/verification/review-stage90-route-evidence.py",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/SemBackDotNet10/migration/verification/review-stage90-route-evidence.py",
+        "sha256": "a4b8192065cb7dfe35bc69056ac2be1e0fe0a5d5d54ad2398201c1331c6599f3"
+      },
+      {
+        "archive_path": "SemBackDotNet10/migration/verification/Stage98.Fixed/Stage98.LocalAssembly.sha256",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/SemBackDotNet10/migration/verification/Stage98.Fixed/Stage98.LocalAssembly.sha256",
+        "sha256": "d69983bddf7d18ad8adf4b7955689282db5c7fe272d37a86c8a0ff38ce344e5e"
+      },
+      {
+        "archive_path": "SemBackDotNet10/migration/verification/Stage98.Fixed/Stage98.Mvc.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage103-Operator/SemBackDotNet10/migration/verification/Stage98.Fixed/Stage98.Mvc.json",
+        "sha256": "fb7d319db548800db24ab6aeeba37f9e5fefdebf799348b778332a4964774bd1"
+      }
+    ],
+    "104-NU1603": [
+      {
+        "archive_path": "Stage104.fa.md",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage104-NU1603/Stage104.fa.md",
+        "sha256": "2508d6eeee169bb452c61c36e8649180d59a7955e13d13937c1cf96a94b50c30"
+      },
+      {
+        "archive_path": "audit-stage104-nu1603.py",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage104-NU1603/audit-stage104-nu1603.py",
+        "sha256": "30805676c1a7654869d479f7e3ebfc271dc4508ad83bd01a73d4fe9855bfa6e3"
+      },
+      {
+        "archive_path": "Stage104.NU1603.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage104-NU1603/Stage104.NU1603.json",
+        "sha256": "0274737f0e54956b3d03e7a9768b27b8d3d3eb0491293b12cd4ce96295ad30ac"
+      },
+      {
+        "archive_path": "Stage104.Verify.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage104-NU1603/Stage104.Verify.log",
+        "sha256": "3b326ae09d550a96dd9a7e09e30316c348496bf716b2da524e3f79be75317bf2"
+      }
+    ],
+    "105-Probe": [
+      {
+        "archive_path": "Stage105.fa.md",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage105-Probe/Stage105.fa.md",
+        "sha256": "0643629d10a3d4c0e36deb41e25baadff414479488e667776f9d59914790b457"
+      },
+      {
+        "archive_path": "Stage105.FeedStatus.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage105-Probe/Stage105.FeedStatus.json",
+        "sha256": "223348389df92129ff3530bdd6e39bdeb191b995112bd705210d8b01cbbc3d82"
+      },
+      {
+        "archive_path": "Stage105.Verify.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage105-Probe/Stage105.Verify.log",
+        "sha256": "e759e3b295e48f6ea59222ccfc8adc9e3dc13b1c66644a585214eda6847d8fd6"
+      },
+      {
+        "archive_path": "run-stage105.sh",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage105-Probe/run-stage105.sh",
+        "sha256": "4e3091c05a8c2f33166dfa56665a62d7075d740ade83725d0cbb06aa20bc8686"
+      }
+    ],
+    "106-JsonRuntime": [
+      {
+        "archive_path": "13.0.3.build.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/13.0.3.build.log",
+        "sha256": "d843da1c1499c2604ce44f5bca0d2fdb8be6224224bf1892cc0fcecdc644f8c6"
+      },
+      {
+        "archive_path": "13.0.3.restore.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/13.0.3.restore.log",
+        "sha256": "298855b8322a05ffdd97aadb654dc6e69a19715ab81b23f492ab895c8ae0b987"
+      },
+      {
+        "archive_path": "13.0.4.build.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/13.0.4.build.log",
+        "sha256": "1869772a408a258c5cbabb40d83a490fad7279bbc21b2f0028d04bef0b217f03"
+      },
+      {
+        "archive_path": "13.0.4.restore.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/13.0.4.restore.log",
+        "sha256": "892ff758aab508e9cc8c7f9d69283e3a47d76d974190ce9ab75963411a75f31a"
+      },
+      {
+        "archive_path": "SDK.txt",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/SDK.txt",
+        "sha256": "00922204861c9366b1259b84337ee228d58ec876604bb149e82c077108ce3be2"
+      },
+      {
+        "archive_path": "Stage106.Checks.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/Stage106.Checks.log",
+        "sha256": "00e931fe860f8c7c5e70e5d1e87fb7b2c9f174e09cdd09b0e302722734af8fdc"
+      },
+      {
+        "archive_path": "Stage106.Runtime.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/Stage106.Runtime.json",
+        "sha256": "55cc4be0be679d470c6d80930c99de76cb14a484697f5eed419d6955403a69cb"
+      },
+      {
+        "archive_path": "Stage106.fa.md",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/Stage106.fa.md",
+        "sha256": "dbe940dbdaef7c4909d6cb5eeec33e0ae4bd7ba55152f7c6abc4bf552f0bb171"
+      },
+      {
+        "archive_path": "run-stage106.sh",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage106-JsonRuntime/run-stage106.sh",
+        "sha256": "6b8f3bffe4b5c864567c75b2dda489a99208a4f00a11eddc0a731b0da969d123"
+      }
+    ],
+    "107-MvcRuntime": [
+      {
+        "archive_path": "Stage101.probe.Assets.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage101.probe.Assets.json",
+        "sha256": "7d49ce4d48c3a6bf950de2268228ad78836ce6c3f946de33fa5f9f1d7b3a5978"
+      },
+      {
+        "archive_path": "Stage101.probe.Restore.exit",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage101.probe.Restore.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "archive_path": "Stage101.probe.Restore.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage101.probe.Restore.log",
+        "sha256": "5b28f18de9745c6a3a6a0d58c901398fbd4f50d09c0159f128a9290131b7953a"
+      },
+      {
+        "archive_path": "Stage105.Build.exit",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.Build.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "archive_path": "Stage105.Build.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.Build.log",
+        "sha256": "f12bd60d405920460566fdb0ef3d2cdd967cabc6eef909d6b604e46d3e866086"
+      },
+      {
+        "archive_path": "Stage105.Mvc.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.Mvc.json",
+        "sha256": "fb7d319db548800db24ab6aeeba37f9e5fefdebf799348b778332a4964774bd1"
+      },
+      {
+        "archive_path": "Stage105.RouteCheck.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.RouteCheck.json",
+        "sha256": "e619c8ba7a78339746f655ced6338e476db12846a57a6246bc4a67420cd06933"
+      },
+      {
+        "archive_path": "Stage105.Runtime.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.Runtime.json",
+        "sha256": "3feadb8e1c1710ae1277b2d7b26abed53d405ef1be3a91f2e1ae16803102684d"
+      },
+      {
+        "archive_path": "Stage105.explicit.exit",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.explicit.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "archive_path": "Stage105.explicit.load.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.explicit.load.json",
+        "sha256": "5db284c2c5c8047765b363f22ecb278a22bf15a446edf73ff3757affbd578ba9"
+      },
+      {
+        "archive_path": "Stage105.passive.exit",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.passive.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "archive_path": "Stage105.passive.load.json",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage105.passive.load.json",
+        "sha256": "43fe5bc8042069130c8f23fb792fc72f5a1cb8d01f0873d5668f90a3ee293e12"
+      },
+      {
+        "archive_path": "Stage107.Validation.log",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage107.Validation.log",
+        "sha256": "90bbb18bf6ac5abd5a18159137a73414e240d1521d35eebdfb2667bc4ec93f58"
+      },
+      {
+        "archive_path": "Stage107.fa.md",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/Stage107.fa.md",
+        "sha256": "6bd0bbdaa61d8a5154056ca6e6809c86265bbe354c9e740e67c5a2e5d7837247"
+      },
+      {
+        "archive_path": "fetch-stage107.py",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/fetch-stage107.py",
+        "sha256": "b7cbbf61bbe7b9fb533fa4d05dd8986267ab123aeb22c9908dfd7663911fdc57"
+      },
+      {
+        "archive_path": "run-stage105.sh",
+        "merged_path": "SemBackDotNet10/migration/stages/Stage107-MvcRuntime/run-stage105.sh",
+        "sha256": "9e373dad6abf5c1502a15b140c93e04ea8378a3d8d11d5bb04308894cd9f81a5"
+      }
+    ]
+  }
+}

@@ -9,20 +9,18 @@ using SemBackDotNet10.SecurityDomain.Service.Interf;
 namespace SemBackDotNet10.SecurityDomain.Service.Impl;
 
 /// <summary>
-/// معادل PageServiceImpl.java.
-/// وابستگی‌های اعلام‌شده: IPageRepository، IUserRoleService (CIRCULAR — با Lazy حل شود)،
-///   SecurityUtils.GetCurrentUser، PageDto/PageAccessDto، SemLogger — هنوز تبدیل نشده‌اند.
+/// معادل PageServiceImpl.java؛ بررسی نقش از مخزن خوانده می‌شود و به سرویس تغییر نقش وابسته نیست.
 /// </summary>
 public class PageServiceImpl : IPageService
 {
     private readonly IPageRepository _pageRepository;
-    private readonly IUserRoleService _userRoleService; //CIRCULAR
+    private readonly IUserRoleRepository _userRoleRepository;
     private readonly SemLogger _semLogger;
 
-    public PageServiceImpl(IPageRepository pageRepository, IUserRoleService userRoleService, SemLogger semLogger)
+    public PageServiceImpl(IPageRepository pageRepository, IUserRoleRepository userRoleRepository, SemLogger semLogger)
     {
         _pageRepository = pageRepository;
-        _userRoleService = userRoleService;
+        _userRoleRepository = userRoleRepository;
         _semLogger = semLogger;
     }
 
@@ -82,9 +80,8 @@ public class PageServiceImpl : IPageService
     private bool UserIsAdmin(long userId)
     {
         _semLogger.Info("Enter the method");
-        var result = _userRoleService.FindUserRoles(userId)
-            .Select(userRole => userRole.Role!.RoleName)
-            .Contains("Administrators");
+        var result = _userRoleRepository.FindRolesNameByUserId(userId)
+            .Contains("Administrators", StringComparer.Ordinal);
         _semLogger.Info("Exit method");
         return result;
     }

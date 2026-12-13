@@ -1,0 +1,61 @@
+{
+  "feed_archive_count": 84,
+  "added": [
+    {
+      "package": "Microsoft.EntityFrameworkCore.Abstractions/10.0.14",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.abstractions/10.0.14/microsoft.entityframeworkcore.abstractions.10.0.14.nupkg",
+      "sha256": "30d8a3312b020a4b010d03df305bc454565b991254a19cb8975d15fbcd98b26a",
+      "prior_sdk_cache_sha512_equal": true,
+      "signature_entry_present": true
+    },
+    {
+      "package": "Microsoft.EntityFrameworkCore.Analyzers/10.0.14",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.analyzers/10.0.14/microsoft.entityframeworkcore.analyzers.10.0.14.nupkg",
+      "sha256": "84978f2cc4d108110b99980c6a260ad460bc9c9ce948338b1cb0eb248865b519",
+      "prior_sdk_cache_sha512_equal": true,
+      "signature_entry_present": true
+    },
+    {
+      "package": "Microsoft.EntityFrameworkCore.Relational/10.0.14",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.relational/10.0.14/microsoft.entityframeworkcore.relational.10.0.14.nupkg",
+      "sha256": "45ae7a498e8cec0349b52d3b343ef64f8ad0456804124209743f4ea30e1863bd",
+      "prior_sdk_cache_sha512_equal": true,
+      "signature_entry_present": true
+    },
+    {
+      "package": "Microsoft.Extensions.DependencyModel/10.0.14",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencymodel/10.0.14/microsoft.extensions.dependencymodel.10.0.14.nupkg",
+      "sha256": "d8edfdf820010f13c7dfe9e56f8fba78cbae6ec41a6e9ff2d5457f1226bde621",
+      "prior_sdk_cache_sha512_equal": true,
+      "signature_entry_present": true
+    },
+    {
+      "package": "Microsoft.OpenApi/2.12.2",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.openapi/2.12.2/microsoft.openapi.2.12.2.nupkg",
+      "sha256": "3a35b85631e1c7b877b61244ca93e042f6a249ca2e055fd5c3d92b54f1b247a9",
+      "prior_sdk_cache_sha512_equal": true,
+      "signature_entry_present": true
+    },
+    {
+      "package": "Microsoft.TestPlatform.ObjectModel/17.14.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.testplatform.objectmodel/17.14.1/microsoft.testplatform.objectmodel.17.14.1.nupkg",
+      "sha256": "40c7fa3bec34213fb5e8caf3a3bc27f8ddb47f72f5fe60e1b3faa3984a35ad8b",
+      "prior_sdk_cache_sha512_equal": true,
+      "signature_entry_present": true
+    },
+    {
+      "package": "Newtonsoft.Json/13.0.3",
+      "source": "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg",
+      "sha256": "872fc189e638ab1056555b03aaa38f68bcb54286e221aa646eb1129babf63c77",
+      "prior_sdk_cache_sha512_equal": true,
+      "signature_entry_present": true
+    },
+    {
+      "package": "Newtonsoft.Json/13.0.4",
+      "source": "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg",
+      "sha256": "f09081d457405baf35a973fa0c50d6bf272ed683f2568c5a620a49da952f6529",
+      "prior_sdk_cache_sha512_equal": true,
+      "signature_entry_present": true
+    }
+  ]
+}

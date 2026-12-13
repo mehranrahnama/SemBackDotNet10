@@ -1,0 +1,18 @@
+{
+  "listed_package_count": 75,
+  "feed_archive_count": 76,
+  "configured_sources_match_feed_only": true,
+  "package_folder_count": 1,
+  "fallback_folder_count": 0,
+  "not_found_in_feed_by_archive_filename": [],
+  "among_missing_with_metadata_marker_only_in_fallback": [],
+  "diagnostic_codes": [
+    "NU1101",
+    "NU1101",
+    "NU1101",
+    "NU1101",
+    "NU1101",
+    "NU1101",
+    "NU1101"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "previous_archives": 61,
+  "archives_after_first_round": 75,
+  "packages": [
+    {
+      "id": "Microsoft.Bcl.AsyncInterfaces",
+      "version": "8.0.0",
+      "source": "nuget.org",
+      "sha256": "f5a5a68b03092ab2abf68843d4a4aea25dfbcbe8dd0f13c625cb779b6fc1927c",
+      "method": "whole-file"
+    },
+    {
+      "id": "Microsoft.Identity.Client.Extensions.Msal",
+      "version": "4.78.0",
+      "source": "nuget.org",
+      "sha256": "d2cf706bc1e41619f3980cfe4c6c6d037a935f7759888a0f7135862e063c9808",
+      "method": "whole-file"
+    },
+    {
+      "id": "Microsoft.Identity.Client.NativeInterop",
+      "version": "0.20.6",
+      "source": "nuget.org",
+      "sha256": "3db68ddb526eba1e5f9dfa7ce2e5fe42d19727436614611013f5a3ca59d60fc3",
+      "method": "ranges"
+    },
+    {
+      "id": "Microsoft.IdentityModel.Abstractions",
+      "version": "8.23.0",
+      "source": "nuget.org",
+      "sha256": "ce27e9a50dc831c519bf2a69d01ecb2c04a18c649fda3511780de34674cf0bbb",
+      "method": "whole-file"
+    },
+    {
+      "id": "NETStandard.Library",
+      "version": "2.0.0",
+      "source": "nuget.org",
+      "sha256": "3e9edf47295a8bc26b1353bef5319f20426b00e9a75932512d613ea8905a84ad",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.ClientModel",
+      "version": "1.8.0",
+      "source": "nuget.org",
+      "sha256": "656561bb0dc8464f6b65791711185eb04113d8a30ccc78d41ff1c3236f3c58af",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.Composition.AttributedModel",
+      "version": "9.0.0",
+      "source": "nuget.org",
+      "sha256": "6bbcbb1face3fa499892594d1c0e34d83a157d8f486aa0b73a8cacf15ce5db83",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.Composition.Convention",
+      "version": "9.0.0",
+      "source": "dotnet-public",
+      "sha256": "b70e2f13925143ad2e6d36416f1a0c3e1b63390082dd7a031541fb3473bba3c5",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.Composition.Hosting",
+      "version": "9.0.0",
+      "source": "dotnet-public",
+      "sha256": "a0ec54f833c411f302b8d2e05bac12919a74258e6062de381493675adfbdebbb",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.Composition.Runtime",
+      "version": "9.0.0",
+      "source": "dotnet-public",
+      "sha256": "03221ef9d8b54eac1405b489fec27c43cb73b274cdf9505d270e0af31673e37b",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.Composition.TypedParts",
+      "version": "9.0.0",
+      "source": "dotnet-public",
+      "sha256": "1797e94d4b3746bef23ff372233afe5e7e4d7535d7a7caeb8c19c5f540415288",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.IO.Packaging",
+      "version": "8.0.1",
+      "source": "nuget.org",
+      "sha256": "c5fd0101fa90bc84e89a906cbdfa7188bb6cffab11404cdd8cd0377ffabfbd8e",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.Memory.Data",
+      "version": "8.0.1",
+      "source": "nuget.org",
+      "sha256": "7316192f44ebafa441a652a6102bfde0e46eca3ace33a241d03fc4c260528ac8",
+      "method": "whole-file"
+    },
+    {
+      "id": "System.Security.Cryptography.ProtectedData",
+      "version": "9.0.11",
+      "source": "nuget.org",
+      "sha256": "60cfeab1a9791292c2fea588fb07f990782d4dc052b8eb619e08aef5a8bed4bc",
+      "method": "whole-file"
+    }
+  ]
+}

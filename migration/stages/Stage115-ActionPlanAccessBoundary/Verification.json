@@ -1,0 +1,27 @@
+{
+  "stage": 115,
+  "stage114ArtifactReconstructed": true,
+  "originalStage114ArchiveAvailable": false,
+  "stage113BaselineSha256": "dc847e9a6c5cbe9a93488bc6baeb0975551dcd746a137c9b3ef2d3e8215097bd",
+  "focusedCompilation": {
+    "status": "passed",
+    "sdk": "10.0.403",
+    "framework": "net10.0",
+    "applicationReference": "Stage108",
+    "exitCode": 0,
+    "errors": 0,
+    "warningsByCode": {
+      "CS0436": 5
+    }
+  },
+  "fullRestoreRun": false,
+  "fullBuildRun": false,
+  "priorVerifiedFeedAvailable": false,
+  "testsWritten": false,
+  "testsRun": false,
+  "appStarted": false,
+  "efOrSqlChanged": false,
+  "dbSqlExecutedOrImported": false,
+  "deploymentVerified": false,
+  "preflightWired": false
+}

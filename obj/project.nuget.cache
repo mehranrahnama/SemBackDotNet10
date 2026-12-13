@@ -104,6 +104,18 @@
     {
       "code": "NU1903",
       "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "D:\\projects\\SemBackDotNet10\\SemBackDotNet10.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\projects\\SemBackDotNet10\\SemBackDotNet10.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
       "message": "Package 'SixLabors.ImageSharp' 2.1.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-2cmq-823j-5qj8",
       "projectPath": "D:\\projects\\SemBackDotNet10\\SemBackDotNet10.csproj",
       "warningLevel": 1,

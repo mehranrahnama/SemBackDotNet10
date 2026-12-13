@@ -1,0 +1,48 @@
+{
+  "build_warning_count": 568,
+  "build_error_count": 0,
+  "warnings_by_code": {
+    "CS0105": 219,
+    "CS8602": 104,
+    "CS8714": 89,
+    "CS8618": 77,
+    "CS8601": 24,
+    "CS8604": 20,
+    "CS0108": 9,
+    "CS0114": 9,
+    "CS8619": 6,
+    "CS8620": 3,
+    "NU1603": 3,
+    "CS8603": 2,
+    "CS0649": 1,
+    "CS8600": 1,
+    "CS8629": 1
+  },
+  "compiler_warning_count": 565,
+  "nuget_warning_count": 3,
+  "reported_in_build_output_and_repeated_in_summary": true,
+  "local_feed_archive_count": 76,
+  "runtime_inventory_comparison": {
+    "app": {
+      "library_count": 77,
+      "not_found_in_feed_by_archive_filename": [
+        "Microsoft.EntityFrameworkCore.Abstractions/10.0.14",
+        "Microsoft.EntityFrameworkCore.Relational/10.0.14",
+        "Microsoft.Extensions.DependencyModel/10.0.14",
+        "Microsoft.OpenApi/2.12.2",
+        "Microsoft.TestPlatform.ObjectModel/17.14.1",
+        "Newtonsoft.Json/13.0.4"
+      ]
+    },
+    "probe": {
+      "library_count": 59,
+      "not_found_in_feed_by_archive_filename": [
+        "Microsoft.EntityFrameworkCore.Abstractions/10.0.14",
+        "Microsoft.EntityFrameworkCore.Relational/10.0.14",
+        "Microsoft.OpenApi/2.12.2",
+        "Microsoft.TestPlatform.ObjectModel/17.14.1",
+        "Newtonsoft.Json/13.0.3"
+      ]
+    }
+  }
+}

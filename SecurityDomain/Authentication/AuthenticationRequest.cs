@@ -4,5 +4,7 @@
     public sealed record AuthenticationRequest(
         string Username,
         string Password,
-        long TenantId);
+        long TenantId,
+        string? Method = null,
+        string? RegistrationId = null);
 }

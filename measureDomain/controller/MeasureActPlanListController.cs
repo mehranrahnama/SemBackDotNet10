@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SemBackDotNet10.Controllers;
+using SemBackDotNet10.Common.exception;
 using SemBackDotNet10.SecurityDomain.Tenancy;
 using SemBackDotNet10.measureDomain.model.dto;
 using SemBackDotNet10.service.impl;
@@ -11,6 +12,25 @@ namespace SemBackDotNet10.measureDomain.controller;
 [Route("api/v1")]
 public sealed class MeasureActPlanListController(ServiceRuntime runtime, PlaningLevelUserServiceImpl levels, TenantContext tenant) : ControllerBase
 {
+    [HttpGet("findAllmeasureActPlansOfMeasure/{measureActPlanId:long}")]
+    [CheckAccess]
+    public async Task<IActionResult> FindAllOfMeasure(long measureActPlanId, CancellationToken ct)
+    {
+        if (measureActPlanId <= 0) return BadRequest();
+        if (!tenant.HasTenant) return Forbid();
+
+        var measureIds = await runtime.Db.Database.SqlQuery<long>($"""
+            SELECT CAST(m.measureid AS bigint) AS [Value]
+            FROM dbo.tbldimmeasureactplan act
+            JOIN dbo.tbldimmeasure m ON m.measureid = act.dimmeasureid
+            JOIN dbo.tbldimmeasurecatalog c ON c.dimmeasurecatalogid = m.dimmeasurecatalogid
+            JOIN dbo.tblplaninglevel l ON l.levelid = c.levelid
+            WHERE act.dimmeasureactplanid = {measureActPlanId} AND l.tenantid = {tenant.TenantId}
+            """).ToListAsync(ct);
+        if (measureIds.Count == 0) return NotFound();
+        return await FindAll(measureIds.Single(), ct);
+    }
+
     [HttpGet("findAllmeasureActPlansByMeasureId/{measureId:long}")]
     [CheckAccess]
     public async Task<IActionResult> FindAll(long measureId, CancellationToken ct)
@@ -26,7 +46,8 @@ public sealed class MeasureActPlanListController(ServiceRuntime runtime, Planing
             WHERE m.measureid = {measureId} AND l.tenantid = {tenant.TenantId}
             """).ToListAsync(ct);
         if (level.Count == 0) return Ok(Array.Empty<MeasureActPlanDto>());
-        await levels.HasAccessInLevelIdAsync(level.Single(), runtime.User.Id, ct);
+        try { await levels.HasAccessInLevelIdAsync(level.Single(), runtime.User.Id, ct); }
+        catch (UnAuthorizedException) { return Forbid(); }
 
         var rows = await runtime.Db.Database.SqlQuery<MeasureActPlanListRow>($"""
             SELECT CAST(ap.dimmeasureactplanid AS bigint) AS Id,

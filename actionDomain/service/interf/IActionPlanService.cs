@@ -66,7 +66,6 @@ public interface IActionPlanService : IProcessService<ActionPlan,long?,ActionPla
     // TODO(signature): );
     void hardDeleteActionPlan(List<StrategyObject> deletedStgList);
     void assignFacilitatorAndManager(long? planningLevelId, long? facilitatorId, long? managerId);
-    void updateConfirmStatusAndTaskUrlAfterPlanning(long? actionPlanCatalogId, long? strategyObjectId);
     bool isAddToSupremeLevel(long? actionPlanCatalogId);
     List<ActionPlan> findAllWithTaskUrlIsNotNull();
     // TODO(signature): String newEndDate);

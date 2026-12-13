@@ -12,6 +12,7 @@ namespace SemBackDotNet10.analysisDomain.repository.stakeHolder;
 
 public interface IStakeHolderNeedsPriorityRepository : IBaseRepository<StakeholderNeedsPriority>
 {
+    Task<StakeHolderNeedsPriorityDto?> FindDetailByIdAsync(long id, CancellationToken ct = default);
     Task<PagedResult<StakeHolderNeedsPriorityDto>> FindAllStakeHolderNeedsPriorityPageAsync(long? stakeHolderId, string? filter, PageRequest pageable, CancellationToken ct = default);
 
     Task<List<StakeHolderNeedsPriorityDto>> FindAllStakeHolderNeedsPriorityListAsync(long? stakeHolderId, string? filter, CancellationToken ct = default);
@@ -22,6 +23,28 @@ public interface IStakeHolderNeedsPriorityRepository : IBaseRepository<Stakehold
 public class StakeHolderNeedsPriorityRepository : BaseRepository<StakeholderNeedsPriority>, IStakeHolderNeedsPriorityRepository
 {
     public StakeHolderNeedsPriorityRepository(SemDbContext context) : base(context) { }
+
+    public Task<StakeHolderNeedsPriorityDto?> FindDetailByIdAsync(long id, CancellationToken ct = default)
+    {
+        // The database key is int; an out-of-range long cannot identify a row.
+        if (id is < int.MinValue or > int.MaxValue)
+            return Task.FromResult<StakeHolderNeedsPriorityDto?>(null);
+
+        // Project only the response fields. Keep an orphan distinguishable from a missing need.
+        return (from need in Query
+                where need.Id == id
+                join stakeholder in Context.Set<StakeHolder>() on need.StakeHolderId equals stakeholder.Id into stakeholders
+                from stakeholder in stakeholders.DefaultIfEmpty()
+                select new StakeHolderNeedsPriorityDto
+                {
+                    StakeHolderNeedsPriorityId = need.Id,
+                    StakeHolderId = stakeholder == null ? null : stakeholder.Id,
+                    NeedTitle = need.NeedTitle,
+                    Importance = need.Importance,
+                    Impact = need.Impact,
+                    StakeHolderName = stakeholder == null ? null : stakeholder.StakeHolderTitle
+                }).SingleOrDefaultAsync(ct);
+    }
 
     private static IQueryable<StakeHolderNeedsPriorityDto> Project(IQueryable<StakeholderNeedsPriority> query) =>
         query.Select(needs => new StakeHolderNeedsPriorityDto
@@ -43,7 +66,11 @@ public class StakeHolderNeedsPriorityRepository : BaseRepository<StakeholderNeed
         var query = Project(Query.Where(n => n.StakeHolderId == stakeHolderId
                                              && (filter == null || n.NeedTitle.Contains(filter))));
         var total = await query.LongCountAsync(ct);
-        var items = await global::Common.utils.PageUtils.Apply(query, pageable).ToListAsync(ct);
+        // "id" is the need's ID in the Java query, not the related stakeholder's ID.
+        var dtoPage = string.Equals(pageable.OrderBy, "id", StringComparison.OrdinalIgnoreCase)
+            ? pageable with { OrderBy = nameof(StakeHolderNeedsPriorityDto.StakeHolderNeedsPriorityId) }
+            : pageable;
+        var items = await global::Common.utils.PageUtils.Apply(query, dtoPage).ToListAsync(ct);
         return new PagedResult<StakeHolderNeedsPriorityDto> { Items = items, TotalElements = total, Page = pageable.Page, Size = pageable.Size };
     }
 

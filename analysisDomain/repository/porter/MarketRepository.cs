@@ -23,7 +23,7 @@ public class MarketRepository : BaseRepository<Market>, IMarketRepository
     {
         var query = Query
             .Where(m => planId != null && m.PlanId == planId && (filter == null || m.Title.Contains(filter)))
-            .Select(m => new MarketDto(m.Id, m.Title, m.PlanId));
+            .Select(m => new MarketDto { Id = m.Id, Title = m.Title, PlanId = m.PlanId });
 
         var total = await query.LongCountAsync(ct);
         var items = await global::Common.utils.PageUtils.Apply(query, pageRequest).ToListAsync(ct);

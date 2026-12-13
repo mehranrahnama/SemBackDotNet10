@@ -1,0 +1,266 @@
+{
+  "scope": "Constraints copied from the incomplete net10.0 target graph; not a lockfile or a complete install plan.",
+  "packages": [
+    {
+      "id": "ClosedXML.Parser",
+      "requested_by": [
+        {
+          "package": "ClosedXML/0.105.1",
+          "constraint_as_reported": "2.0.0"
+        }
+      ]
+    },
+    {
+      "id": "DocumentFormat.OpenXml",
+      "requested_by": [
+        {
+          "package": "ClosedXML/0.105.1",
+          "constraint_as_reported": "[3.1.1, 4.0.0)"
+        }
+      ]
+    },
+    {
+      "id": "Elastic.Transport",
+      "requested_by": [
+        {
+          "package": "Elastic.Clients.Elasticsearch/8.18.0",
+          "constraint_as_reported": "0.5.9"
+        }
+      ]
+    },
+    {
+      "id": "ExcelNumberFormat",
+      "requested_by": [
+        {
+          "package": "ClosedXML/0.105.1",
+          "constraint_as_reported": "1.1.0"
+        }
+      ]
+    },
+    {
+      "id": "Humanizer.Core",
+      "requested_by": [
+        {
+          "package": "Microsoft.EntityFrameworkCore.Design/10.0.14",
+          "constraint_as_reported": "2.14.1"
+        }
+      ]
+    },
+    {
+      "id": "jose-jwt",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "3.1.1"
+        }
+      ]
+    },
+    {
+      "id": "LibNoise.NetStandart",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "0.2.0"
+        }
+      ]
+    },
+    {
+      "id": "log4net",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "2.0.14"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.Build.Framework",
+      "requested_by": [
+        {
+          "package": "Microsoft.EntityFrameworkCore.Design/10.0.14",
+          "constraint_as_reported": "18.0.2"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.CSharp",
+      "requested_by": [
+        {
+          "package": "Microsoft.EntityFrameworkCore.Design/10.0.14",
+          "constraint_as_reported": "5.0.0"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+      "requested_by": [
+        {
+          "package": "Microsoft.EntityFrameworkCore.Design/10.0.14",
+          "constraint_as_reported": "5.0.0"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+      "requested_by": [
+        {
+          "package": "Microsoft.EntityFrameworkCore.Design/10.0.14",
+          "constraint_as_reported": "5.0.0"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.Data.SqlClient",
+      "requested_by": [
+        {
+          "package": "Microsoft.EntityFrameworkCore.SqlServer/10.0.14",
+          "constraint_as_reported": "6.1.7"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IdentityModel.JsonWebTokens",
+      "requested_by": [
+        {
+          "package": "System.IdentityModel.Tokens.Jwt/8.23.0",
+          "constraint_as_reported": "8.23.0"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+      "requested_by": [
+        {
+          "package": "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.14",
+          "constraint_as_reported": "8.19.2"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IdentityModel.Tokens",
+      "requested_by": [
+        {
+          "package": "System.IdentityModel.Tokens.Jwt/8.23.0",
+          "constraint_as_reported": "8.23.0"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IO.RecyclableMemoryStream",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "2.2.0"
+        }
+      ]
+    },
+    {
+      "id": "MiNET.astar",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "1.0.14"
+        }
+      ]
+    },
+    {
+      "id": "MiNET.fnbt",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "1.0.22"
+        }
+      ]
+    },
+    {
+      "id": "MiNET.LevelDB",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "1.0.36"
+        }
+      ]
+    },
+    {
+      "id": "Mono.TextTemplating",
+      "requested_by": [
+        {
+          "package": "Microsoft.EntityFrameworkCore.Design/10.0.14",
+          "constraint_as_reported": "3.0.0"
+        }
+      ]
+    },
+    {
+      "id": "Portable.BouncyCastle",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "1.9.0"
+        }
+      ]
+    },
+    {
+      "id": "RBush.Signed",
+      "requested_by": [
+        {
+          "package": "ClosedXML/0.105.1",
+          "constraint_as_reported": "4.0.0"
+        }
+      ]
+    },
+    {
+      "id": "SharpAvi",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "3.0.0"
+        }
+      ]
+    },
+    {
+      "id": "SixLabors.Fonts",
+      "requested_by": [
+        {
+          "package": "ClosedXML/0.105.1",
+          "constraint_as_reported": "[1.0.0, 3.0.0)"
+        }
+      ]
+    },
+    {
+      "id": "SixLabors.ImageSharp",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "2.1.0"
+        }
+      ]
+    },
+    {
+      "id": "SixLabors.ImageSharp.Drawing",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "1.0.0-beta14"
+        }
+      ]
+    },
+    {
+      "id": "System.IO.Hashing",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "10.0.10"
+        }
+      ]
+    },
+    {
+      "id": "System.Security.Cryptography.ProtectedData",
+      "requested_by": [
+        {
+          "package": "MiNET/1.26.34.2309",
+          "constraint_as_reported": "6.0.0"
+        }
+      ]
+    }
+  ]
+}

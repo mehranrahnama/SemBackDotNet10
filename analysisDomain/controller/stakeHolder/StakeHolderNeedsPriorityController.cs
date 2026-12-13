@@ -2,6 +2,7 @@ using SortDirection = global::SemBackDotNet10.Common.enums.SortDirection;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using SemBackDotNet10.analysisDomain.model.dto.stakeHolder;
 using SemBackDotNet10.analysisDomain.service.interf.stakeHolder;
 using SemBackDotNet10.Common.utils;
@@ -37,7 +38,7 @@ public class StakeHolderNeedsPriorityController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetStakeHolderNeedsById([FromQuery] long id, CancellationToken ct)
+    public async Task<IActionResult> GetStakeHolderNeedsById([FromQuery, BindRequired] long id, CancellationToken ct)
     {
         var result = await _stakeHolderNeedsPriorityService.GetStakeHolderNeedsPriorityByIdAsync(id, ct);
         return Ok(result);

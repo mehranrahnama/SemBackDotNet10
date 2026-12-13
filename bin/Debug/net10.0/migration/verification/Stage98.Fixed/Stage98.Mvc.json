@@ -1,0 +1,2956 @@
+[
+  {
+    "template": null,
+    "methods": [],
+    "controller": "SemBackDotNet10.Controllers.HomeController",
+    "action": "Error"
+  },
+  {
+    "template": null,
+    "methods": [],
+    "controller": "SemBackDotNet10.Controllers.HomeController",
+    "action": "Index"
+  },
+  {
+    "template": null,
+    "methods": [],
+    "controller": "SemBackDotNet10.Controllers.HomeController",
+    "action": "Privacy"
+  },
+  {
+    "template": "WeatherForecast",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.WeatherForecastController",
+    "action": "Get"
+  },
+  {
+    "template": "actionActPlan/changeActionActPlanSchedule",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "changeActionActPlanSchedule"
+  },
+  {
+    "template": "actionActPlan/correction",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "editCorrection"
+  },
+  {
+    "template": "actionActPlan/correctionByActPlanId/{id}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "correctionByActPlanId"
+  },
+  {
+    "template": "actionActPlan/details",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "getActionActPlan"
+  },
+  {
+    "template": "actionActPlan/deviation",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "editDeviation"
+  },
+  {
+    "template": "actionActPlan/extend-date",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "extendEndDateOfExpiredProject"
+  },
+  {
+    "template": "actionActPlan/extend-date",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "extendEndDateOfExpiredProjectByFilter"
+  },
+  {
+    "template": "actionActPlan/getCorrectionActualValueForHOSCO/{actionActPlanId}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "getCorrectionActualValueForHOSCO"
+  },
+  {
+    "template": "actionActPlan/replan",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "saveReplanValues"
+  },
+  {
+    "template": "actionActPlan/taskUrl",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "setTaskUrl"
+  },
+  {
+    "template": "actionActPlan/value-budget",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "editAllActualValueAndBudget"
+  },
+  {
+    "template": "api/v1/ActionCriteria/getAll/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.OrganizationalExcellence.ActionCriteriaListController",
+    "action": "GetByLevel"
+  },
+  {
+    "template": "api/v1/CartableStatus/confirmationLink",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableStatusController",
+    "action": "FindConfirmationLink"
+  },
+  {
+    "template": "api/v1/CartableStatus/createConfirmLink",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableStatusController",
+    "action": "CreateConfirmLink"
+  },
+  {
+    "template": "api/v1/CartableStatus/createRejectLink",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableStatusController",
+    "action": "CreateRejectLink"
+  },
+  {
+    "template": "api/v1/CartableStatus/getByEntityName",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableStatusController",
+    "action": "GetByEntityName"
+  },
+  {
+    "template": "api/v1/CartableStatus/getByEntityNameAndOperationTypeAndOutCome",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableStatusController",
+    "action": "GetByEntityNameAndOperationTypeAndOutCome"
+  },
+  {
+    "template": "api/v1/Certificate/getAll",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.OrganizationalExcellence.CertificateListController",
+    "action": "GetAll"
+  },
+  {
+    "template": "api/v1/Certificate/getAll/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.OrganizationalExcellence.CertificateListController",
+    "action": "GetByLevel"
+  },
+  {
+    "template": "api/v1/History",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.HistoryController",
+    "action": "Save"
+  },
+  {
+    "template": "api/v1/HistoryList",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.HistoryController",
+    "action": "GetHistory"
+  },
+  {
+    "template": "api/v1/PlaningLevelOrganization",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelOrganizationController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/PlaningLevelOrganization",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelOrganizationController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/PlaningLevelOrganization/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelOrganizationController",
+    "action": "GetAllPlaningLevelOrganization"
+  },
+  {
+    "template": "api/v1/PlaningLevelOrganization/planingLevelOrganizationsByLevelID",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelOrganizationController",
+    "action": "GetByLevelId"
+  },
+  {
+    "template": "api/v1/PlaningLevelOrganization/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelOrganizationController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/StrategyPillarCreate",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/actionActPlan/page/progress",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionProgressPageController",
+    "action": "Page"
+  },
+  {
+    "template": "api/v1/actionActPlan/page/{catalogId}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanCatalogController",
+    "action": "Get"
+  },
+  {
+    "template": "api/v1/actionActPlan/replan/{catalogId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanReplanController",
+    "action": "Get"
+  },
+  {
+    "template": "api/v1/actionPlan-by-object-isplanned/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanByObjectController",
+    "action": "PlannedPage"
+  },
+  {
+    "template": "api/v1/actionPlan-by-object/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanByObjectController",
+    "action": "Page"
+  },
+  {
+    "template": "api/v1/actionPlan/counts",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCountsController",
+    "action": "GetCounts"
+  },
+  {
+    "template": "api/v1/actionPlan/object/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionObjectPageController",
+    "action": "Read"
+  },
+  {
+    "template": "api/v1/actionPlan/weights",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanWeightsController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogCreateController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogEditController",
+    "action": "Edit"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog/ConfirmStatus/edit/{id:long}",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogConfirmStatusController",
+    "action": "Edit"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog/dates/{id:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionCatalogDatesController",
+    "action": "GetDates"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog/delete-status",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogDeleteStatusController",
+    "action": "Edit"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog/modir/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionCatalogManagersController",
+    "action": "Read"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionCatalogPageController",
+    "action": "Read"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog/page/by_planId",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionCatalogPageController",
+    "action": "ReadByPlan"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog/{id:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionCatalogDatesController",
+    "action": "GetCatalog"
+  },
+  {
+    "template": "api/v1/actionPlanCatalog/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogDeleteController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/allComment",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CommentController",
+    "action": "Get"
+  },
+  {
+    "template": "api/v1/altProduct/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.AltProductController",
+    "action": "CreateAltProduct"
+  },
+  {
+    "template": "api/v1/altProduct/delete/{altProductId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.AltProductController",
+    "action": "DeleteAltProduct"
+  },
+  {
+    "template": "api/v1/altProduct/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.AltProductController",
+    "action": "EditAltProduct"
+  },
+  {
+    "template": "api/v1/altProduct/getAllByProduct/{productId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.AltProductController",
+    "action": "GetAltProduct"
+  },
+  {
+    "template": "api/v1/attachment",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.AttachmentController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/attachment/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.AttachmentPageController",
+    "action": "Load"
+  },
+  {
+    "template": "api/v1/attachment/{filename}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.AttachmentDownloadController",
+    "action": "Download"
+  },
+  {
+    "template": "api/v1/attachment/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "Common.controller.AttachmentDownloadController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/auth/login",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.AuthController",
+    "action": "Login"
+  },
+  {
+    "template": "api/v1/auth/logoff",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.AuthController",
+    "action": "Logoff"
+  },
+  {
+    "template": "api/v1/auth/refreshtoken",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.AuthController",
+    "action": "Refresh"
+  },
+  {
+    "template": "api/v1/behaviorStrategy/getAll",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.BehaviorStrategyController",
+    "action": "GetAllBehaviorStrategy"
+  },
+  {
+    "template": "api/v1/cartable/page",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.CartableController",
+    "action": "GetTaskList"
+  },
+  {
+    "template": "api/v1/cartableRoyalVision/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableRoyalVisionController",
+    "action": "GetTaskListByFilter"
+  },
+  {
+    "template": "api/v1/cartableRoyalVision/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableRoyalVisionController",
+    "action": "GetTaskList"
+  },
+  {
+    "template": "api/v1/cartableRoyalVisionCompleted/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableRoyalVisionController",
+    "action": "GetTaskListByFilterCompleted"
+  },
+  {
+    "template": "api/v1/cartableRoyalVisionCompleted/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableRoyalVisionController",
+    "action": "GetTaskListCompleted"
+  },
+  {
+    "template": "api/v1/comment",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "Common.controller.CommentController",
+    "action": "Edit"
+  },
+  {
+    "template": "api/v1/comment",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CommentController",
+    "action": "Save"
+  },
+  {
+    "template": "api/v1/controlpanel/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.ControlPanelController",
+    "action": "Page"
+  },
+  {
+    "template": "api/v1/controlpanel/page/forMenu",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.ControlPanelController",
+    "action": "Page"
+  },
+  {
+    "template": "api/v1/criteria/getAll/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.OrganizationalExcellence.CriteriaListController",
+    "action": "GetByLevel"
+  },
+  {
+    "template": "api/v1/customMeasureActPlan/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanPageController",
+    "action": "CustomPage"
+  },
+  {
+    "template": "api/v1/dashboard",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "CreateOrDelete"
+  },
+  {
+    "template": "api/v1/dashboard/ActionEvalDataByStrategyObject",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "ActionEvalDataByStrategyObject"
+  },
+  {
+    "template": "api/v1/dashboard/AllLevelScoreByMeasure",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllLevelScoreByMeasure"
+  },
+  {
+    "template": "api/v1/dashboard/AllMainLevelScoreByAction",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllMainLevelScoreByAction"
+  },
+  {
+    "template": "api/v1/dashboard/AllMainLevelScoreByMeasure",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllMainLevelScoreByMeasure"
+  },
+  {
+    "template": "api/v1/dashboard/actionPCNAchieveInfo",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "ActionPCNAchieveInfo"
+  },
+  {
+    "template": "api/v1/dashboard/all",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "CreateOrDeleteBatch"
+  },
+  {
+    "template": "api/v1/dashboard/allLevelScoreByAction/process/{planId:long}/{month:long}/{fetchType:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllLevelScoreByActionProcess"
+  },
+  {
+    "template": "api/v1/dashboard/allLevelScoreByAction/result/{planId:long}/{month:long}/{fetchType:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllLevelScoreByActionResult"
+  },
+  {
+    "template": "api/v1/dashboard/allLevelScoreByAction/status/{planId:long}/{month:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllLevelScoreByActionStatus"
+  },
+  {
+    "template": "api/v1/dashboard/countReport/{planId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "GetCountReport"
+  },
+  {
+    "template": "api/v1/dashboard/countReportByPlanIdLevelId",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "GetCountReportByPlanIdLevelId"
+  },
+  {
+    "template": "api/v1/dashboard/getDataByUserId",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "GetDataByUserId"
+  },
+  {
+    "template": "api/v1/dashboard/getDataByUserId/actionPlan",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "GetActionPlanDataByUserId"
+  },
+  {
+    "template": "api/v1/dashboard/getStrategyMapEvalScoreForActionByLevelId",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "EvalScoreActionByLevel"
+  },
+  {
+    "template": "api/v1/dashboard/getStrategyMapEvalScoreForActionByOrganizationId",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "EvalScoreActionByOrganization"
+  },
+  {
+    "template": "api/v1/dashboard/getStrategyMapEvalScoreForMeasureByLevelid_Hosco",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "EvalScoreMeasureByLevel"
+  },
+  {
+    "template": "api/v1/dashboard/getStrategyMapEvalScoreForMeasureByOrganizationid_Hosco",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "EvalScoreMeasureByOrganization"
+  },
+  {
+    "template": "api/v1/dashboard/measureEvalDataByStrategyObject",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "MeasureEvalDataByStrategyObject"
+  },
+  {
+    "template": "api/v1/dashboard/measurePCNAchieveInfo",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "MeasurePCNAchieveInfo"
+  },
+  {
+    "template": "api/v1/dashboard/measurePayeshInfo",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "MeasurePayeshInfo"
+  },
+  {
+    "template": "api/v1/dashboard/reportAllActionPayesh",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "ReportAllActionPayesh"
+  },
+  {
+    "template": "api/v1/dashboard/reportDashboardPayeshPCN",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "ReportDashboardPayeshPCN"
+  },
+  {
+    "template": "api/v1/dashboard/reportDashboardPayeshPCNAllLevelsByMonth",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "ReportDashboardPayeshPCNAllLevelsByMonth"
+  },
+  {
+    "template": "api/v1/dashboard/reportDashboardPayeshPCNAllLevelsByMonth/process/{planId:long}/{month:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllLevelsByMonthProcess"
+  },
+  {
+    "template": "api/v1/dashboard/reportDashboardPayeshPCNAllLevelsByMonth/result",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllLevelsByMonthResult"
+  },
+  {
+    "template": "api/v1/dashboard/reportDashboardPayeshPCNAllLevelsByMonth/status/{planId:long}/{month:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllLevelsByMonthStatus"
+  },
+  {
+    "template": "api/v1/dashboard/reportDashboardPayeshPCNAllMonthByLevelId/process/{planId:long}/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllMonthByLevelIdProcess"
+  },
+  {
+    "template": "api/v1/dashboard/reportDashboardPayeshPCNAllMonthByLevelId/result",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllMonthByLevelIdResult"
+  },
+  {
+    "template": "api/v1/dashboard/reportDashboardPayeshPCNAllMonthByLevelId/status/{planId:long}/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "AllMonthByLevelIdStatus"
+  },
+  {
+    "template": "api/v1/dashboard/strategyMapEvalByAction_ByLevelId_Hosco",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "StrategyMapEvalByActionByLevelId"
+  },
+  {
+    "template": "api/v1/dashboard/strategyMapEvalByAction_ByOrganizationId_Hosco",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "StrategyMapEvalByActionByOrganizationId"
+  },
+  {
+    "template": "api/v1/dashboard/strategyMapEvalByMeasure_ByLevelId_Hosco",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "StrategyMapEvalByMeasureByLevelId"
+  },
+  {
+    "template": "api/v1/dashboard/strategyMapEvalByMeasure_ByOrganizationId_Hosco",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "StrategyMapEvalByMeasureByOrganizationId"
+  },
+  {
+    "template": "api/v1/delegation",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.DelegationController",
+    "action": "SaveDelegation"
+  },
+  {
+    "template": "api/v1/delegation",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.DelegationController",
+    "action": "UpdateDelegation"
+  },
+  {
+    "template": "api/v1/delegation/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.DelegationController",
+    "action": "GetDelegationPage"
+  },
+  {
+    "template": "api/v1/delegation/{delegationId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.DelegationController",
+    "action": "DeleteDelegation"
+  },
+  {
+    "template": "api/v1/des/Certificate",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.DesController",
+    "action": "GetAllCertificate"
+  },
+  {
+    "template": "api/v1/des/action-priority",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.DesController",
+    "action": "GetAllActionPriorities"
+  },
+  {
+    "template": "api/v1/des/action-type",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.DesController",
+    "action": "GetAllActionTypes"
+  },
+  {
+    "template": "api/v1/des/measure-RepositoryStatus",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.DesController",
+    "action": "GetAllActionMeasureRepositoryStatus"
+  },
+  {
+    "template": "api/v1/expireActionPlanCatalogTasks",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanCatalogController",
+    "action": "ExpireActionPlanCatalogTasks"
+  },
+  {
+    "template": "api/v1/fetchCamundaTask",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.camundaDomain.controller.CamundaIntegrationController",
+    "action": "FetchCamundaTask"
+  },
+  {
+    "template": "api/v1/files/detail/entity/{entityName}/{entityId}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.StoredAttachmentDetailController",
+    "action": "GetFilesDetail"
+  },
+  {
+    "template": "api/v1/files/download/entity/{entityName}/{entityId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.StoredAttachmentController",
+    "action": "GetFiles"
+  },
+  {
+    "template": "api/v1/files/download/file/{attachmentId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "Common.controller.StoredAttachmentDetailController",
+    "action": "GetFile"
+  },
+  {
+    "template": "api/v1/files/file",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "Common.controller.StoredAttachmentController",
+    "action": "EditFile"
+  },
+  {
+    "template": "api/v1/files/file/{attachmentId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "Common.controller.StoredAttachmentController",
+    "action": "DeleteFile"
+  },
+  {
+    "template": "api/v1/files/upload",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.StoredAttachmentController",
+    "action": "CreateAttachment"
+  },
+  {
+    "template": "api/v1/findAllmeasureActPlansByMeasureId/{measureId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanListController",
+    "action": "FindAll"
+  },
+  {
+    "template": "api/v1/findAllmeasureActPlansOfMeasure/{measureActPlanId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanListController",
+    "action": "FindAllOfMeasure"
+  },
+  {
+    "template": "api/v1/findMeasureRepositoryInfoByMeasureActPlanId/{measureActPlanId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureProgressDetailController",
+    "action": "Get"
+  },
+  {
+    "template": "api/v1/getAllDashboardComprehensive/{planId:long}/{levelId:long}/{month:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.dashboardDomain.controller.DashboardController",
+    "action": "GetAllDashboardComprehensive"
+  },
+  {
+    "template": "api/v1/getStrategyPillarDataaByPlanId/{planId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsController",
+    "action": "GetByPlanId"
+  },
+  {
+    "template": "api/v1/getStrategyPillarDataaByPlanIdAndLevelId/{planId:long}/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsController",
+    "action": "GetByPlanIdAndLevelId"
+  },
+  {
+    "template": "api/v1/getStrategyPillarDataaByPlanIdAndLevelIdForRoadMap/{planId:long}/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsController",
+    "action": "GetByPlanIdAndLevelIdForRoadMap"
+  },
+  {
+    "template": "api/v1/jasperReport/report",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.ReportController",
+    "action": "GenerateReport"
+  },
+  {
+    "template": "api/v1/jasperReport/reportAsByteArray",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.ReportController",
+    "action": "GenerateReportAsByteArray"
+  },
+  {
+    "template": "api/v1/lock/{id:long}",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "Common.controller.CommentController",
+    "action": "EditStatus"
+  },
+  {
+    "template": "api/v1/log/createActionPlan",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetActionPlanCreateLog"
+  },
+  {
+    "template": "api/v1/log/createActionPlanCatalog",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetActionPlanCatalogCreateLog"
+  },
+  {
+    "template": "api/v1/log/createMeasure",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetMeasureCreateLog"
+  },
+  {
+    "template": "api/v1/log/createMeasureCatalog",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetMeasureCatalogCreateLog"
+  },
+  {
+    "template": "api/v1/log/deleteActionPlan",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetActionPlanDeleteLog"
+  },
+  {
+    "template": "api/v1/log/deleteActionPlanCatalog",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetActionPlanCatalogDeleteLog"
+  },
+  {
+    "template": "api/v1/log/deleteMeasure",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetMeasureDeleteLog"
+  },
+  {
+    "template": "api/v1/log/deleteMeasureCatalog",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetMeasureCatalogDeleteLog"
+  },
+  {
+    "template": "api/v1/log/editActionPlan",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetActionPlanEditLog"
+  },
+  {
+    "template": "api/v1/log/editActionPlanCatalog",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetActionPlanCatalogEditLog"
+  },
+  {
+    "template": "api/v1/log/editMeasure",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetMeasureEditLog"
+  },
+  {
+    "template": "api/v1/log/editMeasureCatalog",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetMeasureCatalogEditLog"
+  },
+  {
+    "template": "api/v1/logs",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.logging.LogController",
+    "action": "GetFilteredLogs"
+  },
+  {
+    "template": "api/v1/mainstrategy",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MainStrategyController",
+    "action": "CreateMainStrategy"
+  },
+  {
+    "template": "api/v1/mainstrategy",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MainStrategyController",
+    "action": "UpdateMainStrategy"
+  },
+  {
+    "template": "api/v1/mainstrategy/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MainStrategyController",
+    "action": "GetAllMainStrategy"
+  },
+  {
+    "template": "api/v1/mainstrategy/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MainStrategyController",
+    "action": "DeleteMainStrategy"
+  },
+  {
+    "template": "api/v1/mainstrategyByLevelId/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MainStrategyController",
+    "action": "GetMainStrategyByLevelId"
+  },
+  {
+    "template": "api/v1/mainstrategyByLevelIdForRoadMap/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MainStrategyController",
+    "action": "GetMainStrategyByLevelIdForRoadMap"
+  },
+  {
+    "template": "api/v1/market/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.MarketController",
+    "action": "CreateMarket"
+  },
+  {
+    "template": "api/v1/market/delete/{marketId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.MarketController",
+    "action": "DeleteMarket"
+  },
+  {
+    "template": "api/v1/market/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.MarketController",
+    "action": "EditMarket"
+  },
+  {
+    "template": "api/v1/market/getAll",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.MarketController",
+    "action": "GetAllMarket"
+  },
+  {
+    "template": "api/v1/market/getAll/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.MarketController",
+    "action": "GetMarketPage"
+  },
+  {
+    "template": "api/v1/maxExpiredDate",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SystemConfigurationController",
+    "action": "GetMaxExpiredDate"
+  },
+  {
+    "template": "api/v1/measure-by-object/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureObjectGridController",
+    "action": "GetMeasuresByObject"
+  },
+  {
+    "template": "api/v1/measure/counts",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureObjectGridController",
+    "action": "GetCounts"
+  },
+  {
+    "template": "api/v1/measure/delete-status",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureDeleteStatusController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/measure/object/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureObjectGridController",
+    "action": "GetPage"
+  },
+  {
+    "template": "api/v1/measure/weights",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureWeightsController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/measureActPlan/initialPage",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanPageController",
+    "action": "InitialPage"
+  },
+  {
+    "template": "api/v1/measureActPlan/measure-progress/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureProgressPageController",
+    "action": "Page"
+  },
+  {
+    "template": "api/v1/measureActPlan/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanPageController",
+    "action": "Page"
+  },
+  {
+    "template": "api/v1/measureActPlan/{measureId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanPageController",
+    "action": "ReplanDetails"
+  },
+  {
+    "template": "api/v1/measureByMeasureCatalogId/{planId:long}/{catalogId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureObjectGridController",
+    "action": "GetMeasureByCatalog"
+  },
+  {
+    "template": "api/v1/measureCatalog",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureCatalogListController",
+    "action": "List"
+  },
+  {
+    "template": "api/v1/measureCatalog/insertHamsooMeasure",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureCatalogController",
+    "action": "InsertHamsooMeasure"
+  },
+  {
+    "template": "api/v1/measureRepository",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureObjectGridController",
+    "action": "EditRepository"
+  },
+  {
+    "template": "api/v1/measureRepository/hasMeasureActPlan/{measureRepositoryId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureRepositoryPlanStatusController",
+    "action": "HasMeasureActPlan"
+  },
+  {
+    "template": "api/v1/measureRepository/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.measureDomain.controller.MeasureObjectGridController",
+    "action": "GetRepositories"
+  },
+  {
+    "template": "api/v1/measureunit",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MeasureUnitController",
+    "action": "CreateMeasureUnit"
+  },
+  {
+    "template": "api/v1/measureunit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MeasureUnitController",
+    "action": "UpdateMeasureUnit"
+  },
+  {
+    "template": "api/v1/measureunit/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MeasureUnitController",
+    "action": "GetAllMeasureUnit"
+  },
+  {
+    "template": "api/v1/measureunit/list/forMenu",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MeasureUnitController",
+    "action": "GetAllMeasureUnitForMenu"
+  },
+  {
+    "template": "api/v1/measureunit/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.MeasureUnitController",
+    "action": "DeleteMeasureUnit"
+  },
+  {
+    "template": "api/v1/organization",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.OrganizationController",
+    "action": "CreateOrganization"
+  },
+  {
+    "template": "api/v1/organization/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.OrganizationController",
+    "action": "CreateOrganization"
+  },
+  {
+    "template": "api/v1/organization/delete/{organizationId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.OrganizationController",
+    "action": "DeleteOrganization"
+  },
+  {
+    "template": "api/v1/organization/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.OrganizationController",
+    "action": "EditOrganization"
+  },
+  {
+    "template": "api/v1/organization/list",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.OrganizationController",
+    "action": "GetAllPosition"
+  },
+  {
+    "template": "api/v1/organization/listWithModirInfo",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.OrganizationController",
+    "action": "GetListWithModirInfo"
+  },
+  {
+    "template": "api/v1/pageAllData/list/byUser",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.SecurityDomain.Controller.PageAccessController",
+    "action": "GetPageData"
+  },
+  {
+    "template": "api/v1/parentStrategyObject/{levelId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetParentStrategyObject"
+  },
+  {
+    "template": "api/v1/passiveExpiredDelegation",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.DelegationController",
+    "action": "GetPassiveExpiredDelegation"
+  },
+  {
+    "template": "api/v1/perspective",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "Edit"
+  },
+  {
+    "template": "api/v1/perspective",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "SaveGapSrv"
+  },
+  {
+    "template": "api/v1/perspective/ReportActionDataByStrategyObjectIdAllMonthData",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "GetReportActionDataAllMonth"
+  },
+  {
+    "template": "api/v1/perspective/ReportActionDataByStrategyObjectIdData",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "GetReportActionData"
+  },
+  {
+    "template": "api/v1/perspective/ReportMeasureDataByStrategyObjectIdAllMonthData",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "GetReportMeasureDataAllMonth"
+  },
+  {
+    "template": "api/v1/perspective/ReportMeasureDataByStrategyObjectIdData",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "GetReportMeasureData"
+  },
+  {
+    "template": "api/v1/perspective/StrategyMapDashboardData",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "GetStrategyMapDashboardData"
+  },
+  {
+    "template": "api/v1/perspective/StrategyMapData",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "GetStrategyMapData"
+  },
+  {
+    "template": "api/v1/perspective/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "GetPerspectivePage"
+  },
+  {
+    "template": "api/v1/perspective/saveWeights",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "SaveWeights"
+  },
+  {
+    "template": "api/v1/perspective/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/pestel",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelController",
+    "action": "CreateNewPestel"
+  },
+  {
+    "template": "api/v1/pestel",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelController",
+    "action": "GetPestelById"
+  },
+  {
+    "template": "api/v1/pestel",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelController",
+    "action": "UpdatePestel"
+  },
+  {
+    "template": "api/v1/pestel/deletePestelPriority",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelController",
+    "action": "DeletePestelPriority"
+  },
+  {
+    "template": "api/v1/pestel/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelController",
+    "action": "GetAllPestelPageByPestelGroup"
+  },
+  {
+    "template": "api/v1/pestel/pestelPriority",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelController",
+    "action": "UpdatePestelPriority"
+  },
+  {
+    "template": "api/v1/pestel/pestelPriority/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelController",
+    "action": "GetPestelPriorityListByPestelGroupId"
+  },
+  {
+    "template": "api/v1/pestel/{id}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelController",
+    "action": "DeletePestel"
+  },
+  {
+    "template": "api/v1/pestelGroup",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelGroupController",
+    "action": "CreatePestelGroup"
+  },
+  {
+    "template": "api/v1/pestelGroup",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelGroupController",
+    "action": "EditPestelGroup"
+  },
+  {
+    "template": "api/v1/pestelGroup/all/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelGroupController",
+    "action": "GetPestelGroupPage"
+  },
+  {
+    "template": "api/v1/pestelGroup/all/{planId}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelGroupController",
+    "action": "GetAllPestelGroup"
+  },
+  {
+    "template": "api/v1/pestelGroup/getById/{id}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelGroupController",
+    "action": "GetPestelGroupById"
+  },
+  {
+    "template": "api/v1/pestelGroup/{id}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelGroupController",
+    "action": "DeletePestelGroupById"
+  },
+  {
+    "template": "api/v1/pestelScore/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelScoreController",
+    "action": "CreateNewPestelScore"
+  },
+  {
+    "template": "api/v1/pestelScore/delete/{pestelScoreId}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelScoreController",
+    "action": "DeletePestelScore"
+  },
+  {
+    "template": "api/v1/pestelScore/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelScoreController",
+    "action": "EditPestelScore"
+  },
+  {
+    "template": "api/v1/pestelScore/getAll/{pestelGroupId}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelScoreController",
+    "action": "GetAllByPestelGroupId"
+  },
+  {
+    "template": "api/v1/pestelScore/getKeyOpportunityByPestelGroup",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelScoreController",
+    "action": "GetKeyOpportunityByPestelGroup"
+  },
+  {
+    "template": "api/v1/pestelScore/getKeyThreatByPestelGroup",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.pestel.PestelScoreController",
+    "action": "GetKeyThreatByPestelGroup"
+  },
+  {
+    "template": "api/v1/planPeriod",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlanPeriodController",
+    "action": "CreatePlanPeriod"
+  },
+  {
+    "template": "api/v1/planPeriod",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlanPeriodController",
+    "action": "UpdatePlanPeriod"
+  },
+  {
+    "template": "api/v1/planPeriod/{id:int}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlanPeriodController",
+    "action": "DeletePlanPeriod"
+  },
+  {
+    "template": "api/v1/planPeriods/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlanPeriodController",
+    "action": "GetPlanPeriodList"
+  },
+  {
+    "template": "api/v1/planPeriods/page/forMenu",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlanPeriodController",
+    "action": "GetPlanPeriodList"
+  },
+  {
+    "template": "api/v1/planing-level-user",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelUserController",
+    "action": "CreateOrDeleteLevel"
+  },
+  {
+    "template": "api/v1/planingLevel",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "CreatePlaningLevel"
+  },
+  {
+    "template": "api/v1/planingLevel",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "UpdatePlaningLevel"
+  },
+  {
+    "template": "api/v1/planingLevel/CommitteeTahavol",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "GetCommitteeTahavol"
+  },
+  {
+    "template": "api/v1/planingLevel/SupremeCommittee/page",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "GetSupremeCommittee"
+  },
+  {
+    "template": "api/v1/planingLevel/by-selectedUser/{userId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "GetBySelectedUser"
+  },
+  {
+    "template": "api/v1/planingLevel/by-user-parentLevelId/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "GetPlaningLevelByUserAndParent"
+  },
+  {
+    "template": "api/v1/planingLevel/by-user/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "GetPlaningLevelByUser"
+  },
+  {
+    "template": "api/v1/planingLevel/by-user/page/forMenu",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "GetPlaningLevelByUser"
+  },
+  {
+    "template": "api/v1/planingLevel/insertNewCommitteeTahavol",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "InsertNewCommitteeTahavol"
+  },
+  {
+    "template": "api/v1/planingLevel/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "GetAllPlaningLevel"
+  },
+  {
+    "template": "api/v1/planingLevel/planingLevelTree",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "GetPlaningLevelTree"
+  },
+  {
+    "template": "api/v1/planingLevel/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelController",
+    "action": "DeletePlaningLevel"
+  },
+  {
+    "template": "api/v1/planingLevelTeam",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelTeamController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/planingLevelTeam",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelTeamController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/planingLevelTeam/by-level/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelTeamController",
+    "action": "GetPlaningLevelTeamByLevel"
+  },
+  {
+    "template": "api/v1/planingLevelTeam/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelTeamController",
+    "action": "GetAllPlaningLevelTeam"
+  },
+  {
+    "template": "api/v1/planingLevelTeam/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelTeamController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/planingLevelUser/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelUserController",
+    "action": "CreatePlaningLevelUser"
+  },
+  {
+    "template": "api/v1/planingLevelUser/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PlaningLevelUserController",
+    "action": "EditPlaningLevelUser"
+  },
+  {
+    "template": "api/v1/porter/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterController",
+    "action": "CreatePorter"
+  },
+  {
+    "template": "api/v1/porter/delete/{porterId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterController",
+    "action": "DeletePorter"
+  },
+  {
+    "template": "api/v1/porter/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterController",
+    "action": "EditPorter"
+  },
+  {
+    "template": "api/v1/porter/getAll",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterController",
+    "action": "GetPorter"
+  },
+  {
+    "template": "api/v1/porter/getAll/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterController",
+    "action": "GetPorterPage"
+  },
+  {
+    "template": "api/v1/porterGroup/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterGroupController",
+    "action": "CreatePorterGroup"
+  },
+  {
+    "template": "api/v1/porterGroup/delete/{porterGroupId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterGroupController",
+    "action": "DeletePorterGroup"
+  },
+  {
+    "template": "api/v1/porterGroup/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterGroupController",
+    "action": "EditPorterGroup"
+  },
+  {
+    "template": "api/v1/porterGroup/getAll/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterGroupController",
+    "action": "GetPorterGroupPage"
+  },
+  {
+    "template": "api/v1/porterGroup/getAll/{planId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterGroupController",
+    "action": "GetAllPorterGroup"
+  },
+  {
+    "template": "api/v1/porterResult/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterResultController",
+    "action": "CreatePorterResult"
+  },
+  {
+    "template": "api/v1/porterResult/getAllByProductMarket",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterResultController",
+    "action": "GetAllByProductMarket"
+  },
+  {
+    "template": "api/v1/porterScore/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "CreateNewPorterScore"
+  },
+  {
+    "template": "api/v1/porterScore/delete/{porterScoreId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "DeletePorterScore"
+  },
+  {
+    "template": "api/v1/porterScore/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "EditPorterScore"
+  },
+  {
+    "template": "api/v1/porterScore/editScore",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "EditScore"
+  },
+  {
+    "template": "api/v1/porterScore/getAll",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "GetAllByPorterGroupAndProductAndMarket"
+  },
+  {
+    "template": "api/v1/porterScore/getAll/{porterGroupId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "GetAllByPorterGroupId"
+  },
+  {
+    "template": "api/v1/porterScore/getAllPage/{porterGroupId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "GetAllPageByPorterGroupId"
+  },
+  {
+    "template": "api/v1/porterScore/getKeyOpportunityByPorterGroup",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "GetKeyOpportunityByPorterGroup"
+  },
+  {
+    "template": "api/v1/porterScore/getKeyThreatByPorterGroup",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.PorterScoreController",
+    "action": "GetKeyThreatByPorterGroup"
+  },
+  {
+    "template": "api/v1/position",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PositionController",
+    "action": "CreateNewPosition"
+  },
+  {
+    "template": "api/v1/position",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PositionController",
+    "action": "DeletePosition"
+  },
+  {
+    "template": "api/v1/position",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PositionController",
+    "action": "EditPositionById"
+  },
+  {
+    "template": "api/v1/position/list",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PositionController",
+    "action": "GetPositionList"
+  },
+  {
+    "template": "api/v1/position/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PositionController",
+    "action": "GetPositionListPost"
+  },
+  {
+    "template": "api/v1/positionSearch/grid",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PositionController",
+    "action": "GetPositionListPost"
+  },
+  {
+    "template": "api/v1/product/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductController",
+    "action": "CreateProduct"
+  },
+  {
+    "template": "api/v1/product/delete/{productId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductController",
+    "action": "DeleteProduct"
+  },
+  {
+    "template": "api/v1/product/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductController",
+    "action": "EditProduct"
+  },
+  {
+    "template": "api/v1/product/getAll/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductController",
+    "action": "GetProductPage"
+  },
+  {
+    "template": "api/v1/product/getAllByPlanId",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductController",
+    "action": "GetAllProductByPlanId"
+  },
+  {
+    "template": "api/v1/productGroup/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductGroupController",
+    "action": "CreateProductGroup"
+  },
+  {
+    "template": "api/v1/productGroup/delete/{productGroupId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductGroupController",
+    "action": "DeleteProductGroup"
+  },
+  {
+    "template": "api/v1/productGroup/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductGroupController",
+    "action": "EditProductGroup"
+  },
+  {
+    "template": "api/v1/productGroup/getAll/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductGroupController",
+    "action": "GetProductGroupPage"
+  },
+  {
+    "template": "api/v1/productGroup/getAll/{planId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductGroupController",
+    "action": "GetAllProductGroup"
+  },
+  {
+    "template": "api/v1/productThreat/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductThreatController",
+    "action": "CreateProductThreat"
+  },
+  {
+    "template": "api/v1/productThreat/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductThreatController",
+    "action": "EditProductThreat"
+  },
+  {
+    "template": "api/v1/productThreat/getAllByProductMarket",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.porter.ProductThreatController",
+    "action": "GetAllByProductMarket"
+  },
+  {
+    "template": "api/v1/resource/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceController",
+    "action": "CreateResource"
+  },
+  {
+    "template": "api/v1/resource/delete/{resourceId}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceController",
+    "action": "DeleteResource"
+  },
+  {
+    "template": "api/v1/resource/edit",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceController",
+    "action": "EditResource"
+  },
+  {
+    "template": "api/v1/resource/getAll",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceController",
+    "action": "GetResource"
+  },
+  {
+    "template": "api/v1/resource/getAll/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceController",
+    "action": "GetResourcePage"
+  },
+  {
+    "template": "api/v1/resource/getKeyResource",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceController",
+    "action": "GetKeyResourceByPlanIdList"
+  },
+  {
+    "template": "api/v1/resource/getKeyResource/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceController",
+    "action": "GetKeyResourceByPlanId"
+  },
+  {
+    "template": "api/v1/resource/setCompetency",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceController",
+    "action": "EditResourceCompetency"
+  },
+  {
+    "template": "api/v1/resourceCompetencyRule/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceCompetencyRuleController",
+    "action": "CreateResource"
+  },
+  {
+    "template": "api/v1/resourceCompetencyRule/getByPlanId/{planId}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.resource.ResourceCompetencyRuleController",
+    "action": "GetResourceCompetencyRuleByPlanId"
+  },
+  {
+    "template": "api/v1/risks",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.riskDomain.controller.RiskController",
+    "action": "CreateRisk"
+  },
+  {
+    "template": "api/v1/risks",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.riskDomain.controller.RiskController",
+    "action": "EditRisk"
+  },
+  {
+    "template": "api/v1/risks/filter-query",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.riskDomain.controller.RiskController",
+    "action": "GetStrategyObjectRiskByPlanIdAndLevelId"
+  },
+  {
+    "template": "api/v1/risks/{riskId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.riskDomain.controller.RiskController",
+    "action": "DeleteRisk"
+  },
+  {
+    "template": "api/v1/role/list",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.SecurityDomain.Controllers.RoleListController",
+    "action": "GetList"
+  },
+  {
+    "template": "api/v1/role/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.SecurityDomain.Controllers.RoleListController",
+    "action": "GetPage"
+  },
+  {
+    "template": "api/v1/roles/by-user-check/{userId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.SecurityDomain.Controllers.UserRoleCheckController",
+    "action": "GetByUser"
+  },
+  {
+    "template": "api/v1/sendMessageToUsers",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PoopakController",
+    "action": "SendMessageToPoopak"
+  },
+  {
+    "template": "api/v1/setting",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SettingController",
+    "action": "SetSetting"
+  },
+  {
+    "template": "api/v1/setting",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SettingController",
+    "action": "UpdateSetting"
+  },
+  {
+    "template": "api/v1/setting/tenantName",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SettingController",
+    "action": "GetTenantName"
+  },
+  {
+    "template": "api/v1/setting/{settingId:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SettingController",
+    "action": "DeleteSetting"
+  },
+  {
+    "template": "api/v1/settingByTenant",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SettingController",
+    "action": "GetSetting"
+  },
+  {
+    "template": "api/v1/stakeholder",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "CreateStakeHolder"
+  },
+  {
+    "template": "api/v1/stakeholder",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "DeleteStakeHolderById"
+  },
+  {
+    "template": "api/v1/stakeholder",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "GetStakeHolderById"
+  },
+  {
+    "template": "api/v1/stakeholder",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "UpdateStakeHolder"
+  },
+  {
+    "template": "api/v1/stakeholder/deletePowerInterest",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "DeletePowerInterest"
+  },
+  {
+    "template": "api/v1/stakeholder/getAllWithPriority",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "GetStakeHolderWithPriority"
+  },
+  {
+    "template": "api/v1/stakeholder/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "GetStakeHolderPage"
+  },
+  {
+    "template": "api/v1/stakeholder/updatePowerInterest",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "UpdatePowerInterest"
+  },
+  {
+    "template": "api/v1/stakeholder/{groupId}",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderController",
+    "action": "GetStakeHolderByGroupId"
+  },
+  {
+    "template": "api/v1/stakeholdergroup",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderGroupController",
+    "action": "CreateStakeHolderGroup"
+  },
+  {
+    "template": "api/v1/stakeholdergroup",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderGroupController",
+    "action": "DeleteStakeHolderGroupById"
+  },
+  {
+    "template": "api/v1/stakeholdergroup",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderGroupController",
+    "action": "GetStakeHolderById"
+  },
+  {
+    "template": "api/v1/stakeholdergroup",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderGroupController",
+    "action": "UpdateStakeHolderGroupById"
+  },
+  {
+    "template": "api/v1/stakeholdergroup/getAll/{planId}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderGroupController",
+    "action": "GetAllStakeHolderGroup"
+  },
+  {
+    "template": "api/v1/stakeholdergroup/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderGroupController",
+    "action": "GetAllStakeHolderGroups"
+  },
+  {
+    "template": "api/v1/stakeholderneedsPriority",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderNeedsPriorityController",
+    "action": "CreateNewStakeHolderNeeds"
+  },
+  {
+    "template": "api/v1/stakeholderneedsPriority",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderNeedsPriorityController",
+    "action": "DeleteStakeHolderNeedsById"
+  },
+  {
+    "template": "api/v1/stakeholderneedsPriority",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderNeedsPriorityController",
+    "action": "EditStakeHolderNeedsById"
+  },
+  {
+    "template": "api/v1/stakeholderneedsPriority",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderNeedsPriorityController",
+    "action": "GetStakeHolderNeedsById"
+  },
+  {
+    "template": "api/v1/stakeholderneedsPriority/answerByStakeHolderGroupId/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderNeedsPriorityController",
+    "action": "GetStakeHolderNeedsAnswerByStakeHolderGroupId"
+  },
+  {
+    "template": "api/v1/stakeholderneedsPriority/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderNeedsPriorityController",
+    "action": "GetStakeHolderNeedsListById"
+  },
+  {
+    "template": "api/v1/stakeholderneedsPriority/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.analysisDomain.controller.stakeHolder.StakeHolderNeedsPriorityController",
+    "action": "GetStakeHolderNeedsPage"
+  },
+  {
+    "template": "api/v1/stimulsoftReport/report",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.StimulsoftReportController",
+    "action": "IndexAction"
+  },
+  {
+    "template": "api/v1/strategyObject/createJson/{levelId:long}/{planId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "CreateJson"
+  },
+  {
+    "template": "api/v1/strategyObject/insertJsonToTable/{jsonFileName}",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "InsertJsonToTable"
+  },
+  {
+    "template": "api/v1/strategyObjectCount/{planId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetStrategyObjectCount"
+  },
+  {
+    "template": "api/v1/strategyobject",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/strategyobject",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/strategyobject/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetList"
+  },
+  {
+    "template": "api/v1/strategyobject/list-with-perspective",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetWithPerspective"
+  },
+  {
+    "template": "api/v1/strategyobject/objectFunctionality",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetObjectFunctionality"
+  },
+  {
+    "template": "api/v1/strategyobject/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetStrategyObjectByLevelId"
+  },
+  {
+    "template": "api/v1/strategyobject/page/forMenu",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetStrategyObjectByLevelId"
+  },
+  {
+    "template": "api/v1/strategyobject/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/strategyobjectByLevelIdAndPlanId/list",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetByLevelIdAndPlanId"
+  },
+  {
+    "template": "api/v1/strategyobjectByPerspectId/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyObjectController",
+    "action": "GetStrategyObjectByPerspectiveId"
+  },
+  {
+    "template": "api/v1/strategypillarsmeasure",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsMeasureController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/strategypillarsmeasure",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsMeasureController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/strategypillarsmeasure",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsMeasureController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/strategypillarsmeasure/page/{strategyPillarsId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsMeasureController",
+    "action": "GetPage"
+  },
+  {
+    "template": "api/v1/strategypillarsmeasure/{id:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.StrategyPillarsMeasureController",
+    "action": "GetById"
+  },
+  {
+    "template": "api/v1/synchronize/active",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "SynchronizeActiveUsers"
+  },
+  {
+    "template": "api/v1/systemConfiguration",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SystemConfigurationController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/systemConfiguration",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SystemConfigurationController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/systemConfiguration/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SystemConfigurationController",
+    "action": "GetAllSystemConfiguration"
+  },
+  {
+    "template": "api/v1/systemConfiguration/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.SystemConfigurationController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/unclaimtask",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.camundaDomain.controller.CamundaIntegrationController",
+    "action": "UnClaimTask"
+  },
+  {
+    "template": "api/v1/user",
+    "methods": [
+      "PUT"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "Update"
+  },
+  {
+    "template": "api/v1/user/CountActiveUsers/{planId:long}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "CountActiveUsers"
+  },
+  {
+    "template": "api/v1/user/create",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/user/details/{accountName}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "GetDetails"
+  },
+  {
+    "template": "api/v1/user/modir",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "GetModir"
+  },
+  {
+    "template": "api/v1/user/page/forMenu/{levelId:long}",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "GetAll"
+  },
+  {
+    "template": "api/v1/user/page/{levelId:long}",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "GetAll"
+  },
+  {
+    "template": "api/v1/user/tashilgar",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "GetTashilgar"
+  },
+  {
+    "template": "api/v1/user/unlock",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "Unlock"
+  },
+  {
+    "template": "api/v1/user/{id:long}",
+    "methods": [
+      "DELETE"
+    ],
+    "controller": "SemBackDotNet10.Controllers.UserController",
+    "action": "Delete"
+  },
+  {
+    "template": "api/v1/v1/cartableRoyalVision/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.Controllers.PerspectiveController",
+    "action": "GetPerspectivePage"
+  },
+  {
+    "template": "api/v1/v1/ticketCreate",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.TicketController",
+    "action": "Create"
+  },
+  {
+    "template": "api/v1/webservices/actionPlanList",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.webserviceDomain.controller.WebServiceController",
+    "action": "GetAllActionPlans"
+  },
+  {
+    "template": "api/v1/webservices/strategyObjectList",
+    "methods": [
+      "POST"
+    ],
+    "controller": "SemBackDotNet10.webserviceDomain.controller.WebServiceController",
+    "action": "GetAllStrategyObjects"
+  },
+  {
+    "template": "api/v2/cartableRoyalVision/count",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableRoyalVisionController",
+    "action": "GetTotalTaskCount"
+  },
+  {
+    "template": "api/v2/cartableRoyalVision/page",
+    "methods": [
+      "POST"
+    ],
+    "controller": "Common.controller.CartableRoyalVisionController",
+    "action": "GetTaskListV2"
+  },
+  {
+    "template": "findAllActionActPlansOfActionPlan/{actionActPlanId}",
+    "methods": [
+      "GET"
+    ],
+    "controller": "SemBackDotNet10.actionDomain.controller.ActionActPlanController",
+    "action": "findAllActionActPlansOfMeasure"
+  }
+]

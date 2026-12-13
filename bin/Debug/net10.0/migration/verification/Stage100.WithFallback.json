@@ -1,0 +1,28 @@
+{
+  "listed_package_count": 82,
+  "feed_archive_count": 76,
+  "configured_sources_match_feed_only": true,
+  "package_folder_count": 2,
+  "fallback_folder_count": 1,
+  "not_found_in_feed_by_archive_filename": [
+    "Microsoft.EntityFrameworkCore.Abstractions/10.0.14",
+    "Microsoft.EntityFrameworkCore.Analyzers/10.0.14",
+    "Microsoft.EntityFrameworkCore.Relational/10.0.14",
+    "Microsoft.Extensions.DependencyModel/10.0.14",
+    "Microsoft.OpenApi/2.12.2",
+    "Microsoft.TestPlatform.ObjectModel/17.14.1",
+    "Newtonsoft.Json/13.0.4"
+  ],
+  "among_missing_with_metadata_marker_only_in_fallback": [
+    "Microsoft.EntityFrameworkCore.Abstractions/10.0.14",
+    "Microsoft.EntityFrameworkCore.Analyzers/10.0.14",
+    "Microsoft.EntityFrameworkCore.Relational/10.0.14",
+    "Microsoft.Extensions.DependencyModel/10.0.14",
+    "Microsoft.OpenApi/2.12.2",
+    "Microsoft.TestPlatform.ObjectModel/17.14.1",
+    "Newtonsoft.Json/13.0.4"
+  ],
+  "diagnostic_codes": [
+    "NU1603"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "stage": 109,
+  "candidateStage": 108,
+  "changesToApplication": false,
+  "archiveSourceCSharpAndProjectFilesMatched": 1147,
+  "buildFromStage108": {
+    "warnings": 565,
+    "errors": 0,
+    "analyzers": false
+  },
+  "strictLocalHost": true,
+  "mvcEndpointRows": 367,
+  "apiV1EndpointRows": 352,
+  "controllers": 91,
+  "failedControllerActivations": 10,
+  "routesOwnedByFailedControllers": 47,
+  "stubOrDisabledRouteRows": 21,
+  "overlapStubAndFailedControllerRows": 12,
+  "sampleCalls": 32,
+  "sampleCounts": {
+    "mapped_only": 23,
+    "not_mapped": 6,
+    "mapped_stub": 3
+  },
+  "frontendParityProven": false,
+  "deployedHostTested": false,
+  "dbSqlExecutedOrImported": false,
+  "dbSqlSha256": "f98f9175c24246ea0723df96c47793129a903975749e6f3410acd07e10c37a2d"
+}

@@ -1,0 +1,76 @@
+{
+  "scope": "Local MVC attribute descriptors, not live routing. No PathBase, proxy or request execution.",
+  "descriptor_count": 370,
+  "checks": [
+    {
+      "method": "POST",
+      "template": "api/v1/measureActPlan/page",
+      "matches": [
+        {
+          "template": "api/v1/measureActPlan/page",
+          "methods": [
+            "POST"
+          ],
+          "controller": "SemBackDotNet10.measureDomain.controller.MeasureActPlanPageController",
+          "action": "Page"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "template": "api/v1/measureActPlan/measure-progress/page",
+      "matches": [
+        {
+          "template": "api/v1/measureActPlan/measure-progress/page",
+          "methods": [
+            "POST"
+          ],
+          "controller": "SemBackDotNet10.measureDomain.controller.MeasureProgressPageController",
+          "action": "Page"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "template": "api/v1/actionActPlan/page/progress",
+      "matches": [
+        {
+          "template": "api/v1/actionActPlan/page/progress",
+          "methods": [
+            "POST"
+          ],
+          "controller": "SemBackDotNet10.actionDomain.controller.ActionProgressPageController",
+          "action": "Page"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "template": "api/v1/actionPlan-by-object/page",
+      "matches": [
+        {
+          "template": "api/v1/actionPlan-by-object/page",
+          "methods": [
+            "POST"
+          ],
+          "controller": "SemBackDotNet10.actionDomain.controller.ActionPlanByObjectController",
+          "action": "Page"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "template": "api/v1/cartable/page",
+      "matches": [
+        {
+          "template": "api/v1/cartable/page",
+          "methods": [
+            "GET"
+          ],
+          "controller": "Common.controller.CartableController",
+          "action": "GetTaskList"
+        }
+      ]
+    }
+  ]
+}

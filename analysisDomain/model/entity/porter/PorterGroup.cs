@@ -1,23 +1,22 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using SemBackDotNet10.Base.Model.Entity;
 using SemBackDotNet10.basicDomain.Model.Entity;
 
 namespace SemBackDotNet10.analysisDomain.model.entity.porter;
 
-[Table("tblportergroup", Schema = "analysis")]
-public class PorterGroup : AuditEntity<long>
+[Table("tblPorterGroup", Schema = "analysis")]
+public class PorterGroup : AnalysisAuditEntity
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    [Column("portergroupid")]
+    [Column("PorterGroupId")]
     public override long Id { get; set; }
 
     [Required]
-    [Column("title")]
+    [Column("Title")]
     public string Title { get; set; } = string.Empty;
 
-    [Column("planid")]
+    [Column("PlanId")]
     public long? PlanId { get; set; }
 
     [ForeignKey(nameof(PlanId))]

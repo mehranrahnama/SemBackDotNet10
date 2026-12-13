@@ -31,11 +31,11 @@ public partial class ActionActPlanServiceImpl
         if (!levelId.HasValue || !_actionActPlanRepository.GridLevelExists(levelId.Value, tenantId))
             throw new UnAuthorizedException();
         CheckPlanningLevelAccess(levelId);
-        var admin = _userService.UserIsAdmin(userId);
+        var admin = _userDirectory.HasRole(userId, "Administrators", levelId);
         var levels = new List<long> { levelId.Value };
-        if (modirView && (_userService.UserIsModir(userId) || admin))
+        if (modirView && (admin || _userDirectory.HasRole(userId, "Modiriat", levelId)))
             levels.AddRange(_actionActPlanRepository.FindDirectSublevels(levelId.Value, tenantId));
-        var sanaye = _userRoleService.FindCurrentUserRolesName().Contains("SanayeUser");
+        var sanaye = _userRoleReader.FindCurrentUserRolesName().Contains("SanayeUser");
         var rows = _actionActPlanRepository.FindProgressGrid(filter, levels, planId, status, month, modirId, userId, admin, sanaye, tenantId);
         var distinct = rows.GroupBy(x => x.ActionActPlanId).Select(x => x.First()).ToList();
         var request = PageUtils.GetInstance(page, size, mapOrderByToQueryOrderBy(orderBy), direction);

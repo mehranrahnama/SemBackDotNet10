@@ -153,7 +153,10 @@ public sealed class AttachmentUploadService(ServiceRuntime runtime, IConfigurati
                 throw new AttachmentUploadValidationException("مسیر ذخیره‌سازی پیوست معتبر نیست.");
         Directory.CreateDirectory(root);
         for (var current = directory; current is not null; current = current.Parent)
+        {
+            current.Refresh();
             if ((current.Attributes & FileAttributes.ReparsePoint) != 0)
                 throw new AttachmentUploadValidationException("مسیر ذخیره‌سازی پیوست معتبر نیست.");
+        }
     }
 }

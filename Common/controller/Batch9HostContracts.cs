@@ -32,10 +32,8 @@ public interface IReportFileTimestamp { string GetPersianTimestamp(); }
 public interface IStimulsoftReportRenderer { Task<IActionResult> RenderIndex(CancellationToken cancellationToken); }
 public interface IStoredAttachmentControllerService
 {
-    StoredAttachmentResDto CreateAttachment(CreateAttachmentDto dto,IFormFile? file);
-    DownloadFileResDto GetFiles(long entityId,EntityNames entityName);
-    List<StoredAttachmentResDto> GetFilesDetail(string entityId,EntityNames entityName);
-    DownloadFileResDto GetFile(long attachmentId);
-    void DeleteById(long attachmentId);
-    void Edit(EditAttachmentDto dto,IFormFile? file);
+    Task<StoredAttachmentResDto> CreateAttachmentAsync(CreateAttachmentDto dto, IFormFile? file, CancellationToken ct);
+    Task<DownloadFileResDto> GetFilesAsync(long entityId, EntityNames entityName, CancellationToken ct);
+    Task DeleteByIdAsync(long attachmentId, CancellationToken ct);
+    Task EditAsync(EditAttachmentDto dto, IFormFile? file, CancellationToken ct);
 }

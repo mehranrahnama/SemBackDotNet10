@@ -26,9 +26,8 @@ public partial class ActionActPlanServiceImpl
                 last.PlanId != endPlan || last.Month != endMonth)
                 throw new BusinessException("برنامه ریزی با تاریخ شروع و پایان اقدام تطابق ندارد. لطفا مجددا برنامه ریزی کنید.");
 
-            var currentUserId = SecurityUtils.GetCurrentUserId()
+            _ = SecurityUtils.GetCurrentUserId()
                 ?? throw new BusinessException("کاربر جاری یافت نشد");
-            _userService.UserIsAdmin(currentUserId);
 
             foreach (var dto in actPlanDtoList)
             {

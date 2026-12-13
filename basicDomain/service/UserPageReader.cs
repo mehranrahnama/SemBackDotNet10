@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using SemBackDotNet10.basicDomain.Model.Dto;
 using SemBackDotNet10.Data;
 using SemBackDotNet10.SecurityDomain.Infrastructure.Security;
+using SemBackDotNet10.actionDomain.model.entity;
+using SemBackDotNet10.SecurityDomain.Model.Entity;
 using RoleDto = SemBackDotNet10.SecurityDomain.Model.Dto.RoleDto;
 using SemBackDotNet10.SecurityDomain.Persistence;
 
@@ -31,14 +33,30 @@ public sealed class UserPageReader(SemDbContext db, AppDbContext security, UserC
                     link.Level.FactoryId == current.TenantId && EF.Functions.Like(link.Level.DesLevel, pattern)));
         }
 
+        return await PageUsersAsync(query, page, ct);
+    }
+
+    public async Task<ServicePage<UserDto>> FindCatalogManagersAsync(long levelId, ServicePageRequest page, CancellationToken ct)
+    {
+        var query = db.Users.AsNoTracking().Where(user =>
+            (user.TenantId == current.TenantId || (user.TenantId == null &&
+                db.PlaningLevelUsers.Any(link => link.UserId == user.UserId && link.LevelId == levelId))) &&
+            db.Set<ActionPlanCatalog>().Any(catalog => catalog.PlaningLevel != null && catalog.PlaningLevel.Id == levelId &&
+                catalog.PlaningLevel.FactoryId == current.TenantId &&
+                catalog.Modir != null && catalog.Modir.UserId == user.UserId));
+        return await PageUsersAsync(query, page, ct);
+    }
+
+    private async Task<ServicePage<UserDto>> PageUsersAsync(IQueryable<User> query, ServicePageRequest page, CancellationToken ct)
+    {
         var total = await query.LongCountAsync(ct);
         var descending = page.Direction == SortDirection.Descending;
         query = page.OrderBy.ToLowerInvariant() switch
         {
             "id" or "userid" => descending ? query.OrderByDescending(user => user.UserId) : query.OrderBy(user => user.UserId),
-            "username" => descending ? query.OrderByDescending(user => user.UserName) : query.OrderBy(user => user.UserName),
-            "namef" => descending ? query.OrderByDescending(user => user.NameF) : query.OrderBy(user => user.NameF),
-            "familyf" => descending ? query.OrderByDescending(user => user.FamilyF) : query.OrderBy(user => user.FamilyF),
+            "username" => descending ? query.OrderByDescending(user => user.UserName).ThenBy(user => user.UserId) : query.OrderBy(user => user.UserName).ThenBy(user => user.UserId),
+            "namef" => descending ? query.OrderByDescending(user => user.NameF).ThenBy(user => user.UserId) : query.OrderBy(user => user.NameF).ThenBy(user => user.UserId),
+            "familyf" => descending ? query.OrderByDescending(user => user.FamilyF).ThenBy(user => user.UserId) : query.OrderBy(user => user.FamilyF).ThenBy(user => user.UserId),
             _ => throw new ArgumentException("Unknown sort property.")
         };
         var users = await query.Skip(page.Offset).Take(page.Size).Select(user => new

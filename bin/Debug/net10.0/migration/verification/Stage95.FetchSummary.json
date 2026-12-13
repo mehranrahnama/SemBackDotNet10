@@ -1,0 +1,481 @@
+{
+  "scope": "Local package archives; not a restored dependency graph.",
+  "packages": [
+    {
+      "id": "ClosedXML.Parser",
+      "constraint": "2.0.0",
+      "selected_version": "2.0.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "85d40168dcb9fa5478c52c6ef26820beedc8e2cb764515906ed37185584ba37f",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 131247
+        }
+      ]
+    },
+    {
+      "id": "DocumentFormat.OpenXml",
+      "constraint": "[3.1.1, 4.0.0)",
+      "selected_version": "3.1.1",
+      "state": "unavailable",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 28,
+          "http": "200",
+          "bytes": 6476594
+        },
+        {
+          "source": "dotnet-public",
+          "curl_exit": 28,
+          "http": "200",
+          "bytes": 933159
+        }
+      ]
+    },
+    {
+      "id": "Elastic.Transport",
+      "constraint": "0.5.9",
+      "selected_version": "0.5.9",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "77635f950f71033b110e03b93be70ab48d8f105a14ad3ede6390b141ba90d2d2",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 970589
+        }
+      ]
+    },
+    {
+      "id": "ExcelNumberFormat",
+      "constraint": "1.1.0",
+      "selected_version": "1.1.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "c48af3056098d8f123225b69c16d814f58ff28928e1f6a8fb6fba65fe35366f1",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 60488
+        }
+      ]
+    },
+    {
+      "id": "Humanizer.Core",
+      "constraint": "2.14.1",
+      "selected_version": "2.14.1",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "117be88dd74fbbef492a0386f4d4908144df5aad51a4e630eda7710cf28327aa",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 538179
+        }
+      ]
+    },
+    {
+      "id": "jose-jwt",
+      "constraint": "3.1.1",
+      "selected_version": "3.1.1",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "015bd130ebcd806f2825ed66fbbeac5c1257fa6050f1b745ea947c175839faba",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 125364
+        }
+      ]
+    },
+    {
+      "id": "LibNoise.NetStandart",
+      "constraint": "0.2.0",
+      "selected_version": "0.2.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "15c52c07eb445c2baf9ea869d2d6c57fd448a0d499c2fc5c8a92716cde659564",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 48589
+        }
+      ]
+    },
+    {
+      "id": "log4net",
+      "constraint": "2.0.14",
+      "selected_version": "2.0.14",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "45539b5e1250279454c9ac5df04acc46f63f0387b7c8fe662451f7e18f08f9f5",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 2193319
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.Build.Framework",
+      "constraint": "18.0.2",
+      "selected_version": "18.0.2",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "7cedf5280743b36274454603d68bfd501dee72c6c02da9fb2b461d596fb283b0",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 967551
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.CSharp",
+      "constraint": "5.0.0",
+      "selected_version": "5.0.0",
+      "state": "unavailable",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 28,
+          "http": "200",
+          "bytes": 3137537
+        },
+        {
+          "source": "dotnet-public",
+          "curl_exit": 28,
+          "http": "200",
+          "bytes": 523367
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+      "constraint": "5.0.0",
+      "selected_version": "5.0.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "c9655c2edfdfd82a2e39f172f7aea094676d485cbe45c82b53575df54b652ff4",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 2051930
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+      "constraint": "5.0.0",
+      "selected_version": "5.0.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "fb9f3e8aa4dac93884d290daa20d54f268da0c0f1b34d0cb03c823090659b9da",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 2577758
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.Data.SqlClient",
+      "constraint": "6.1.7",
+      "selected_version": "6.1.7",
+      "state": "unavailable",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 28,
+          "http": "200",
+          "bytes": 3605515
+        },
+        {
+          "source": "dotnet-public",
+          "curl_exit": 28,
+          "http": "200",
+          "bytes": 1293328
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IdentityModel.JsonWebTokens",
+      "constraint": "8.23.0",
+      "selected_version": "8.23.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "47e2203de8ea687eb56a05411ce10fd9e8a27956f2accef04ef2aa2c0db85d9a",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 562939
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+      "constraint": "8.19.2",
+      "selected_version": "8.19.2",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "b92acde71946f925e5c60e0d002154d854a50b7577858a2376153c95473af3ba",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 425215
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IdentityModel.Tokens",
+      "constraint": "8.23.0",
+      "selected_version": "8.23.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "4e491ce07152fc5c3a67a8ea50ab88f1348b198bad4ecfabd6602f5ee250e9f7",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 1407878
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IO.RecyclableMemoryStream",
+      "constraint": "2.2.0",
+      "selected_version": "2.2.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "aa6ff85b84914d290b1ef36e201e753c14483f29a26b8dc9c918c7e4550e5c59",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 238034
+        }
+      ]
+    },
+    {
+      "id": "MiNET.astar",
+      "constraint": "1.0.14",
+      "selected_version": "1.0.14",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "04a153870f7ee0ddefb0c1965a1924f294a968853b8a630927b68d16b9b38344",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 15577
+        }
+      ]
+    },
+    {
+      "id": "MiNET.fnbt",
+      "constraint": "1.0.22",
+      "selected_version": "1.0.22",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "94b3947041e37ec47a4fa62e9c517a2cf5f4b25d9e01d20919377277248c8d24",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 36643
+        }
+      ]
+    },
+    {
+      "id": "MiNET.LevelDB",
+      "constraint": "1.0.36",
+      "selected_version": "1.0.36",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "11649b4adc4bf117b31d11b7be25757391325c8bd43a56c7bcce1f70f47f8c9e",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 56123
+        }
+      ]
+    },
+    {
+      "id": "Mono.TextTemplating",
+      "constraint": "3.0.0",
+      "selected_version": "3.0.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "5658060ef80d65becc7816c86780c4d8d9ff8f6683f64e97a8d1e70125120ebd",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 289166
+        }
+      ]
+    },
+    {
+      "id": "Portable.BouncyCastle",
+      "constraint": "1.9.0",
+      "selected_version": "1.9.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "18e5cce137534e8756946cc47db305a2b4df4d023f39b2469c564c483e97f04e",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 3590353
+        }
+      ]
+    },
+    {
+      "id": "RBush.Signed",
+      "constraint": "4.0.0",
+      "selected_version": "4.0.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "23cfc3df93838d472c789bc8f0d5d7a0fa26ee5b08040244897b6720a9b82a89",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 144498
+        }
+      ]
+    },
+    {
+      "id": "SharpAvi",
+      "constraint": "3.0.0",
+      "selected_version": "3.0.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "0cd0cbe41b3121c39f2aa9438cfd49f4c7dc9db7694f84942ea3b39237bb8d6d",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 164240
+        }
+      ]
+    },
+    {
+      "id": "SixLabors.Fonts",
+      "constraint": "[1.0.0, 3.0.0)",
+      "selected_version": "1.0.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "93201071964e743e742e8ee5ef3f2a9c531eac98e5015eba1cd06aec123a4cd3",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 1018176
+        }
+      ]
+    },
+    {
+      "id": "SixLabors.ImageSharp",
+      "constraint": "2.1.0",
+      "selected_version": "2.1.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "99cf7deb6fd116c4a5a046084a9a36ef308bed205b71998563b2ec34341eb252",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 4501678
+        }
+      ]
+    },
+    {
+      "id": "SixLabors.ImageSharp.Drawing",
+      "constraint": "1.0.0-beta14",
+      "selected_version": "1.0.0-beta14",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "2d32767ffd519d322c9dab7c5f3a302f58712fe0f6ed9c2198427b6746c53af1",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 500907
+        }
+      ]
+    },
+    {
+      "id": "System.IO.Hashing",
+      "constraint": "10.0.10",
+      "selected_version": "10.0.10",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "4cfce1349022d31fd7e4da18bbad8c6d12c1ec68150a7792a910db5776984343",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 206270
+        }
+      ]
+    },
+    {
+      "id": "System.Security.Cryptography.ProtectedData",
+      "constraint": "6.0.0",
+      "selected_version": "6.0.0",
+      "state": "available",
+      "source": "nuget.org",
+      "sha256": "5a2f48f4d6d99694035e04bb2a5d3a44817163ff7aef84bb84a898c3911a6d16",
+      "attempts": [
+        {
+          "source": "nuget.org",
+          "curl_exit": 0,
+          "http": "200",
+          "bytes": 126768
+        }
+      ]
+    }
+  ]
+}

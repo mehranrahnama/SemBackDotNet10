@@ -21,19 +21,23 @@ public static class ActionActPlanPlanningCalculator
             firstYearMonths++;
             if (plan.Month == 12) break;
         }
-        CalculateMonthlyValues(plans.GetRange(0, firstYearMonths), yearTarget, yearStartValue);
+        var values = new decimal[plans.Count];
+        CalculateMonthlyValues(values.AsSpan(0, firstYearMonths), yearTarget, yearStartValue);
         if (firstYearMonths < plans.Count)
-            CalculateMonthlyValues(plans.GetRange(firstYearMonths, plans.Count - firstYearMonths),
-                100m, yearTarget);
+            CalculateMonthlyValues(values.AsSpan(firstYearMonths), 100m, yearTarget);
+
+        // Do not mutate any plan until both segments have been calculated successfully.
+        for (int i = 0; i < plans.Count; i++) plans[i].PlanValue = values[i];
         return plans;
     }
 
-    private static void CalculateMonthlyValues(List<ActionActPlan> plans, decimal target, decimal start)
+    private static void CalculateMonthlyValues(Span<decimal> values, decimal target, decimal start)
     {
-        if (plans.Count == 0) return;
-        if (plans.Count == 1) { plans[0].PlanValue = target; return; }
-        plans[0].PlanValue = start;
-        int steps = plans.Count - 1;
+        if (values.Length == 0) return;
+        values[^1] = target;
+        if (values.Length == 1) return;
+        values[0] = start;
+        int steps = values.Length - 1;
         decimal difference = target - start;
         // Java uses BigDecimal.setScale(0, DOWN).intValue(). Here overflow is rejected,
         // rather than silently truncating a value outside Int32's supported range.
@@ -41,18 +45,11 @@ public static class ActionActPlanPlanningCalculator
         int baseline = distributable / steps;
         int remainder = distributable % steps;
         decimal lastValue = start;
-        for (int step = 0; step < steps; step++)
+        for (int step = 0; step < steps - 1; step++)
         {
             int increment = baseline + (step < remainder ? 1 : 0);
-            decimal value = lastValue + increment;
-            int index = step + 1;
-            if (index == plans.Count - 1)
-            {
-                value += difference - distributable;
-                plans[index].PlanValue = target;
-            }
-            else plans[index].PlanValue = decimal.Round(value, 0, MidpointRounding.AwayFromZero);
-            lastValue = value;
+            lastValue += increment;
+            values[step + 1] = decimal.Round(lastValue, 0, MidpointRounding.AwayFromZero);
         }
     }
 }

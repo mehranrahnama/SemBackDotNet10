@@ -1,23 +1,23 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using SemBackDotNet10.Base.Model.Entity;
 using SemBackDotNet10.basicDomain.Model.Entity;
 
 namespace SemBackDotNet10.analysisDomain.model.entity.porter;
 
-[Table("tblmarket", Schema = "analysis")]
-public class Market : AuditEntity<long>
+[Table("tblMarket", Schema = "analysis")]
+public class Market : AnalysisAuditEntity
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    [Column("marketid")]
+    [Column("MarketId")]
     public override long Id { get; set; }
 
     [Required]
-    [Column("title")]
+    [Column("Title")]
+    [MaxLength(200)]
     public string Title { get; set; } = string.Empty;
 
-    [Column("planid")]
+    [Column("PlanId")]
     public long? PlanId { get; set; }
 
     [ForeignKey(nameof(PlanId))]

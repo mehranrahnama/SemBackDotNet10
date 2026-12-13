@@ -1,23 +1,22 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using SemBackDotNet10.Base.Model.Entity;
 using SemBackDotNet10.basicDomain.Model.Entity;
 
 namespace SemBackDotNet10.analysisDomain.model.entity.pestel;
 
-[Table("tblpestelgroup", Schema = "analysis")]
-public class PestelGroup : AuditEntity<long>
+[Table("tblPestelGroup", Schema = "analysis")]
+public class PestelGroup : AnalysisAuditEntity
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    [Column("pestelgroupid")]
+    [Column("PestelGroupId")]
     public override long Id { get; set; }
 
     [Required]
-    [Column("title")]
+    [Column("Title")]
     public string Title { get; set; } = string.Empty;
 
-    [Column("planid")]
+    [Column("PlanId")]
     public long? PlanId { get; set; }
 
     [ForeignKey(nameof(PlanId))]

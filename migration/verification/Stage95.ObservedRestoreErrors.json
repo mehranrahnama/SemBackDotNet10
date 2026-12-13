@@ -1,0 +1,24 @@
+{
+  "scope": "Observed NU1101 diagnostics in a timed-out Restore; list may be incomplete. Version constraints not inferred.",
+  "restore_exit": 124,
+  "assets_present": false,
+  "new_ids": [
+    "Crc32.NET",
+    "Maybe.NET",
+    "Microsoft.Bcl.Cryptography",
+    "Microsoft.CodeAnalysis.Analyzers",
+    "Microsoft.CodeAnalysis.Common",
+    "Microsoft.CodeAnalysis.Workspaces.Common",
+    "Microsoft.IdentityModel.Logging",
+    "Microsoft.IdentityModel.Protocols",
+    "Microsoft.VisualStudio.SolutionPersistence",
+    "System.CodeDom",
+    "System.Composition",
+    "System.Configuration.ConfigurationManager"
+  ],
+  "previously_observed_ids": [
+    "DocumentFormat.OpenXml",
+    "Microsoft.CodeAnalysis.CSharp",
+    "Microsoft.Data.SqlClient"
+  ]
+}

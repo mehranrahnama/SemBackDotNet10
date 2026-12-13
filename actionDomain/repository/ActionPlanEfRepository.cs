@@ -20,6 +20,13 @@ public sealed class ActionPlanEfRepository(SemDbContext db) : SemRepository<Acti
     private IQueryable<ActionPlan> CatalogAndObject(long? catalog, long? obj) =>
         ByCatalog(catalog).Where(x => obj != null && x.StrategyObject != null && x.StrategyObject.Id == obj);
 
+    // The Java EXISTS has a catalog parameter only. Preserve the original
+    // planning query's EF filters instead of using Plans.IgnoreQueryFilters().
+    public bool HasActiveSupremeLevelAction(long? catalogId) =>
+        catalogId is long id && db.DomainActionPlans.Any(x =>
+            x.ActionPlanCatalog != null && x.ActionPlanCatalog.Id == id
+            && x.DeleteStatus == false && x.AddToSupremeLevel == true);
+
     public List<ActionPlan> findByStrategyObject_TitleAndAddToSupremeLevelTrue(string? title) =>
         Plans.Where(x => x.StrategyObject != null && x.StrategyObject.Title == title && x.AddToSupremeLevel).ToList();
     public List<long?> getCurrentUserLevelIds(long? id) => Plans.Where(x => id != null && x.Payeshgar != null && x.Payeshgar.UserId == id)

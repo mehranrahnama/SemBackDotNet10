@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Stage evidence is archived with the source, not built or published. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);migration/stages/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

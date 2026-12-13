@@ -9,19 +9,34 @@ namespace Common.controller;
 public sealed class StoredAttachmentController(IStoredAttachmentControllerService service):ControllerBase
 {
     [HttpPost("upload"),Consumes("multipart/form-data")]
-    public IActionResult CreateAttachment([FromForm]CreateAttachmentDto dto,[FromForm]IFormFile? file=null)
-        =>StatusCode(201,service.CreateAttachment(dto,file));
+    public Task<IActionResult> CreateAttachment([FromForm] CreateAttachmentDto dto, IFormFile? file, CancellationToken ct)
+        => Respond(async () =>
+        {
+            var result = await service.CreateAttachmentAsync(dto, file, ct);
+            if (result.FileSize is not null)
+                result.DownloadUrl = Url.RouteUrl(StoredAttachmentControllerService.DownloadRoute, new { attachmentId = result.Id });
+            return StatusCode(201, result);
+        });
+
     [HttpGet("download/entity/{entityName}/{entityId:long}")]
-    public IActionResult GetFiles(EntityNames entityName,long entityId)=>Download(service.GetFiles(entityId,entityName));
-    [HttpGet("detail/entity/{entityName}/{entityId}")]
-    public IActionResult GetFilesDetail(EntityNames entityName,string entityId)=>Ok(service.GetFilesDetail(entityId,entityName));
-    [HttpGet("download/file/{attachmentId:long}")]
-    public IActionResult GetFile(long attachmentId)=>Download(service.GetFile(attachmentId));
+    public Task<IActionResult> GetFiles(EntityNames entityName, long entityId, CancellationToken ct)
+        => Respond(async () => Download(await service.GetFilesAsync(entityId, entityName, ct)));
+
+    // Metadata and individual downloads are served by StoredAttachmentDetailController.
     [HttpDelete("file/{attachmentId:long}")]
-    public IActionResult DeleteFile(long attachmentId){service.DeleteById(attachmentId);return NoContent();}
+    public Task<IActionResult> DeleteFile(long attachmentId, CancellationToken ct)
+        => Respond(async () => { await service.DeleteByIdAsync(attachmentId, ct); return NoContent(); });
+
     [HttpPut("file"),Consumes("multipart/form-data")]
-    public IActionResult EditFile([FromForm]EditAttachmentDto dto,[FromForm]IFormFile? file=null)
-    {service.Edit(dto,file);return Ok();}
+    public Task<IActionResult> EditFile([FromForm] EditAttachmentDto dto, IFormFile? file, CancellationToken ct)
+        => Respond(async () => { await service.EditAsync(dto, file, ct); return Ok(); });
+
+    private async Task<IActionResult> Respond(Func<Task<IActionResult>> action)
+    {
+        try { return await action(); }
+        catch (StoredAttachmentHttpException e) when (e.StatusCode == 403) { return Forbid(); }
+        catch (StoredAttachmentHttpException e) { return Problem(statusCode: e.StatusCode, detail: e.Message); }
+    }
     private IActionResult Download(DownloadFileResDto dto)
     {
         if(dto.Data is null || dto.FileName is null || dto.FileSize is null || dto.FileSize<0)

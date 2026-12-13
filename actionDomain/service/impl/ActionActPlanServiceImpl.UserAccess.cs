@@ -7,7 +7,7 @@ public partial class ActionActPlanServiceImpl
     public bool? userIsAdmin(long? userId)
     {
         if (userId is null) return false;
-        return _userRoleService.FindUserRoles(userId.Value)
+        return _userRoleReader.FindUserRoles(userId.Value)
             .Any(userRole => userRole.Role != null && userRole.Role.RoleName == "Administrators");
     }
 }

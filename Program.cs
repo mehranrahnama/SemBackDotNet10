@@ -1,4 +1,5 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
@@ -43,7 +44,17 @@ if (deferDevelopmentServiceValidation)
     });
 }
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+    options.Filters.Add<SemBackDotNet10.Controllers.LegacyEndpointAvailabilityFilter>());
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("SemPasswordLogin", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0
+        }));
+});
 builder.Services.AddOpenApi();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<SemLogger>();
@@ -121,23 +132,22 @@ builder.Services.AddScoped<SemBackDotNet10.actionDomain.repository.ActionPlanRep
     SemBackDotNet10.actionDomain.repository.ActionPlanEfRepository>();
 builder.Services.AddScoped<SemBackDotNet10.actionDomain.repository.ActionPlanCatalogRepository,
     SemBackDotNet10.actionDomain.repository.ActionPlanCatalogEfRepository>();
+builder.Services.AddScoped<SemBackDotNet10.actionDomain.repository.ActionDateLogRepository>(sp =>
+    new SemBackDotNet10.actionDomain.repository.ActionDateLogEfRepository(sp.GetRequiredService<SemDbContext>()));
 builder.Services.AddScoped<SemBackDotNet10.actionDomain.mapper.IActionPlanCatalogMapper,
     SemBackDotNet10.actionDomain.mapper.ActionPlanCatalogMapper>();
-builder.Services.AddScoped<SemBackDotNet10.measureDomain.service.interf.IMeasureService,
-    SemBackDotNet10.measureDomain.service.impl.MeasureServiceImpl>();
+builder.Services.AddScoped<SemBackDotNet10.actionDomain.mapper.ActionPlanCatalogInputMapper>();
+// The legacy Measure workflow stays disconnected until persistence, audit,
+// tenant boundaries and rollback are verified. Narrow endpoints use their own services.
 builder.Services.AddScoped<SemBackDotNet10.baseDomain.mapper.IPerspectiveMapper,
     SemBackDotNet10.baseDomain.mapper.PerspectiveMapper>();
 builder.Services.AddScoped<SemBackDotNet10.baseDomain.mapper.IStrategyObjectMapper,
     SemBackDotNet10.baseDomain.mapper.StrategyObjectMapper>();
 builder.Services.AddScoped<SemBackDotNet10.service.impl.PlaningLevelUserServiceImpl>();
-builder.Services.AddScoped<SemBackDotNet10.measureDomain.service.interf.IMeasureCatalogService,
-    SemBackDotNet10.measureDomain.service.impl.MeasureCatalogServiceImpl>();
 builder.Services.AddScoped<SemBackDotNet10.evaluationDomain.service.interf.IEvaluationTeamHeaderLevelService,
     SemBackDotNet10.evaluationDomain.service.impl.EvaluationTeamHeaderLevelServiceImp>();
 builder.Services.AddScoped<SemBackDotNet10.evaluationDomain.repository.IEvaluationTeamHeaderLevelRepository,
     SemBackDotNet10.evaluationDomain.repository.EvaluationTeamHeaderLevelRepository>();
-builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Service.Interf.IUserRoleService,
-    SemBackDotNet10.SecurityDomain.Service.Impl.UserRoleServiceImpl>();
 builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Service.Interf.IRoleService,
     SemBackDotNet10.SecurityDomain.Service.Impl.RoleServiceImpl>();
 builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Service.Interf.IPageAccessService,
@@ -164,6 +174,7 @@ builder.Services.AddScoped<global::Common.repository.IPersistenceSession<global:
 builder.Services.AddScoped<global::Common.repository.IReportExecutionQueries, SemBackDotNet10.Data.ReportExecutionQueries>();
 builder.Services.AddScoped<global::Common.repository.IPersistenceSession<global::Common.model.entity.History>, SemBackDotNet10.Data.HistoryPersistenceSession>();
 builder.Services.AddScoped<global::Common.controller.AttachmentOwnerAccess>();
+builder.Services.AddScoped<global::Common.controller.IStoredAttachmentControllerService, global::Common.controller.StoredAttachmentControllerService>();
 builder.Services.AddScoped<global::Common.controller.IAttachmentUploadService, global::Common.controller.AttachmentUploadService>();
 builder.Services.AddScoped<global::Common.repository.IPersistenceSession<global::Common.model.entity.Comment>, SemBackDotNet10.Data.CommentPersistenceSession>();
 builder.Services.AddScoped<global::Common.repository.HistoryRepository>();
@@ -188,6 +199,8 @@ builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Repository.IUserAccoun
 builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Repository.UserRoleRepository>();
 builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Repository.IUserRoleRepository>(services =>
     services.GetRequiredService<SemBackDotNet10.SecurityDomain.Repository.UserRoleRepository>());
+builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Service.Impl.IUserRoleReader,
+    SemBackDotNet10.SecurityDomain.Service.Impl.UserRoleReader>();
 builder.Services.AddScoped<SemBackDotNet10.riskDomain.repository.IRiskRepository, SemBackDotNet10.riskDomain.repository.RiskRepository>();
 builder.Services.AddScoped<SemBackDotNet10.riskDomain.repository.IRiskMeasureRepository, SemBackDotNet10.riskDomain.repository.RiskMeasureRepository>();
 builder.Services.AddScoped<SemBackDotNet10.riskDomain.repository.IRiskActionRepository, SemBackDotNet10.riskDomain.repository.RiskActionRepository>();
@@ -318,28 +331,8 @@ if (!string.IsNullOrWhiteSpace(ssoBaseUrl))
     });
 }
 
-var authenticationAuthority = builder.Configuration["Authentication:Authority"];
-var authenticationAudience = builder.Configuration["Authentication:Audience"];
-builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Infrastructure.Authentication.LocalTokenService>();
-if (!string.IsNullOrWhiteSpace(authenticationAuthority) &&
-    !string.IsNullOrWhiteSpace(authenticationAudience))
-{
-    builder.Services.AddKeycloakAuthentication(builder.Configuration);
-}
-else if (!string.IsNullOrWhiteSpace(authenticationAuthority) || !string.IsNullOrWhiteSpace(authenticationAudience))
-{
-    throw new InvalidOperationException("Both Authentication:Authority and Authentication:Audience are required when configuring JWT authentication.");
-}
-else if (builder.Environment.IsDevelopment())
-{
-    // Dev can run without an external identity provider; do not allow this fallback elsewhere.
-    builder.Services.AddAuthentication();
-}
-else
-{
-    throw new InvalidOperationException(
-        "Authentication:Authority and Authentication:Audience are required outside Development.");
-}
+builder.Services.AddScoped<LocalTokenService>();
+builder.Services.AddSemAuthentication(SemAuthenticationSettings.Read(builder.Configuration, builder.Environment.IsDevelopment()));
 
 builder.Services.AddScoped<global::Common.config.security.ISemIdentityResolver, SemBackDotNet10.Controllers.SemClaimsIdentityResolver>();
 builder.Services.AddScoped<global::Common.config.security.ISemPageAccessStore, SemBackDotNet10.Controllers.SemRepositoryPageAccessStore>();
@@ -385,12 +378,21 @@ builder.Services.AddScoped<SemBackDotNet10.service.impl.StrategyPillarsMeasureSe
 builder.Services.AddScoped<SemBackDotNet10.service.impl.StrategyPillarServiceImpl>();
 builder.Services.AddScoped<SemBackDotNet10.service.impl.PositionEndpointService>();
 builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Service.Impl.ControlPanelPageReader>();
-builder.Services.AddHttpClient<SemBackDotNet10.measureDomain.service.impl.HamsooMeasureService>();
 builder.Services.AddScoped<SemBackDotNet10.SecurityDomain.Service.Impl.ApplicationConfigService>();
-builder.Services.AddScoped<SemBackDotNet10.service.impl.UserServiceImpl>();
+builder.Services.AddScoped<SemBackDotNet10.service.impl.IUserDirectory, SemBackDotNet10.service.impl.UserDirectory>();
 builder.Services.AddScoped<SemBackDotNet10.service.impl.UserDetailsReader>();
 builder.Services.AddScoped<SemBackDotNet10.service.impl.UserPageReader>();
 builder.Services.AddScoped<global::Common.controller.ICartableControllerService, global::Common.service.impl.CartableControllerService>();
+builder.Services.AddScoped<global::Common.service.impl.CartableMeasureCatalogQueries>();
+builder.Services.AddScoped<global::Common.service.impl.CartableMeasureQueries>();
+builder.Services.AddScoped<global::Common.service.impl.CartableMeasureProgressQueries>();
+builder.Services.AddScoped<global::Common.service.impl.CartableEvaluationMeasureQueries>();
+builder.Services.AddScoped<global::Common.service.impl.CartableActionCatalogQueries>();
+builder.Services.AddScoped<global::Common.service.impl.CartableActionPlanQueries>();
+builder.Services.AddScoped<global::Common.service.impl.CartableActionProgressQueries>();
+builder.Services.AddScoped<global::Common.service.impl.CartableEvaluationActionQueries>();
+builder.Services.AddScoped<global::Common.service.impl.CartableEvaluationFeedbackQueries>();
+builder.Services.AddScoped<global::Common.service.interf.ICartableTaskQueries, global::Common.service.impl.CartableTaskQueries>();
 builder.Services.AddScoped<SemBackDotNet10.service.impl.StrategyObjectImpl>();
 builder.Services.AddScoped<SemBackDotNet10.service.impl.StrategyObjectReadService>();
 builder.Services.AddScoped<SemBackDotNet10.service.impl.MeasureObjectGridService>();
@@ -447,7 +449,9 @@ if (!string.IsNullOrWhiteSpace(pathBase))
     app.UsePathBase(pathBase);
 if (builder.Configuration.GetValue("Application:UseHttpsRedirection", true))
     app.UseHttpsRedirection();
+app.UseRouting();
 app.UseCors("SEM");
+app.UseRateLimiter();
 app.UseMiddleware<global::Common.config.filter.WebServiceAuthenticationFilter>();
 if (!string.IsNullOrWhiteSpace(connectionString))
     app.UseMiddleware<TenantMiddleware>();
@@ -455,8 +459,8 @@ if (!string.IsNullOrWhiteSpace(connectionString))
 app.UseAuthentication();
 if (!string.IsNullOrWhiteSpace(connectionString))
 {
-    app.UseMiddleware<LocalUserClaimsMiddleware>();
     app.UseMiddleware<TenantJwtValidationMiddleware>();
+    app.UseMiddleware<LocalUserClaimsMiddleware>();
 }
 
 app.UseAuthorization();

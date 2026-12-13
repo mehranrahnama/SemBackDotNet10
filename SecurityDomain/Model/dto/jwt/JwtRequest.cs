@@ -21,11 +21,19 @@ public class JwtRequest
 
     /// <summary>معادل @NotBlank(message = "error.user.usernameIsNotValid").</summary>
     [Required(ErrorMessage = "error.user.usernameIsNotValid")]
+    [StringLength(256)]
     public string Username { get; set; } = string.Empty;
 
     /// <summary>معادل @NotBlank(message = "error.user.passwordIsNotValid").</summary>
     [Required(ErrorMessage = "error.user.passwordIsNotValid")]
+    [StringLength(1024)]
     public string Password { get; set; } = string.Empty;
 
     public long? CurrentTenant { get; set; }
+
+    [StringLength(16)]
+    public string? Method { get; set; }
+
+    [StringLength(128)]
+    public string? RegistrationId { get; set; }
 }

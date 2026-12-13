@@ -1,0 +1,116 @@
+{
+  "packages": [
+    {
+      "id": "Microsoft.Bcl.AsyncInterfaces",
+      "requested_by": [
+        {
+          "constraint_as_reported": "8.0.0"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.Identity.Client.Extensions.Msal",
+      "requested_by": [
+        {
+          "constraint_as_reported": "4.78.0"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.Identity.Client.NativeInterop",
+      "requested_by": [
+        {
+          "constraint_as_reported": "0.20.6"
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.IdentityModel.Abstractions",
+      "requested_by": [
+        {
+          "constraint_as_reported": "8.23.0"
+        }
+      ]
+    },
+    {
+      "id": "NETStandard.Library",
+      "requested_by": [
+        {
+          "constraint_as_reported": "2.0.0"
+        }
+      ]
+    },
+    {
+      "id": "System.ClientModel",
+      "requested_by": [
+        {
+          "constraint_as_reported": "1.8.0"
+        }
+      ]
+    },
+    {
+      "id": "System.Composition.AttributedModel",
+      "requested_by": [
+        {
+          "constraint_as_reported": "9.0.0"
+        }
+      ]
+    },
+    {
+      "id": "System.Composition.Convention",
+      "requested_by": [
+        {
+          "constraint_as_reported": "9.0.0"
+        }
+      ]
+    },
+    {
+      "id": "System.Composition.Hosting",
+      "requested_by": [
+        {
+          "constraint_as_reported": "9.0.0"
+        }
+      ]
+    },
+    {
+      "id": "System.Composition.Runtime",
+      "requested_by": [
+        {
+          "constraint_as_reported": "9.0.0"
+        }
+      ]
+    },
+    {
+      "id": "System.Composition.TypedParts",
+      "requested_by": [
+        {
+          "constraint_as_reported": "9.0.0"
+        }
+      ]
+    },
+    {
+      "id": "System.IO.Packaging",
+      "requested_by": [
+        {
+          "constraint_as_reported": "8.0.1"
+        }
+      ]
+    },
+    {
+      "id": "System.Memory.Data",
+      "requested_by": [
+        {
+          "constraint_as_reported": "8.0.1"
+        }
+      ]
+    },
+    {
+      "id": "System.Security.Cryptography.ProtectedData",
+      "requested_by": [
+        {
+          "constraint_as_reported": "9.0.11"
+        }
+      ]
+    }
+  ]
+}

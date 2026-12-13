@@ -29,12 +29,10 @@ using SemBackDotNet10.basicDomain.Repositories;
 using SemBackDotNet10.service.impl;
 using SemBackDotNet10.basicDomain.service;
 using SemBackDotNet10.SecurityDomain.Service.Interf;
-using CartableStatusServiceImpl = global::Common.service.impl.CartableStatusServiceImpl;
-using static global::Common.utils.cartable.CartableStatusConstants;
 using BusinessException = SemBackDotNet10.Common.exception.BusinessException;
 using EvaluationActionService = global::SemBackDotNet10.evaluationDomain.service.interf.IEvaluationActionService;
 using StrategyObjectService = global::SemBackDotNet10.basicDomain.service.IStrategyObjectService;
-using PlaningLevelService = global::SemBackDotNet10.service.impl.IPlaningLevelService;
+using PlaningLevelService = global::SemBackDotNet10.service.impl.PlaningLevelServiceImpl;
 using PlaningLevelUserService = global::SemBackDotNet10.service.impl.PlaningLevelUserServiceImpl;
 using DashboardRepository = global::SemBackDotNet10.dashboardDomain.repository.IDashboardRepository;
 using SemSecurityUtilityService = global::SemBackDotNet10.SecurityDomain.Service.Impl.SemSecurityUtilityService;
@@ -47,92 +45,30 @@ namespace SemBackDotNet10.actionDomain.service.impl;
 public class ActionPlanServiceImpl : IActionPlanService
 {
     private readonly ActionPlanRepository _actionPlanRepository;
-    private readonly IActionPlanCatalogService _actionPlanCatalogService;
-    private readonly global::SemBackDotNet10.basicDomain.service.IStrategyObjectService _strategyObjectService;
-    private readonly IUserService _userService;
-    private readonly IPlanPeriodService _planPeriodService;
-    private readonly IPlaningLevelService _planingLevelService;
-    private readonly IUserRoleService _userRoleService;
     private readonly PlaningLevelUserService _planingLevelUserService;
-    private readonly IActionPlanActivityService _actionPlanActivityService;
-    private readonly ActionPlanCatalogRepository _actionPlanCatalogRepository;
-    private readonly IActionPlanActivityProgressService _actionPlanActivityProgressService;
-    private readonly ActionPlanActivityRepository _actionPlanActivityRepository;
-    private readonly IActionActPlanService _actionActPlanService;
     private readonly HistoryService _historyService;
-    private readonly CommentService _commentService;
-    private readonly CartableStatusServiceImpl _cartableStatusService;
-    private readonly ActionActPlanRepository _actionActPlanRepository;
-    private readonly global::SemBackDotNet10.basicDomain.service.ISettingService _settingService;
+    private readonly CommentRepository _commentRepository;
     private readonly SemSecurityUtilityService _semSecurityUtilityService;
-    private readonly IActionPlanCoworkerService _actionPlanCoworkerService;
-    private readonly IActionPlanBeneficiaryService _actionPlanBeneficiaryService;
-    private readonly ActionPlanBeneficiaryRepository _actionPlanBeneficiaryRepository;
-    private readonly ActionPlanCoworkerRepository _actionPlanCoworkerRepository;
-    private readonly IActionPlanCatalogLogService _actionPlanCatalogLogService;
-    private readonly UserRolesHelpers _userRolesHelpers;
-    private readonly SemLogger _semLogger;
-    private readonly EvaluationActionService _evaluationActionService;
-    private readonly IActionPlanCatalogRelationService _actionPlanCatalogRelationService;
-    private readonly IActionPlanMapper _actionPlanMapper;
-    private readonly global::SemBackDotNet10.baseDomain.resolver.IStrategyObjectResolver _strategyObjectResolver;
-    private readonly ActionConfirmStatusHandlerFactory _actionConfirmStatusHandlerFactory;
-    private readonly ActionPlanDomainService _actionPlanDomainService;
-    private readonly ActionPlanCatalogRelationDomainService _actionPlanCatalogRelationDomainService;
-    private readonly ActionPlanCatalogDomainService _actionPlanCatalogDomainService;
-    private readonly StoredAttachmentService _storedAttachmentService;
-    private readonly DashboardRepository _dashboardRepository;
-    private readonly ActionPlanCatalogRelationRepository _actionPlanCatalogRelationRepository;
-    private readonly ActionPlanPlanningWriter _planningWriter;
-    private readonly ActionTaskUrlBuilder _taskUrls;
-    private readonly string? _expireDate;
 
-    public ActionPlanServiceImpl(ActionPlanRepository actionPlanRepository, IActionPlanCatalogService actionPlanCatalogService, StrategyObjectService strategyObjectService, global::SemBackDotNet10.basicDomain.service.IUserService userService, IPlanPeriodService planPeriodService, PlaningLevelService planingLevelService, global::SemBackDotNet10.SecurityDomain.Service.Interf.IUserRoleService userRoleService, PlaningLevelUserService planingLevelUserService, IActionPlanActivityService actionPlanActivityService, ActionPlanCatalogRepository actionPlanCatalogRepository, IActionPlanActivityProgressService actionPlanActivityProgressService, ActionPlanActivityRepository actionPlanActivityRepository, IActionActPlanService actionActPlanService, HistoryService historyService, CommentService commentService, CartableStatusServiceImpl cartableStatusService, ActionActPlanRepository actionActPlanRepository, global::SemBackDotNet10.basicDomain.service.ISettingService settingService, SemSecurityUtilityService semSecurityUtilityService, IActionPlanCoworkerService actionPlanCoworkerService, IActionPlanBeneficiaryService actionPlanBeneficiaryService, ActionPlanBeneficiaryRepository actionPlanBeneficiaryRepository, ActionPlanCoworkerRepository actionPlanCoworkerRepository, IActionPlanCatalogLogService actionPlanCatalogLogService, UserRolesHelpers userRolesHelpers, SemLogger semLogger, EvaluationActionService evaluationActionService, IActionPlanCatalogRelationService actionPlanCatalogRelationService, IActionPlanMapper actionPlanMapper, global::SemBackDotNet10.baseDomain.resolver.IStrategyObjectResolver strategyObjectResolver, ActionConfirmStatusHandlerFactory actionConfirmStatusHandlerFactory, ActionPlanDomainService actionPlanDomainService, ActionPlanCatalogRelationDomainService actionPlanCatalogRelationDomainService, ActionPlanCatalogDomainService actionPlanCatalogDomainService, StoredAttachmentService storedAttachmentService, DashboardRepository dashboardRepository, ActionPlanCatalogRelationRepository actionPlanCatalogRelationRepository, string? expireDate, ActionPlanPlanningWriter planningWriter, ActionTaskUrlBuilder taskUrls, global::SemBackDotNet10.Data.SemDbContext db)
+    // Only inject dependencies used by the implemented .NET paths. In Java,
+    // the catalog service is lazy and used by operations still unported here.
+    public ActionPlanServiceImpl(
+        ActionPlanRepository actionPlanRepository,
+        PlaningLevelUserService planingLevelUserService,
+        HistoryService historyService,
+        CommentRepository commentRepository,
+        SemSecurityUtilityService semSecurityUtilityService,
+        global::SemBackDotNet10.Data.SemDbContext db)
     {
         _db = db;
         _actionPlanRepository = actionPlanRepository;
-        _actionPlanCatalogService = actionPlanCatalogService;
-        _strategyObjectService = strategyObjectService;
-        _userService = userService;
-        _planPeriodService = planPeriodService;
-        _planingLevelService = planingLevelService;
-        _userRoleService = userRoleService;
         _planingLevelUserService = planingLevelUserService;
-        _actionPlanActivityService = actionPlanActivityService;
-        _actionPlanCatalogRepository = actionPlanCatalogRepository;
-        _actionPlanActivityProgressService = actionPlanActivityProgressService;
-        _actionPlanActivityRepository = actionPlanActivityRepository;
-        _actionActPlanService = actionActPlanService;
         _historyService = historyService;
-        _commentService = commentService;
-        _cartableStatusService = cartableStatusService;
-        _actionActPlanRepository = actionActPlanRepository;
-        _settingService = settingService;
+        _commentRepository = commentRepository;
         _semSecurityUtilityService = semSecurityUtilityService;
-        _actionPlanCoworkerService = actionPlanCoworkerService;
-        _actionPlanBeneficiaryService = actionPlanBeneficiaryService;
-        _actionPlanBeneficiaryRepository = actionPlanBeneficiaryRepository;
-        _actionPlanCoworkerRepository = actionPlanCoworkerRepository;
-        _actionPlanCatalogLogService = actionPlanCatalogLogService;
-        _userRolesHelpers = userRolesHelpers;
-        _semLogger = semLogger;
-        _evaluationActionService = evaluationActionService;
-        _actionPlanCatalogRelationService = actionPlanCatalogRelationService;
-        _actionPlanMapper = actionPlanMapper;
-        _strategyObjectResolver = strategyObjectResolver;
-        _actionConfirmStatusHandlerFactory = actionConfirmStatusHandlerFactory;
-        _actionPlanDomainService = actionPlanDomainService;
-        _actionPlanCatalogRelationDomainService = actionPlanCatalogRelationDomainService;
-        _actionPlanCatalogDomainService = actionPlanCatalogDomainService;
-        _storedAttachmentService = storedAttachmentService;
-        _dashboardRepository = dashboardRepository;
-        _actionPlanCatalogRelationRepository = actionPlanCatalogRelationRepository;
-        _expireDate = expireDate;
-        _planningWriter = planningWriter;
-        _taskUrls = taskUrls;
     }
 
-    public CommentRepository GetCommentRepository() => _commentService.GetRepository();
+    public CommentRepository GetCommentRepository() => _commentRepository;
     public HistoryRepository GetHistoryRepository() => _historyService.GetRepository();
     public ActionPlanRepository GetRepository() => _actionPlanRepository;
 
@@ -259,7 +195,7 @@ public class ActionPlanServiceImpl : IActionPlanService
     // TODO(signature): ) { Map<Long, List<ResolvedStrategyObjectTarget>> resultByLevel = new HashMap<>(); for (ActionPlanCatalog catalog : upperCatalogs) { PlaningLevel level = catalo
     // TODO(signature): Long previousStrategyObjectId ) { List<ResolvedStrategyObjectTarget> resolved = new ArrayList<>(baseStrategyObjects.size()); log.info("editedObjectId={}, previo
     public bool isAddToSupremeLevel(long? actionPlanCatalogId)
-        => _planningWriter.findAddToSupremeLevelByActionPlanCatalogIdAndStrategyObjectId(actionPlanCatalogId);
+        => _actionPlanRepository.HasActiveSupremeLevelAction(actionPlanCatalogId);
     public List<ActionPlan> findAllWithTaskUrlIsNotNull()
         => _actionPlanRepository.findAllWithTaskUrlIsNotNull();
     // TODO(signature): ) { int startYear = Integer.parseInt(startDate.substring(0, 4)); int newEndYear = Integer.parseInt(newEndDate.substring(0, 4)); if (newEndYear <= startYear) { r
@@ -449,27 +385,6 @@ public class ActionPlanServiceImpl : IActionPlanService
     }
     public void assignFacilitatorAndManager(long? planningLevelId, long? facilitatorId, long? managerId)
         => _actionPlanRepository.updateFacilitatorAndManagerByPlanningLevelId(planningLevelId, facilitatorId, managerId);
-    public void updateConfirmStatusAndTaskUrlAfterPlanning(long? actionPlanCatalogId, long? strategyObjectId)
-    {
-        try
-        {
-            var pair = _cartableStatusService.FindCartableStatusPair(
-                nameof(ActionPlan), OUTCOME_CONFIRM, START_CREATION_CONFIRMATION_STATUS, ACTION_CREATE);
-            _planningWriter.StageConfirmStatusAndTaskUrlAfterPlanning(
-                actionPlanCatalogId, strategyObjectId, pair.NewStatus, pair.OldStatus,
-                OUTCOME_CONFIRM, _taskUrls);
-            // Java saveAll joins the enclosing transaction. The planning unit of
-            // work flushes these tracked changes without an independent commit.
-        }
-        catch (BusinessException)
-        {
-            throw;
-        }
-        catch (Exception)
-        {
-            throw new BusinessException("خطایی در ارسال مقادیر برنامه ریزی به کمیته بالاتر پیش آمد!");
-        }
-    }
     void updateAndValidateYearCompletePcn(RequestActionPlanDto actionPlan)
     {
         // TODO: بدنه‌ی متد از جاوا منتقل شود — actionPlan)

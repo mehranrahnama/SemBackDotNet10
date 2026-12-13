@@ -1,26 +1,25 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using SemBackDotNet10.analysisDomain.model.entity.enums;
-using SemBackDotNet10.Base.Model.Entity;
 
 namespace SemBackDotNet10.analysisDomain.model.entity.stakeHolder;
 
-[Table("tblstakeholder", Schema = "analysis")]
-public class StakeHolder : AuditEntity<long>
+[Table("tblStakeHolder", Schema = "analysis")]
+public class StakeHolder : AnalysisAuditEntity
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    [Column("stakeholderid")]
+    [Column("StakeHolderId")]
     public override long Id { get; set; }
 
-    [Column("stakeholdergroupid")]
+    [Column("StakeHolderGroupId")]
     public long? StakeHolderGroupId { get; set; }
 
     [ForeignKey(nameof(StakeHolderGroupId))]
     public StakeHolderGroup? StakeHolderGroup { get; set; }
 
     [Required]
-    [Column("stakeholdertitle")]
+    [Column("StakeHolderTitle")]
     public string StakeHolderTitle { get; set; } = string.Empty;
 
     [Column("Power")]
@@ -29,6 +28,6 @@ public class StakeHolder : AuditEntity<long>
     [Column("Interest")]
     public double? Interest { get; set; }
 
-    [Column("behaviorstrategy")]
+    [Column("BehaviorStrategy")]
     public BehaviorStrategy? BehaviorStrategy { get; set; }
 }

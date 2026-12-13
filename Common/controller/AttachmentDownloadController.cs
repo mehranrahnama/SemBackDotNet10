@@ -29,6 +29,7 @@ public sealed class AttachmentDownloadController(ServiceRuntime runtime, Attachm
         var owner = await owners.CheckAsync(entityName, id, ct);
         if (owner == AttachmentOwnerResult.Unsupported)
             return UnprocessableEntity(new { error = "ATTACHMENT_ENTITY_UNSUPPORTED", message = "دسترسی به این نوع پیوست هنوز پیکربندی نشده است." });
+        if (owner == AttachmentOwnerResult.Forbidden) return Forbid();
         if (owner != AttachmentOwnerResult.Allowed) return NotFound();
 
         var configuredRoot = configuration["Storage:Location"] ?? "Upload";
@@ -64,6 +65,7 @@ public sealed class AttachmentDownloadController(ServiceRuntime runtime, Attachm
         var owner = await owners.CheckAsync(entityName, entityId, ct);
         if (owner == AttachmentOwnerResult.Unsupported)
             return UnprocessableEntity(new { error = "ATTACHMENT_ENTITY_UNSUPPORTED", message = "دسترسی به این نوع پیوست هنوز پیکربندی نشده است." });
+        if (owner == AttachmentOwnerResult.Forbidden) return Forbid();
         if (owner != AttachmentOwnerResult.Allowed) return NotFound();
 
         var now = TimeZoneInfo.ConvertTime(runtime.Clock.GetUtcNow(), TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran")).DateTime;

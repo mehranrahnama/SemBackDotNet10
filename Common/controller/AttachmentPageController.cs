@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SemBackDotNet10.SecurityDomain.Tenancy;
+using SemBackDotNet10.Common.exception;
 using SemBackDotNet10.service.impl;
 
 namespace Common.controller;
@@ -36,6 +37,7 @@ public sealed class AttachmentPageController(ServiceRuntime runtime, AttachmentO
         var owner = await ownerAccess.CheckAsync(entityName, entityId, ct);
         if (owner == AttachmentOwnerResult.Unsupported)
             return UnprocessableEntity(new { error = "ATTACHMENT_ENTITY_UNSUPPORTED", message = "دسترسی به این نوع پیوست هنوز پیکربندی نشده است." });
+        if (owner == AttachmentOwnerResult.Forbidden) return Forbid();
         if (owner == AttachmentOwnerResult.NotFound) return NotFound();
 
         var query = runtime.Db.Database.SqlQuery<AttachmentPageRow>($"""
@@ -54,10 +56,46 @@ public sealed class AttachmentPageController(ServiceRuntime runtime, AttachmentO
     }
 }
 
-public enum AttachmentOwnerResult { Allowed, NotFound, Unsupported }
+public enum AttachmentOwnerResult { Allowed, NotFound, Unsupported, Forbidden }
 
 public sealed class AttachmentOwnerAccess(ServiceRuntime runtime, PlaningLevelUserServiceImpl levels, TenantContext tenant)
 {
+    public async Task<AttachmentOwnerResult> CheckStoredAsync(global::Common.enums.EntityNames resource, string entityId, CancellationToken ct)
+    {
+        if (!tenant.HasTenant) return AttachmentOwnerResult.NotFound;
+        if (resource == global::Common.enums.EntityNames.ACTION_PLAN_ACTIVITY)
+        {
+            if (!Guid.TryParseExact(entityId, "D", out _)) return AttachmentOwnerResult.NotFound;
+            // Stored attachments have no tenant key of their own. A reused owner key
+            // is ambiguous even when only one of the matching activities is in this tenant.
+            var levelId = await runtime.Db.Database.SqlQuery<long>($"""
+                SELECT CAST(c.levelid AS bigint) AS [Value]
+                FROM dbo.tblactionplanactivity a
+                JOIN dbo.tblactionplancatalog c ON c.actionplancatalogid = a.actionplancatalogid
+                JOIN dbo.tblplaninglevel l ON l.levelid = c.levelid
+                WHERE a.entityid = {entityId} AND l.tenantid = {tenant.TenantId}
+                  AND (SELECT COUNT_BIG(*) FROM dbo.tblactionplanactivity other WHERE other.entityid = {entityId}) = 1
+                """).SingleOrDefaultAsync(ct);
+            return await CheckLevelAsync(levelId, ct);
+        }
+
+        if (!long.TryParse(entityId, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id) ||
+            id <= 0 || entityId != id.ToString(System.Globalization.CultureInfo.InvariantCulture))
+            return AttachmentOwnerResult.NotFound;
+
+        if (resource != global::Common.enums.EntityNames.MEASURE)
+            return await CheckAsync(resource.ToString(), id, ct);
+
+        var measureLevelId = await runtime.Db.Database.SqlQuery<long>($"""
+            SELECT CAST(c.levelid AS bigint) AS [Value]
+            FROM dbo.tbldimmeasure m
+            JOIN dbo.tbldimmeasurecatalog c ON c.dimmeasurecatalogid = m.dimmeasurecatalogid
+            JOIN dbo.tblplaninglevel l ON l.levelid = c.levelid
+            WHERE m.measureid = {id} AND l.tenantid = {tenant.TenantId}
+            """).SingleOrDefaultAsync(ct);
+        return await CheckLevelAsync(measureLevelId, ct);
+    }
+
     public async Task<AttachmentOwnerResult> CheckAsync(string entityName, long entityId, CancellationToken ct)
     {
         if (!tenant.HasTenant) return AttachmentOwnerResult.NotFound;
@@ -121,9 +159,14 @@ public sealed class AttachmentOwnerAccess(ServiceRuntime runtime, PlaningLevelUs
         else
             return AttachmentOwnerResult.Unsupported;
 
-        var levelId = await ownerLevels.SingleOrDefaultAsync(ct);
+        return await CheckLevelAsync(await ownerLevels.SingleOrDefaultAsync(ct), ct);
+    }
+
+    private async Task<AttachmentOwnerResult> CheckLevelAsync(long levelId, CancellationToken ct)
+    {
         if (levelId == 0) return AttachmentOwnerResult.NotFound;
-        await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct);
+        try { await levels.HasAccessInLevelIdAsync(levelId, runtime.User.Id, ct); }
+        catch (UnAuthorizedException) { return AttachmentOwnerResult.Forbidden; }
         return AttachmentOwnerResult.Allowed;
     }
 }

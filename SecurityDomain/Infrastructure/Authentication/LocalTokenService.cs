@@ -12,7 +12,7 @@ using SemBackDotNet10.SecurityDomain.Persistence;
 
 namespace SemBackDotNet10.SecurityDomain.Infrastructure.Authentication;
 
-public sealed class LocalTokenService(AppDbContext db, IConfiguration configuration, IRoleRepository roles)
+public sealed class LocalTokenService(AppDbContext db, IConfiguration configuration, IRoleRepository roles, SemAuthenticationSettings settings)
 {
     public const string Issuer = "sem-local";
 
@@ -43,15 +43,19 @@ public sealed class LocalTokenService(AppDbContext db, IConfiguration configurat
             if (session is null || session.ExpiresAt <= DateTimeOffset.UtcNow)
                 return null;
 
-            var account = await db.UserAccounts.Include(item => item.User).Include(item => item.Provider)
-                .SingleOrDefaultAsync(item => item.Id == session.AccountId, cancellationToken);
-            if (account?.User is null || account.Provider is null || account.User.TenantId != tenantId ||
-                account.Provider.TenantId != tenantId || account.User.Retired == true || account.User.LoginDisabled == true)
+            // Refresh does not need credentials, provider settings, or audit columns.
+            var account = await db.UserAccounts
+                .Where(item => item.Id == session.AccountId && item.User != null && item.Provider != null &&
+                    item.User.TenantId == tenantId && item.Provider.TenantId == tenantId &&
+                    item.User.Retired != true && item.User.LoginDisabled != true)
+                .Select(item => new { item.Id, item.AccountName, UserId = item.User!.UserId, ProviderType = item.Provider!.Type })
+                .SingleOrDefaultAsync(cancellationToken);
+            if (account is null)
                 return null;
 
-            var currentRoles = await roles.GetForUserAsync(tenantId, account.User.UserId, cancellationToken);
-            var authentication = AuthenticationResult.Success(tenantId, account.AccountName, null, account.Provider.Type,
-                account.User.UserId, account.Id, currentRoles.Select(role => role.Name).ToArray());
+            var currentRoles = await roles.GetForUserAsync(tenantId, account.UserId, cancellationToken);
+            var authentication = AuthenticationResult.Success(tenantId, account.AccountName, null, account.ProviderType,
+                account.UserId, account.Id, currentRoles.Select(role => role.Name).ToArray());
             var issued = Issue(authentication);
             session.AccessTokenHash = issued.Session.AccessTokenHash;
             session.RefreshTokenHash = issued.Session.RefreshTokenHash;
@@ -73,8 +77,8 @@ public sealed class LocalTokenService(AppDbContext db, IConfiguration configurat
 
     private IssuedSession Issue(AuthenticationResult authentication)
     {
-        var secret = configuration["sem:jwt:secret"] ?? throw new InvalidOperationException("JWT secret is not configured.");
-        var audience = configuration["Authentication:Audience"] ?? throw new InvalidOperationException("JWT audience is not configured.");
+        var secret = settings.LocalSecret ?? throw new InvalidOperationException("JWT secret is not configured.");
+        var audience = settings.LocalAudience;
         var accessMilliseconds = configuration.GetValue<long?>("sem:jwt:expiration") ?? 900000;
         var refreshMilliseconds = configuration.GetValue<long?>("sem:jwt:refreshExpirationMs") ?? 3600000;
         if (accessMilliseconds <= 0 || refreshMilliseconds <= 0 || authentication.UserId is null || authentication.AccountId is null)

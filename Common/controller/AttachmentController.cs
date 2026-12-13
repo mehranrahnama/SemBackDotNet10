@@ -19,6 +19,7 @@ public sealed class AttachmentController(IAttachmentUploadService service, Attac
         var owner = await owners.CheckAsync(name, id, ct);
         if (owner == AttachmentOwnerResult.Unsupported)
             return UnprocessableEntity(new { error = "ATTACHMENT_ENTITY_UNSUPPORTED", message = "دسترسی به این نوع پیوست هنوز پیکربندی نشده است." });
+        if (owner == AttachmentOwnerResult.Forbidden) return Forbid();
         if (owner != AttachmentOwnerResult.Allowed) return NotFound();
         try { return Ok(await service.CreateAsync(file, name, id, des ?? queryDes ?? string.Empty, ct)); }
         catch (AttachmentUploadValidationException exception) { return BadRequest(new { message = exception.Message }); }

@@ -25,7 +25,7 @@ public class PorterGroupRepository : BaseRepository<PorterGroup>, IPorterGroupRe
     {
         var query = Query
             .Where(pg => planId != null && pg.PlanId == planId && (filter == null || pg.Title.Contains(filter)))
-            .Select(pg => new PorterGroupDto(pg.Id, pg.Title, pg.PlanId));
+            .Select(pg => new PorterGroupDto { Id = pg.Id, Title = pg.Title, PlanId = pg.PlanId });
 
         var total = await query.LongCountAsync(ct);
         var items = await global::Common.utils.PageUtils.Apply(query, pageRequest).ToListAsync(ct);

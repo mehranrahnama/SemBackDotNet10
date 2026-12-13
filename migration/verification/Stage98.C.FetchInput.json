@@ -1,0 +1,12 @@
+{
+  "packages": [
+    {
+      "id": "Microsoft.NETCore.Platforms",
+      "requested_by": [
+        {
+          "constraint_as_reported": "1.1.0"
+        }
+      ]
+    }
+  ]
+}

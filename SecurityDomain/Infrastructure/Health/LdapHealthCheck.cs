@@ -30,6 +30,10 @@ public sealed class LdapHealthCheck(
             {
                 await ldapAuthenticator.CheckConnectionAsync(provider, cancellationToken);
             }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
             catch
             {
                 failures++;

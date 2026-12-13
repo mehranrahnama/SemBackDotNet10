@@ -1,59 +1,59 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using SemBackDotNet10.Base.Model.Entity;
 using SemBackDotNet10.basicDomain.Model.Entity;
 
 namespace SemBackDotNet10.analysisDomain.model.entity.resource;
 
-[Table("tblresource", Schema = "analysis")]
-public class Resource : AuditEntity<long>
+[Table("tblResource", Schema = "analysis")]
+public class Resource : AnalysisAuditEntity
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    [Column("resourceid")]
+    [Column("ResourceId")]
     public override long Id { get; set; }
 
     [Required]
-    [Column("title")]
+    [Column("title", TypeName = "nchar(500)")]
     public string Title { get; set; } = string.Empty;
 
-    [Column("levelid")]
+    [Column("LevelId")]
     public long? PlaningLevelId { get; set; }
 
     [ForeignKey(nameof(PlaningLevelId))]
     public PlaningLevel? PlaningLevel { get; set; }
 
     // Java property "resource" (a member cannot share its enclosing type's name in C#)
-    [Column("resource")]
+    [Column("Resource")]
     public bool? IsResource { get; set; }
 
-    [Column("existancestatus")]
+    [Column("ExistanceStatus")]
     public bool ExistenceStatus { get; set; }
 
-    [Column("planid")]
+    [Column("PlanId")]
     public long? PlanId { get; set; }
 
     [ForeignKey(nameof(PlanId))]
     public PlanPeriod? PlanPeriod { get; set; }
 
-    [Column("power")]
+    [Column("Power")]
     public long Power { get; set; }
 
-    [Column("importance")]
-    public long Importance { get; set; }
+    [Column("Importance")]
+    public long? Importance { get; set; }
 
-    [Column("valuable")]
+    [Column("Valuable")]
     public bool? Valuable { get; set; }
 
-    [Column("rare")]
+    [Column("Rare")]
     public bool? Rare { get; set; }
 
-    [Column("costlyinitiate")]
+    [Column("CostlyInitiate")]
     public bool? CostlyInitiate { get; set; }
 
-    [Column("organize")]
+    [Column("Organize")]
     public bool? Organize { get; set; }
 
-    [Column("competencyresult")]
+    [Column("CompetencyResult")]
+    [MaxLength(200)]
     public string? CompetencyResult { get; set; }
 }

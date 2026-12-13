@@ -27,10 +27,16 @@ public partial class ActionActPlanServiceImpl
             var plan = FindCorrectionPlan(dto.Id);
             if (dto.Correctionexecuter is null)
                 throw new BusinessException("لطفا مجری را انتخاب نمایید");
+            var levelId = plan.ActionPlanCatalog?.PlaningLevel?.Id;
+            if (!_tenant.HasTenant || levelId is not long level ||
+                !_actionActPlanRepository.GridLevelExists(level, _tenant.TenantId))
+                throw new UnAuthorizedException();
+            CheckPlanningLevelAccess(level);
+            var executor = _userDirectory.RequireUser(dto.Correctionexecuter.Value, level);
             plan.Correction = dto.Correction;
             plan.CorrectionStartDateAction = dto.Correctionstartdateaction;
             plan.CorrectionDeadlineDate = dto.Correctiondeadlinedate;
-            plan.CorrectionExecuter = _userService.FindByIdOrElseThrow(dto.Correctionexecuter.Value);
+            plan.CorrectionExecuter = executor;
             plan.CorrectionActualValue = dto.CorrectionActualValue;
             plan.ActualValue = dto.ActualValue;
             plan.Deviation = dto.Deviation;

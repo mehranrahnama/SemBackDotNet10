@@ -1,0 +1,422 @@
+[
+  {
+    "package": "azure.core",
+    "version": "1.50.0",
+    "sha256": "f0f8f3d3fdb04cb2b9b98ec6e6aaf142be02b26ae3891f202f883acc9ca68f9b"
+  },
+  {
+    "package": "azure.identity",
+    "version": "1.17.1",
+    "sha256": "a6336784bfec085cbe05634c0208fe97a686a0ea789e0ac53bfeb54488330445"
+  },
+  {
+    "package": "bcrypt.net-next",
+    "version": "4.0.3",
+    "sha256": "0715c7023215db106e44f51ecf30bee6385a1e2421827a93935935928dc3e83b"
+  },
+  {
+    "package": "closedxml",
+    "version": "0.105.1",
+    "sha256": "4133b182484a927b8ef2262f6ddf8b4c75dfbdfd01b4987de7945efc0febb1d8"
+  },
+  {
+    "package": "closedxml.parser",
+    "version": "2.0.0",
+    "sha256": "85d40168dcb9fa5478c52c6ef26820beedc8e2cb764515906ed37185584ba37f"
+  },
+  {
+    "package": "crc32.net",
+    "version": "1.2.0",
+    "sha256": "b0c40d229a495c75369942e7e5bfffb916db3ccca0b87f50946e872952185261"
+  },
+  {
+    "package": "documentformat.openxml",
+    "version": "3.1.1",
+    "sha256": "01efce8c01a4154e90952efc7a1eaaad1259f653d1a9ac8e755fc0a353b5efcc"
+  },
+  {
+    "package": "documentformat.openxml.framework",
+    "version": "3.1.1",
+    "sha256": "9e69b14c8aed4e644e49692e7db7ea963195ca5d23ba75bd7756dc00a0ebf0ca"
+  },
+  {
+    "package": "elastic.clients.elasticsearch",
+    "version": "8.18.0",
+    "sha256": "685ea88bb1863ddad5f44c5fb60ad2f6763e8cee235d50524a913de56bf8ca2b"
+  },
+  {
+    "package": "elastic.transport",
+    "version": "0.5.9",
+    "sha256": "77635f950f71033b110e03b93be70ab48d8f105a14ad3ede6390b141ba90d2d2"
+  },
+  {
+    "package": "excelnumberformat",
+    "version": "1.1.0",
+    "sha256": "c48af3056098d8f123225b69c16d814f58ff28928e1f6a8fb6fba65fe35366f1"
+  },
+  {
+    "package": "humanizer.core",
+    "version": "2.14.1",
+    "sha256": "117be88dd74fbbef492a0386f4d4908144df5aad51a4e630eda7710cf28327aa"
+  },
+  {
+    "package": "jose-jwt",
+    "version": "3.1.1",
+    "sha256": "015bd130ebcd806f2825ed66fbbeac5c1257fa6050f1b745ea947c175839faba"
+  },
+  {
+    "package": "libnoise.netstandart",
+    "version": "0.2.0",
+    "sha256": "15c52c07eb445c2baf9ea869d2d6c57fd448a0d499c2fc5c8a92716cde659564"
+  },
+  {
+    "package": "log4net",
+    "version": "2.0.14",
+    "sha256": "45539b5e1250279454c9ac5df04acc46f63f0387b7c8fe662451f7e18f08f9f5"
+  },
+  {
+    "package": "maybe.net",
+    "version": "1.0.123",
+    "sha256": "6338e2415b4a89945a6e0d37d3a06133899ce6c712c6c3b5787701cb0af7c9d8"
+  },
+  {
+    "package": "microsoft.aspnetcore.authentication.jwtbearer",
+    "version": "10.0.14",
+    "sha256": "20735558e59efbc101bd2309e7befe986afa088ca57cacb2ffa8785f4e1d6e94"
+  },
+  {
+    "package": "microsoft.aspnetcore.openapi",
+    "version": "10.0.14",
+    "sha256": "6a97f22455aae43bc866472cf1d4cfdcbc4d652091c187f02a02296de33af60f"
+  },
+  {
+    "package": "microsoft.bcl.asyncinterfaces",
+    "version": "8.0.0",
+    "sha256": "f5a5a68b03092ab2abf68843d4a4aea25dfbcbe8dd0f13c625cb779b6fc1927c"
+  },
+  {
+    "package": "microsoft.bcl.cryptography",
+    "version": "10.0.2",
+    "sha256": "f8e62d716b1dd6a65c11769d61e038b7afa9c800e0d403d00b1a4a52d3f4d363"
+  },
+  {
+    "package": "microsoft.build.framework",
+    "version": "18.0.2",
+    "sha256": "7cedf5280743b36274454603d68bfd501dee72c6c02da9fb2b461d596fb283b0"
+  },
+  {
+    "package": "microsoft.codeanalysis.analyzers",
+    "version": "3.11.0",
+    "sha256": "850da5e84e8f3b89bb8be66c7c5944c7ef7752c2cfa38218df00e4346d75fd2c"
+  },
+  {
+    "package": "microsoft.codeanalysis.common",
+    "version": "5.0.0",
+    "sha256": "83800bbc148dc8712649bd65e5316d596ef31248919a1a8bc785d666ef6caf65"
+  },
+  {
+    "package": "microsoft.codeanalysis.csharp",
+    "version": "5.0.0",
+    "sha256": "72d042910185a47ff14f9ad1137c626eef58c4f0f5d3c46e0b86b8676e64a06f"
+  },
+  {
+    "package": "microsoft.codeanalysis.csharp.workspaces",
+    "version": "5.0.0",
+    "sha256": "c9655c2edfdfd82a2e39f172f7aea094676d485cbe45c82b53575df54b652ff4"
+  },
+  {
+    "package": "microsoft.codeanalysis.workspaces.common",
+    "version": "5.0.0",
+    "sha256": "062af97b5804860410eaea509952901c028b45f7a702eeb40c0ccdba936766c4"
+  },
+  {
+    "package": "microsoft.codeanalysis.workspaces.msbuild",
+    "version": "5.0.0",
+    "sha256": "fb9f3e8aa4dac93884d290daa20d54f268da0c0f1b34d0cb03c823090659b9da"
+  },
+  {
+    "package": "microsoft.data.sqlclient",
+    "version": "6.1.7",
+    "sha256": "fb285ea5d1f882c38b071dbf0d5c397116b41dac1cf9fd34d162240102c079fb"
+  },
+  {
+    "package": "microsoft.data.sqlclient.sni.runtime",
+    "version": "6.0.3",
+    "sha256": "b9df07c20101398f77cf16b209afefafcc7190d6ac0b6e244e81a2fed4c96f5f"
+  },
+  {
+    "package": "microsoft.entityframeworkcore",
+    "version": "10.0.14",
+    "sha256": "2129fb09cedb17c1d49529e2051e5c5ac25ede7852e16bd2265be4d16a1566e5"
+  },
+  {
+    "package": "microsoft.entityframeworkcore.abstractions",
+    "version": "10.0.14",
+    "sha256": "30d8a3312b020a4b010d03df305bc454565b991254a19cb8975d15fbcd98b26a"
+  },
+  {
+    "package": "microsoft.entityframeworkcore.analyzers",
+    "version": "10.0.14",
+    "sha256": "84978f2cc4d108110b99980c6a260ad460bc9c9ce948338b1cb0eb248865b519"
+  },
+  {
+    "package": "microsoft.entityframeworkcore.design",
+    "version": "10.0.14",
+    "sha256": "fcf1d301327f61abcb8794ab849de777b59272db5462c4d4e703956b689b3de6"
+  },
+  {
+    "package": "microsoft.entityframeworkcore.relational",
+    "version": "10.0.14",
+    "sha256": "45ae7a498e8cec0349b52d3b343ef64f8ad0456804124209743f4ea30e1863bd"
+  },
+  {
+    "package": "microsoft.entityframeworkcore.sqlserver",
+    "version": "10.0.14",
+    "sha256": "2079788bbef3cdb60a8cd5f505dae57318a3cf8763cf590e2def93130e26fa01"
+  },
+  {
+    "package": "microsoft.extensions.dependencymodel",
+    "version": "10.0.14",
+    "sha256": "d8edfdf820010f13c7dfe9e56f8fba78cbae6ec41a6e9ff2d5457f1226bde621"
+  },
+  {
+    "package": "microsoft.identity.client",
+    "version": "4.84.2",
+    "sha256": "a5830133086b59ffee21535fa2fdd1a66100165911f9fa6c91458c7fa1e55353"
+  },
+  {
+    "package": "microsoft.identity.client.broker",
+    "version": "4.84.2",
+    "sha256": "c9150b209bc24e203fa47260782f2df30a467e3e55b6d2c9c10b7c20e395f68d"
+  },
+  {
+    "package": "microsoft.identity.client.extensions.msal",
+    "version": "4.78.0",
+    "sha256": "d2cf706bc1e41619f3980cfe4c6c6d037a935f7759888a0f7135862e063c9808"
+  },
+  {
+    "package": "microsoft.identity.client.nativeinterop",
+    "version": "0.20.6",
+    "sha256": "3db68ddb526eba1e5f9dfa7ce2e5fe42d19727436614611013f5a3ca59d60fc3"
+  },
+  {
+    "package": "microsoft.identitymodel.abstractions",
+    "version": "8.23.0",
+    "sha256": "ce27e9a50dc831c519bf2a69d01ecb2c04a18c649fda3511780de34674cf0bbb"
+  },
+  {
+    "package": "microsoft.identitymodel.jsonwebtokens",
+    "version": "8.23.0",
+    "sha256": "47e2203de8ea687eb56a05411ce10fd9e8a27956f2accef04ef2aa2c0db85d9a"
+  },
+  {
+    "package": "microsoft.identitymodel.logging",
+    "version": "8.23.0",
+    "sha256": "f47a39e5555502c5e65ae5105cab8687cdc6cfa98ee2e411f3a1a78dbf92552a"
+  },
+  {
+    "package": "microsoft.identitymodel.protocols",
+    "version": "8.19.2",
+    "sha256": "b2800311442c3a9d47cadb75a8ba3e8ce39eabbbb2ec8eed50e5a88177905c56"
+  },
+  {
+    "package": "microsoft.identitymodel.protocols.openidconnect",
+    "version": "8.19.2",
+    "sha256": "b92acde71946f925e5c60e0d002154d854a50b7577858a2376153c95473af3ba"
+  },
+  {
+    "package": "microsoft.identitymodel.tokens",
+    "version": "8.23.0",
+    "sha256": "4e491ce07152fc5c3a67a8ea50ab88f1348b198bad4ecfabd6602f5ee250e9f7"
+  },
+  {
+    "package": "microsoft.io.recyclablememorystream",
+    "version": "2.2.0",
+    "sha256": "aa6ff85b84914d290b1ef36e201e753c14483f29a26b8dc9c918c7e4550e5c59"
+  },
+  {
+    "package": "microsoft.netcore.platforms",
+    "version": "1.1.0",
+    "sha256": "15e338d24b5c39b4099389cc612841eb51ff13c07bb4829f97d39b27420e7023"
+  },
+  {
+    "package": "microsoft.openapi",
+    "version": "2.12.2",
+    "sha256": "3a35b85631e1c7b877b61244ca93e042f6a249ca2e055fd5c3d92b54f1b247a9"
+  },
+  {
+    "package": "microsoft.sqlserver.server",
+    "version": "1.0.0",
+    "sha256": "9b1fe2a8798133003c525a2dd27e9815520ab14d53c7bab84ebbbb3128db1204"
+  },
+  {
+    "package": "microsoft.testplatform.objectmodel",
+    "version": "17.14.1",
+    "sha256": "40c7fa3bec34213fb5e8caf3a3bc27f8ddb47f72f5fe60e1b3faa3984a35ad8b"
+  },
+  {
+    "package": "microsoft.visualstudio.solutionpersistence",
+    "version": "1.0.52",
+    "sha256": "29918fb4e5dee87bfc46b91cb20a0b29347268249c2294046b6361341de2397c"
+  },
+  {
+    "package": "minet",
+    "version": "1.26.34.2309",
+    "sha256": "f19c5a47e4f7075c3d82e3b1461eb4770697217ac7d2e2a5b3d109f140c8f011"
+  },
+  {
+    "package": "minet.astar",
+    "version": "1.0.14",
+    "sha256": "04a153870f7ee0ddefb0c1965a1924f294a968853b8a630927b68d16b9b38344"
+  },
+  {
+    "package": "minet.fnbt",
+    "version": "1.0.22",
+    "sha256": "94b3947041e37ec47a4fa62e9c517a2cf5f4b25d9e01d20919377277248c8d24"
+  },
+  {
+    "package": "minet.leveldb",
+    "version": "1.0.36",
+    "sha256": "11649b4adc4bf117b31d11b7be25757391325c8bd43a56c7bcce1f70f47f8c9e"
+  },
+  {
+    "package": "mono.texttemplating",
+    "version": "3.0.0",
+    "sha256": "5658060ef80d65becc7816c86780c4d8d9ff8f6683f64e97a8d1e70125120ebd"
+  },
+  {
+    "package": "netstandard.library",
+    "version": "2.0.0",
+    "sha256": "3e9edf47295a8bc26b1353bef5319f20426b00e9a75932512d613ea8905a84ad"
+  },
+  {
+    "package": "newtonsoft.json",
+    "version": "13.0.3",
+    "sha256": "872fc189e638ab1056555b03aaa38f68bcb54286e221aa646eb1129babf63c77"
+  },
+  {
+    "package": "newtonsoft.json",
+    "version": "13.0.4",
+    "sha256": "f09081d457405baf35a973fa0c50d6bf272ed683f2568c5a620a49da952f6529"
+  },
+  {
+    "package": "portable.bouncycastle",
+    "version": "1.9.0",
+    "sha256": "18e5cce137534e8756946cc47db305a2b4df4d023f39b2469c564c483e97f04e"
+  },
+  {
+    "package": "rbush.signed",
+    "version": "4.0.0",
+    "sha256": "23cfc3df93838d472c789bc8f0d5d7a0fa26ee5b08040244897b6720a9b82a89"
+  },
+  {
+    "package": "sharpavi",
+    "version": "3.0.0",
+    "sha256": "0cd0cbe41b3121c39f2aa9438cfd49f4c7dc9db7694f84942ea3b39237bb8d6d"
+  },
+  {
+    "package": "sixlabors.fonts",
+    "version": "1.0.0",
+    "sha256": "93201071964e743e742e8ee5ef3f2a9c531eac98e5015eba1cd06aec123a4cd3"
+  },
+  {
+    "package": "sixlabors.imagesharp",
+    "version": "2.1.0",
+    "sha256": "99cf7deb6fd116c4a5a046084a9a36ef308bed205b71998563b2ec34341eb252"
+  },
+  {
+    "package": "sixlabors.imagesharp.drawing",
+    "version": "1.0.0-beta14",
+    "sha256": "2d32767ffd519d322c9dab7c5f3a302f58712fe0f6ed9c2198427b6746c53af1"
+  },
+  {
+    "package": "system.clientmodel",
+    "version": "1.8.0",
+    "sha256": "656561bb0dc8464f6b65791711185eb04113d8a30ccc78d41ff1c3236f3c58af"
+  },
+  {
+    "package": "system.codedom",
+    "version": "6.0.0",
+    "sha256": "b8f7ad5056721dfc6349cbb9c786a08e4f692216c292de6b1b80318f6e67a5c4"
+  },
+  {
+    "package": "system.composition",
+    "version": "9.0.0",
+    "sha256": "15e84e910daed69f26434ff09f7719fb6e078e14cb75c93c55961603509c81b3"
+  },
+  {
+    "package": "system.composition.attributedmodel",
+    "version": "9.0.0",
+    "sha256": "6bbcbb1face3fa499892594d1c0e34d83a157d8f486aa0b73a8cacf15ce5db83"
+  },
+  {
+    "package": "system.composition.convention",
+    "version": "9.0.0",
+    "sha256": "b70e2f13925143ad2e6d36416f1a0c3e1b63390082dd7a031541fb3473bba3c5"
+  },
+  {
+    "package": "system.composition.hosting",
+    "version": "9.0.0",
+    "sha256": "a0ec54f833c411f302b8d2e05bac12919a74258e6062de381493675adfbdebbb"
+  },
+  {
+    "package": "system.composition.runtime",
+    "version": "9.0.0",
+    "sha256": "03221ef9d8b54eac1405b489fec27c43cb73b274cdf9505d270e0af31673e37b"
+  },
+  {
+    "package": "system.composition.typedparts",
+    "version": "9.0.0",
+    "sha256": "1797e94d4b3746bef23ff372233afe5e7e4d7535d7a7caeb8c19c5f540415288"
+  },
+  {
+    "package": "system.configuration.configurationmanager",
+    "version": "9.0.11",
+    "sha256": "a8dccffc075d1db6339ee7d62116ea1fc52efa9a2084691b1ef7ea3fe5a6d6a7"
+  },
+  {
+    "package": "system.directoryservices.protocols",
+    "version": "10.0.0",
+    "sha256": "d10fb732445aa6ae104bb83c5cc098330a2f6548c7201ebc07204dd858cddeed"
+  },
+  {
+    "package": "system.identitymodel.tokens.jwt",
+    "version": "8.23.0",
+    "sha256": "af2c464e67bedc3c4a69fcae744580e46a144304d1cfd0b6be20d2f48dce9184"
+  },
+  {
+    "package": "system.io.hashing",
+    "version": "10.0.10",
+    "sha256": "4cfce1349022d31fd7e4da18bbad8c6d12c1ec68150a7792a910db5776984343"
+  },
+  {
+    "package": "system.io.packaging",
+    "version": "8.0.1",
+    "sha256": "c5fd0101fa90bc84e89a906cbdfa7188bb6cffab11404cdd8cd0377ffabfbd8e"
+  },
+  {
+    "package": "system.linq.dynamic.core",
+    "version": "1.7.4",
+    "sha256": "ae14cf16f632003fd962e2828afd7aea2ed3fd5918c86a1556abf4e8c9d95b02"
+  },
+  {
+    "package": "system.memory.data",
+    "version": "8.0.1",
+    "sha256": "7316192f44ebafa441a652a6102bfde0e46eca3ace33a241d03fc4c260528ac8"
+  },
+  {
+    "package": "system.security.cryptography.pkcs",
+    "version": "9.0.11",
+    "sha256": "dc3c1946c7b0bf94e975291ce510db040baa8a61551ca1fc9d9cb54184bc1065"
+  },
+  {
+    "package": "system.security.cryptography.protecteddata",
+    "version": "6.0.0",
+    "sha256": "5a2f48f4d6d99694035e04bb2a5d3a44817163ff7aef84bb84a898c3911a6d16"
+  },
+  {
+    "package": "system.security.cryptography.protecteddata",
+    "version": "9.0.11",
+    "sha256": "60cfeab1a9791292c2fea588fb07f990782d4dc052b8eb619e08aef5a8bed4bc"
+  }
+]

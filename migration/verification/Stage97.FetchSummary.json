@@ -1,0 +1,146 @@
+{
+  "previous_archives": 41,
+  "archives": 61,
+  "packages": [
+    {
+      "id": "Azure.Core",
+      "version": "1.50.0",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "f0f8f3d3fdb04cb2b9b98ec6e6aaf142be02b26ae3891f202f883acc9ca68f9b"
+    },
+    {
+      "id": "Azure.Identity",
+      "version": "1.17.1",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "a6336784bfec085cbe05634c0208fe97a686a0ea789e0ac53bfeb54488330445"
+    },
+    {
+      "id": "Crc32.NET",
+      "version": "1.2.0",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "b0c40d229a495c75369942e7e5bfffb916db3ccca0b87f50946e872952185261"
+    },
+    {
+      "id": "DocumentFormat.OpenXml.Framework",
+      "version": "3.1.1",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "9e69b14c8aed4e644e49692e7db7ea963195ca5d23ba75bd7756dc00a0ebf0ca"
+    },
+    {
+      "id": "Maybe.NET",
+      "version": "1.0.123",
+      "method": "ranges",
+      "source": "nuget.org",
+      "sha256": "6338e2415b4a89945a6e0d37d3a06133899ce6c712c6c3b5787701cb0af7c9d8"
+    },
+    {
+      "id": "Microsoft.Bcl.Cryptography",
+      "version": "10.0.2",
+      "method": "whole-file",
+      "source": "dotnet-public",
+      "sha256": "f8e62d716b1dd6a65c11769d61e038b7afa9c800e0d403d00b1a4a52d3f4d363"
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.Analyzers",
+      "version": "3.11.0",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "850da5e84e8f3b89bb8be66c7c5944c7ef7752c2cfa38218df00e4346d75fd2c"
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.Common",
+      "version": "5.0.0",
+      "method": "ranges",
+      "source": "nuget.org",
+      "sha256": "83800bbc148dc8712649bd65e5316d596ef31248919a1a8bc785d666ef6caf65"
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.Workspaces.Common",
+      "version": "5.0.0",
+      "method": "ranges",
+      "source": "nuget.org",
+      "sha256": "062af97b5804860410eaea509952901c028b45f7a702eeb40c0ccdba936766c4"
+    },
+    {
+      "id": "Microsoft.Data.SqlClient.SNI.runtime",
+      "version": "6.0.3",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "b9df07c20101398f77cf16b209afefafcc7190d6ac0b6e244e81a2fed4c96f5f"
+    },
+    {
+      "id": "Microsoft.Identity.Client",
+      "version": "4.84.2",
+      "method": "ranges",
+      "source": "nuget.org",
+      "sha256": "a5830133086b59ffee21535fa2fdd1a66100165911f9fa6c91458c7fa1e55353"
+    },
+    {
+      "id": "Microsoft.Identity.Client.Broker",
+      "version": "4.84.2",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "c9150b209bc24e203fa47260782f2df30a467e3e55b6d2c9c10b7c20e395f68d"
+    },
+    {
+      "id": "Microsoft.IdentityModel.Logging",
+      "version": "8.23.0",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "f47a39e5555502c5e65ae5105cab8687cdc6cfa98ee2e411f3a1a78dbf92552a"
+    },
+    {
+      "id": "Microsoft.IdentityModel.Protocols",
+      "version": "8.19.2",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "b2800311442c3a9d47cadb75a8ba3e8ce39eabbbb2ec8eed50e5a88177905c56"
+    },
+    {
+      "id": "Microsoft.SqlServer.Server",
+      "version": "1.0.0",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "9b1fe2a8798133003c525a2dd27e9815520ab14d53c7bab84ebbbb3128db1204"
+    },
+    {
+      "id": "Microsoft.VisualStudio.SolutionPersistence",
+      "version": "1.0.52",
+      "method": "whole-file",
+      "source": "dotnet-public",
+      "sha256": "29918fb4e5dee87bfc46b91cb20a0b29347268249c2294046b6361341de2397c"
+    },
+    {
+      "id": "System.CodeDom",
+      "version": "6.0.0",
+      "method": "whole-file",
+      "source": "dotnet-public",
+      "sha256": "b8f7ad5056721dfc6349cbb9c786a08e4f692216c292de6b1b80318f6e67a5c4"
+    },
+    {
+      "id": "System.Composition",
+      "version": "9.0.0",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "15e84e910daed69f26434ff09f7719fb6e078e14cb75c93c55961603509c81b3"
+    },
+    {
+      "id": "System.Configuration.ConfigurationManager",
+      "version": "9.0.11",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "a8dccffc075d1db6339ee7d62116ea1fc52efa9a2084691b1ef7ea3fe5a6d6a7"
+    },
+    {
+      "id": "System.Security.Cryptography.Pkcs",
+      "version": "9.0.11",
+      "method": "whole-file",
+      "source": "nuget.org",
+      "sha256": "dc3c1946c7b0bf94e975291ce510db040baa8a61551ca1fc9d9cb54184bc1065"
+    }
+  ]
+}

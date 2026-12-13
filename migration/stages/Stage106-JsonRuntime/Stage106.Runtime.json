@@ -1,0 +1,48 @@
+{
+  "sdk": "10.0.403",
+  "scope": "standalone exact-package console harness; not the Stage 102 MVC probe or deployed host",
+  "archived_assets_summaries": {
+    "app": [
+      "Newtonsoft.Json/13.0.4"
+    ],
+    "probe": [
+      "Newtonsoft.Json/13.0.3"
+    ],
+    "app_project_in_probe_restore": [
+      "Newtonsoft.Json/13.0.4"
+    ]
+  },
+  "versions": {
+    "13.0.3": {
+      "archive_sha256": "872fc189e638ab1056555b03aaa38f68bcb54286e221aa646eb1129babf63c77",
+      "runtime_asset": "lib/net6.0/Newtonsoft.Json.dll",
+      "runtime": {
+        "loadedBefore": false,
+        "assemblyVersion": "13.0.0.0",
+        "informationalVersion": "13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef",
+        "filename": "Newtonsoft.Json.dll",
+        "sha256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07"
+      },
+      "runtime_matches_archive_and_output": true
+    },
+    "13.0.4": {
+      "archive_sha256": "f09081d457405baf35a973fa0c50d6bf272ed683f2568c5a620a49da952f6529",
+      "runtime_asset": "lib/net6.0/Newtonsoft.Json.dll",
+      "runtime": {
+        "loadedBefore": false,
+        "assemblyVersion": "13.0.0.0",
+        "informationalVersion": "13.0.4+4e13299d4b0ec96bd4df9954ef646bd2d1b5bf2a",
+        "filename": "Newtonsoft.Json.dll",
+        "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+      },
+      "runtime_matches_archive_and_output": true
+    }
+  },
+  "optional_local_dll_comparison": {
+    "filename": "Newtonsoft.Json.dll",
+    "sha256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "matches_tested_runtime_assets": [
+      "13.0.3"
+    ]
+  }
+}

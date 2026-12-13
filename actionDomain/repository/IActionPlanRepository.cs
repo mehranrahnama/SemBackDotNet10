@@ -26,6 +26,7 @@ namespace SemBackDotNet10.actionDomain.repository;
 public interface ActionPlanRepository : ISemRepository<ActionPlan, long?>
 {
     void updateFacilitatorAndManagerByPlanningLevelId(long? levelId, long? facilitatorId, long? managerId);
+    bool HasActiveSupremeLevelAction(long? catalogId);
 
     List<ActionPlan> findByStrategyObject_TitleAndAddToSupremeLevelTrue(string? title);
     // TODO(signature): value = """ select new com.irisaco.mss.sem.actionDomain.model.dto.ActionPlanDto( ap.id, apc.description, pl.desThreeChar, apc.code, concat(m.nameF, ' ', m.famil

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using SemBackDotNet10.analysisDomain;
 using SemBackDotNet10.basicDomain.Model.Entity;
 using SemBackDotNet10.SecurityDomain.Model.Entity;
 
@@ -66,11 +67,29 @@ public sealed class SemDbContext(DbContextOptions<SemDbContext> options) : DbCon
     public Task DispatchDomainEventsAsync(CancellationToken cancellationToken = default) =>
         Task.CompletedTask;
 
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        AnalysisModelConfiguration.ApplyTimestamps(ChangeTracker, DateTime.UtcNow);
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        AnalysisModelConfiguration.ApplyTimestamps(ChangeTracker, DateTime.UtcNow);
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<global::Common.model.entity.Des>()
             .HasOne(d => d.DesGrp).WithMany().HasForeignKey("desgrpid");
+        modelBuilder.Entity<SemBackDotNet10.dashboardDomain.model.entity.Dashboard>().Property(x => x.Id).HasConversion<int>();
+        modelBuilder.Entity<SemBackDotNet10.dashboardDomain.model.entity.Dashboard>().Property(x => x.UserId).HasConversion<int?>();
+        modelBuilder.Entity<SemBackDotNet10.dashboardDomain.model.entity.Dashboard>().Property(x => x.MeasureId).HasConversion<int?>();
+        modelBuilder.Entity<SemBackDotNet10.dashboardDomain.model.entity.Dashboard>().Property(x => x.ActionPlanId).HasConversion<int?>();
+        modelBuilder.Entity<SemBackDotNet10.dashboardDomain.model.entity.Dashboard>().Property(x => x.CreatedById).HasConversion<int?>();
+        modelBuilder.Entity<SemBackDotNet10.dashboardDomain.model.entity.Dashboard>().Property(x => x.ModifiedById).HasConversion<int?>();
         modelBuilder.Entity<SemBackDotNet10.dashboardDomain.model.entity.Dashboard>().Property(x => x.CreatedById).HasColumnName("createdby");
         modelBuilder.Entity<SemBackDotNet10.dashboardDomain.model.entity.Dashboard>().Property(x => x.ModifiedById).HasColumnName("modifiedby");
 
@@ -220,11 +239,19 @@ public sealed class SemDbContext(DbContextOptions<SemDbContext> options) : DbCon
         actionPlan.HasOne(x => x.Modifiedby).WithMany().HasForeignKey("modifiedby").IsRequired(false);
         var actionCatalog = modelBuilder.Entity<SemBackDotNet10.actionDomain.model.entity.ActionPlanCatalog>();
         actionCatalog.Property(x => x.Id).HasConversion<int>();
+        actionCatalog.Property(x => x.Confirmstatus).HasConversion<int>();
+        actionCatalog.Property(x => x.ReplannedStatus).HasConversion<int?>();
+        actionCatalog.Property(x => x.TotalBudget).HasConversion<decimal?>();
         actionCatalog.HasOne(x => x.PlaningLevel).WithMany().HasForeignKey("levelid").IsRequired(false);
         actionCatalog.HasOne(x => x.Modir).WithMany().HasForeignKey("modir").IsRequired(false);
         actionCatalog.HasOne(x => x.Payeshgar).WithMany().HasForeignKey("payeshgar").IsRequired(false);
         actionCatalog.HasOne(x => x.Createdby).WithMany().HasForeignKey("createdby").IsRequired(false);
         actionCatalog.HasOne(x => x.Modifiedby).WithMany().HasForeignKey("modifiedby").IsRequired(false);
+        var actionDateLog = modelBuilder.Entity<SemBackDotNet10.actionDomain.model.entity.ActionDateLog>();
+        actionDateLog.Property(x => x.Id).HasConversion<int>();
+        actionDateLog.Property(x => x.CreatedById).HasColumnName("createdby").HasConversion<int?>();
+        actionDateLog.Property(x => x.ModifiedById).HasColumnName("modifiedby").HasConversion<int?>();
+        actionDateLog.HasOne(x => x.ActionPlanCatalog).WithMany().HasForeignKey("actionplancatalogid").IsRequired(false);
         var actionActivity = modelBuilder.Entity<SemBackDotNet10.actionDomain.model.entity.ActionPlanActivity>();
         actionActivity.Property(x => x.Id).HasConversion<int>();
         actionActivity.Property(x => x.Weight).HasConversion<decimal?>();

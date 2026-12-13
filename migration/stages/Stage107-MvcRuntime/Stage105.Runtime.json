@@ -1,0 +1,12 @@
+{
+  "deps_package": "Newtonsoft.Json/13.0.3",
+  "runtime_asset": "lib/net6.0/Newtonsoft.Json.dll",
+  "output_and_cache_sha256_match": true,
+  "assembly": {
+    "assemblyVersion": "13.0.0.0",
+    "informationalVersion": "13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef",
+    "filename": "Newtonsoft.Json.dll",
+    "sha256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07"
+  },
+  "mvc_descriptor_count": 370
+}
