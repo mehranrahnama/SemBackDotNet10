@@ -1,13 +1,16 @@
+using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
 using SemBackDotNet10.SecurityDomain.Authentication;
 using SemBackDotNet10.SecurityDomain.Infrastructure.Authentication;
 using SemBackDotNet10.SecurityDomain.Interfaces;
 using SemBackDotNet10.SecurityDomain.Model.dto.jwt;
+using SemBackDotNet10.SecurityDomain.Persistence;
 using SemBackDotNet10.SecurityDomain.Tenancy;
 
 namespace SemBackDotNet10.Controllers;
@@ -38,6 +41,46 @@ public sealed class AuthController(IAuthenticationService authentication, LocalT
         return Ok(new JwtResponse(issued.RefreshMilliseconds, tenant.TenantId, issued.AccessToken, issued.RefreshToken));
     }
 
+    [Authorize]
+    [HttpPost("SynchronizeWithAvand")]
+    public async Task<IActionResult> SynchronizeWithAvand(
+        [FromQuery, Required, StringLength(256)] string username,
+        [FromServices] AppDbContext db, CancellationToken cancellationToken)
+    {
+        if (settings.Keycloak is not { } keycloak || User.FindFirstValue("iss") != keycloak.Authority ||
+            !tenant.HasTenant || !Guid.TryParse(User.FindFirstValue("sub"), out var subject) ||
+            !long.TryParse(User.FindFirstValue("user_id"), out var userId) ||
+            !long.TryParse(User.FindFirstValue("account_id"), out var accountId))
+            return Forbid();
+
+        var tokenName = User.FindFirstValue("preferred_username") ?? User.FindFirstValue("username");
+        var sessionId = User.FindFirstValue("sid") ?? User.FindFirstValue("jti");
+        if (string.IsNullOrWhiteSpace(tokenName) || string.IsNullOrWhiteSpace(sessionId) ||
+            !long.TryParse(User.FindFirstValue("exp"), out var expiration))
+            return Forbid();
+
+        var lifetime = DateTimeOffset.FromUnixTimeSeconds(expiration) - DateTimeOffset.UtcNow;
+        if (lifetime <= TimeSpan.Zero)
+            return Unauthorized();
+
+        var tenantId = tenant.TenantId;
+        var requestedName = username.Trim();
+        var now = DateTime.UtcNow;
+        var updated = await db.Users
+            .Where(user => user.TenantId == tenantId && user.UserId == userId && user.OldUserId == subject &&
+                user.Retired != true && user.LoginDisabled != true &&
+                user.Accounts.Any(account => account.Id == accountId && account.Provider != null &&
+                    account.Provider.TenantId == tenantId &&
+                    (account.AccountName == requestedName || user.UserName == requestedName) &&
+                    (account.AccountName == tokenName || user.UserName == tokenName)))
+            .ExecuteUpdateAsync(update => update.SetProperty(user => user.LastSuccessfulLoginAttempt, now), cancellationToken);
+        if (updated != 1)
+            return Forbid();
+
+        SetSessionCookie(sessionId, tokenName, lifetime);
+        return Ok();
+    }
+
     [AllowAnonymous]
     [HttpPost("refreshtoken")]
     public async Task<IActionResult> Refresh([FromBody] JwtRefreshRequest request, CancellationToken cancellationToken)
@@ -55,23 +98,31 @@ public sealed class AuthController(IAuthenticationService authentication, LocalT
 
     [Authorize]
     [HttpGet("logoff")]
-    public async Task<IActionResult> Logoff(CancellationToken cancellationToken)
+    public async Task<IActionResult> Logoff([FromServices] IRevokedTokenService revocations, CancellationToken cancellationToken)
     {
         var header = Request.Headers.Authorization.ToString();
-        if (User.FindFirstValue("iss") == LocalTokenService.Issuer &&
-            long.TryParse(User.FindFirstValue("account_id"), out var accountId) && header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
-            await tokens.RevokeAsync(header[7..].Trim(), accountId, cancellationToken);
+        if (long.TryParse(User.FindFirstValue("account_id"), out var accountId) && header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+        {
+            var token = header[7..].Trim();
+            if (User.FindFirstValue("iss") == LocalTokenService.Issuer)
+                await tokens.RevokeAsync(token, accountId, cancellationToken);
+            else if (tenant.HasTenant && long.TryParse(User.FindFirstValue("exp"), out var expiration))
+                await revocations.RevokeAsync(token, tenant.TenantId, accountId, DateTimeOffset.FromUnixTimeSeconds(expiration), cancellationToken);
+        }
         Response.Cookies.Delete("sessionKey", new CookieOptions { Path = Request.PathBase.HasValue ? Request.PathBase.Value : "/" });
         return Ok();
     }
 
-    private void SetSessionCookie(IssuedSession issued)
+    private void SetSessionCookie(IssuedSession issued) =>
+        SetSessionCookie(issued.JwtId, issued.Subject, TimeSpan.FromMilliseconds(issued.RefreshMilliseconds));
+
+    private void SetSessionCookie(string sessionId, string subject, TimeSpan lifetime)
     {
-        var value = Convert.ToBase64String(SHA512.HashData(Encoding.UTF8.GetBytes($"{issued.JwtId}:{issued.Subject}")));
+        var value = Convert.ToBase64String(SHA512.HashData(Encoding.UTF8.GetBytes($"{sessionId}:{subject}")));
         Response.Cookies.Append("sessionKey", value, new CookieOptions
         {
             HttpOnly = true, Secure = Request.IsHttps, SameSite = SameSiteMode.Lax,
-            MaxAge = TimeSpan.FromMilliseconds(issued.RefreshMilliseconds), Path = Request.PathBase.HasValue ? Request.PathBase.Value : "/"
+            MaxAge = lifetime, Path = Request.PathBase.HasValue ? Request.PathBase.Value : "/"
         });
     }
 }

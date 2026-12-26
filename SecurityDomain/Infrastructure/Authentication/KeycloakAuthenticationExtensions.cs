@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
-using SemBackDotNet10.SecurityDomain.Handler;
 using SemBackDotNet10.SecurityDomain.Interfaces;
 using SemBackDotNet10.SecurityDomain.Model.Entity;
 using SemBackDotNet10.SecurityDomain.Persistence;
@@ -94,8 +93,6 @@ public static class KeycloakAuthenticationExtensions
                     NameClaimType = "preferred_username", RoleClaimType = "role"
                 };
                 AuthenticationErrorHandler.Configure(options);
-                options.Events.OnChallenge = context => context.HttpContext.RequestServices
-                    .GetRequiredService<UnAuthorizedHandler>().OnChallengeAsync(context);
                 options.Events.OnTokenValidated = async context =>
                 {
                     var tenant = context.HttpContext.RequestServices.GetRequiredService<TenantContext>();

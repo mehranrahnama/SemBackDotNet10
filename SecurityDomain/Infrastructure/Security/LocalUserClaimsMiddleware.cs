@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using SemBackDotNet10.SecurityDomain.Infrastructure.Persistence;
 using SemBackDotNet10.SecurityDomain.Interfaces;
 using SemBackDotNet10.SecurityDomain.Tenancy;
 
@@ -34,20 +33,26 @@ public sealed class LocalUserClaimsMiddleware(RequestDelegate next)
         }
 
         var isLocal = context.User.FindFirstValue("iss") == SemBackDotNet10.SecurityDomain.Infrastructure.Authentication.LocalTokenService.Issuer;
-        var user = isLocal
-            ? long.TryParse(subject, out var localUserId)
+        LocalClaimsAccount? account;
+        if (isLocal)
+        {
+            var user = long.TryParse(subject, out var localUserId)
                 ? await userRepository.FindByIdAsync(tenantContext.TenantId, localUserId, context.RequestAborted)
-                : null
-            : await userRepository.FindByExternalSubjectAsync(tenantContext.TenantId, subject, context.RequestAborted);
-        var account = user is null
-            ? null
-            : isLocal
-                ? await accountRepository.FindLocalClaimsAccountAsync(tenantContext.TenantId, context.User.FindFirstValue("username") ?? "", context.RequestAborted)
-                : await FindExternalClaimsAccountAsync(accountRepository, tenantContext.TenantId, user.UserId, context.RequestAborted);
+                : null;
+            account = user is null ? null : await accountRepository.FindLocalClaimsAccountAsync(
+                tenantContext.TenantId, context.User.FindFirstValue("username") ?? "", context.RequestAborted);
+            if (user is null || user.Retired == true || user.LoginDisabled == true ||
+                account?.UserId != user.UserId || context.User.FindFirstValue("account_id") != account.Id.ToString())
+                account = null;
+        }
+        else
+        {
+            var tokenName = context.User.FindFirstValue("preferred_username") ?? context.User.FindFirstValue("username");
+            account = await userRepository.FindExternalClaimsAccountAsync(
+                tenantContext.TenantId, subject, tokenName, context.RequestAborted);
+        }
 
-        if (user is null || account is null || account.UserId != user.UserId ||
-            (isLocal && context.User.FindFirstValue("account_id") != account.Id.ToString()) ||
-            user.Retired == true || user.LoginDisabled == true)
+        if (account?.UserId is not long userId)
         {
             await RejectAsync(context, "LOCAL_USER_ACCESS_DENIED");
             return;
@@ -55,7 +60,7 @@ public sealed class LocalUserClaimsMiddleware(RequestDelegate next)
 
         var roles = await roleRepository.GetForUserAsync(
             tenantContext.TenantId,
-            user.UserId,
+            userId,
             context.RequestAborted);
         var identity = context.User.Identity as ClaimsIdentity;
         if (identity is null)
@@ -72,7 +77,7 @@ public sealed class LocalUserClaimsMiddleware(RequestDelegate next)
             claim.Type == identity.RoleClaimType || claim.Type == ClaimTypes.Role).ToArray())
             identity.RemoveClaim(claim);
         identity.AddClaim(new Claim("tenant_id", tenantContext.TenantId.ToString()));
-        identity.AddClaim(new Claim("user_id", user.UserId.ToString()));
+        identity.AddClaim(new Claim("user_id", userId.ToString()));
         identity.AddClaim(new Claim("account_id", account.Id.ToString()));
         foreach (var role in roles)
         {
@@ -81,13 +86,6 @@ public sealed class LocalUserClaimsMiddleware(RequestDelegate next)
         }
 
         await next(context);
-    }
-
-    private static async Task<LocalClaimsAccount?> FindExternalClaimsAccountAsync(
-        IUserAccountRepository repository, long tenantId, long userId, CancellationToken cancellationToken)
-    {
-        var account = await repository.FindByUserIdAsync(tenantId, userId, cancellationToken);
-        return account is null ? null : new LocalClaimsAccount(account.Id, account.UserId);
     }
 
     private static async Task RejectAsync(HttpContext context, string code)

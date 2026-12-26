@@ -7,18 +7,41 @@ using SemBackDotNet10.SecurityDomain.Persistence;
 
 namespace SemBackDotNet10.SecurityDomain.Infrastructure.Tokens;
 
-public sealed class RevokedTokenService(AppDbContext db) : IRevokedTokenService
+public sealed class RevokedTokenService(AppDbContext db, IConfiguration configuration) : IRevokedTokenService
 {
-    public Task<bool> IsRevokedAsync(string token, long tenantId, CancellationToken cancellationToken = default) =>
-        db.RevokedTokens.AnyAsync(revoked => revoked.TokenHash == Hash(token) &&
-                                           revoked.TenantId == tenantId &&
-                                           revoked.ExpiresAt > DateTimeOffset.UtcNow,
-            cancellationToken);
+    private readonly bool useLegacyBlacklist = configuration.GetValue<bool>("Authentication:UseLegacyTokenBlacklist");
 
-    public async Task RevokeAsync(string token, long tenantId, DateTimeOffset expiresAt, CancellationToken cancellationToken = default)
+    public Task<bool> IsRevokedAsync(string token, long tenantId, CancellationToken cancellationToken = default)
+    {
+        if (useLegacyBlacklist)
+        {
+            var legacyHash = LegacyRefreshSession.Hash(token);
+            return db.Set<BlackListToken>().AnyAsync(entry => entry.Token == legacyHash &&
+                entry.Account.User!.TenantId == tenantId && entry.Account.Provider!.TenantId == tenantId &&
+                entry.ExpiryDate > DateTime.UtcNow, cancellationToken);
+        }
+
+        var hash = Hash(token);
+        return db.RevokedTokens.AnyAsync(revoked => revoked.TokenHash == hash &&
+            revoked.TenantId == tenantId && revoked.ExpiresAt > DateTimeOffset.UtcNow, cancellationToken);
+    }
+
+    public async Task RevokeAsync(string token, long tenantId, long accountId, DateTimeOffset expiresAt, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(token) || expiresAt <= DateTimeOffset.UtcNow)
             return;
+
+        if (useLegacyBlacklist)
+        {
+            if (await IsRevokedAsync(token, tenantId, cancellationToken))
+                return;
+            db.Set<BlackListToken>().Add(new BlackListToken
+            {
+                AccountId = accountId, Token = LegacyRefreshSession.Hash(token), ExpiryDate = expiresAt.UtcDateTime
+            });
+            await db.SaveChangesAsync(cancellationToken);
+            return;
+        }
 
         var hash = Hash(token);
         var exists = await db.RevokedTokens.AnyAsync(

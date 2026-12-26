@@ -9,5 +9,5 @@ public interface IUserRepository
 
     Task<SecurityUser?> FindByUsernameAsync(long tenantId, string username, CancellationToken cancellationToken = default);
 
-    Task<SecurityUser?> FindByExternalSubjectAsync(long tenantId, string subject, CancellationToken cancellationToken = default);
+    Task<LocalClaimsAccount?> FindExternalClaimsAccountAsync(long tenantId, string subject, string? tokenName, CancellationToken cancellationToken = default);
 }

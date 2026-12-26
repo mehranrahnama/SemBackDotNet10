@@ -63,6 +63,11 @@ store.Account = new() { User = store.User };
 await new TenantJwtValidationMiddleware(ctx => claimsMiddleware.InvokeAsync(ctx, tenant, store, store, store)).InvokeAsync(context, tenant);
 Check("external identities receive only SEM roles and account IDs", continued && context.User.IsInRole("Reader") && !context.User.IsInRole("Administrators") && !context.User.HasClaim(c => c.Type is "permission" or "is_switch_user") && context.User.FindFirst("account_id")?.Value == "9");
 continued = false;
+var unrelated = new DefaultHttpContext { User = External("4", "unrelated") };
+unrelated.Request.QueryString = new QueryString("?username=test");
+unrelated.Response.Body = new MemoryStream();
+await claimsMiddleware.InvokeAsync(unrelated, tenant, store, store, store);
+Check("a query username cannot replace the signed identity", !continued && unrelated.Response.StatusCode == 403);
 var wrong = new DefaultHttpContext { User = External("5") };
 wrong.Response.Body = new MemoryStream();
 await new TenantJwtValidationMiddleware(ctx => claimsMiddleware.InvokeAsync(ctx, tenant, store, store, store)).InvokeAsync(wrong, tenant);
@@ -78,7 +83,8 @@ await claimsMiddleware.InvokeAsync(local, tenant, store, store, store);
 Check("mismatched account ID is denied", !continued && local.Response.StatusCode == 403);
 Console.WriteLine($"{passed} checks passed (no network/database).");
 
-static ClaimsPrincipal External(string tenant) => new(new ClaimsIdentity([
+static ClaimsPrincipal External(string tenant, string tokenName = "test") => new(new ClaimsIdentity([
+    new("preferred_username", tokenName),
     new("iss", "https://sso.example.test/realms/sem"), new("sub", "external"), new("tenant_id", tenant),
     new("role", "Administrators"), new("role_id", "666"), new("permission", "security.impersonate"), new("account_id", "666"), new("is_switch_user", "true")
 ], "fixture", "preferred_username", "role"));
@@ -115,7 +121,8 @@ sealed class Store : IAuthProviderRepository, IUserAccountRepository, IUserRepos
     public Task<LdapAccountIdentity?> FindLdapIdentityAsync(long tenant, long provider, string name, CancellationToken ct = default) => Task.FromResult<LdapAccountIdentity?>(null);
     public Task<UserAccount?> FindByUserIdAsync(long tenant, long user, CancellationToken ct = default) => Task.FromResult(Account);
     public Task<User?> FindByIdAsync(long tenant, long user, CancellationToken ct = default) => Task.FromResult<User?>(User);
-    public Task<User?> FindByExternalSubjectAsync(long tenant, string sub, CancellationToken ct = default) => Task.FromResult<User?>(User);
+    public Task<LocalClaimsAccount?> FindExternalClaimsAccountAsync(long tenant, string sub, string? name, CancellationToken ct = default) =>
+        Task.FromResult<LocalClaimsAccount?>(tenant == 4 && sub == "external" && name == "test" ? new(9, 7) : null);
     public Task AddAsync(UserAccount account, CancellationToken ct = default) => throw new NotSupportedException();
     public Task<IReadOnlyList<(long, string)>> GetForUserAsync(long tenant, long user, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<(long, string)>>([(1, "Reader")]);
 }
